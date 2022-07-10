@@ -1,0 +1,182 @@
+
+.double_trouble{
+    background-color: #C6061E;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 0;
+    color: #fff;
+    text-align: center;
+    padding-top: 30px;
+}
+.double_trouble img{
+    z-index: 9;
+}
+.double_trouble h2{
+    margin: 5px ;
+    mix-blend-mode: normal;
+    text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    font-size: 20vw;
+    line-height: 14vw;
+}
+
+.double_trouble h2:last-of-type{
+    margin-bottom: -15px;
+}
+.clubhouse_grid{
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.clubhouse_grid{
+    display: flex;
+    flex-wrap: wrap;
+}
+.clubhouse_grid > div{
+    width: 33.33%;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: 2.5%;
+}
+.clubhouse_grid > div > *{
+    transform: scale(1.1);
+}
+.slider{
+    margin:0 0 50px;
+}
+.team_member{
+    background: #FFFFFF;
+    box-shadow: 0px 0px 5px 1px rgba(0, 0, 0, 0.25);
+    border-radius: 5px;
+    width: fit-content;  
+    padding: 15px;
+    margin: 20px 10px;
+    text-transform: uppercase;
+}
+.team_member h4{
+    font-weight: 600;
+    margin: 5px 0 10px;
+    font-size: 1.3rem;
+    line-height: 0.9rem;
+}
+.team_member h5{
+    font-weight: 500;
+    margin:0;
+}
+
+@media (min-width: 769px){
+    .double_trouble h2{
+        font-size: 10vw;
+        line-height: 8vw;
+    }
+    .double_trouble{
+        padding: 7vw 5vw;
+        align-items: baseline;
+    }
+    .page_heading h1{
+        position: relative;
+        padding-right: 30px;
+        font-size: 5rem;
+        line-height: 4rem;
+    }
+    .page_heading h1:before{
+        content:"";
+        position: absolute;
+        bottom: -6px;
+        left: 0;
+        height: 6px;
+        width: 20px;
+        background-color: #fff;
+    }
+    .Clubhouse_container{
+        max-width: 50%;
+        text-align: left!important;
+        padding-left: 100px;
+    }
+    .Clubhouse_container h1{
+        margin-left: -50px;
+    }
+    .Clubhouse_container,
+    .Clubhouse_container .page_heading,
+    .Clubhouse_container h2,
+    .Clubhouse_container p{
+        text-align: left!important;
+    }
+    .Clubhouse_container h2{
+        font-size: 4rem;
+    }
+    .ClubHouseOverlay{
+        position: fixed;
+        bottom: 0;
+        right: 0%;
+        width: 50%;
+        height: auto;
+        font-size: 0;
+        max-height: 90%;
+        text-align: center;
+    }
+    .ClubHouseOverlay img{
+        max-height: 80vh!important;
+    }
+    .Clubhouse_container .page_heading{
+        text-align: left!important;
+    }
+    .clubhouse_indicators{
+        position: fixed;
+        left: 50px;
+        top: 280px;
+        margin: auto;
+        height: fit-content;
+    }
+    .clubhouse_indicators ul{
+        display: flex;
+        flex-direction: column;
+    }
+    .clubhouse_indicators li{
+        display: block;
+        width: 4px;
+        height: 80px;
+        max-height: 7vh;
+        margin-top: 20px;
+        background-color: #BDBDBD;
+    }
+    .clubhouse_indicators li.clubhouse_indicator,
+    .clubhouse_indicators li:hover{
+        background-color: #000000;
+        opacity: 0.9;
+        opacity: 1;
+    }
+    .team_grid{
+        display: flex;
+        flex-wrap: wrap;
+        margin: 20px 0 100px;
+    }
+    .team_grid > div{
+        width: 31%;
+        margin: 1%;
+    }
+
+    .team_grid > div > div{
+        margin: 0;
+        height: 100%;
+    }
+}
+
+@media (max-width: 1200px)and(min-width: 769px){
+    .team_grid > div{
+        width: 47%;
+        margin: 1.5%;
+    }
+    .double_trouble h2{
+        font-size: 7vw;
+        line-height: 6vw;
+    }
+    .page_heading h1{
+        font-size: 3rem;
+    }
+    .double_trouble{
+        padding: 7vw 5vw;
+        align-items: baseline;
+    }
+}
