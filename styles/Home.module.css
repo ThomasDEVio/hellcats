@@ -77,6 +77,10 @@
     max-width: 90%;
     max-height: 90vh;
   }
+  .homepage_desktop_image img{
+    width: auto!important;
+    min-width: unset!important;
+  }
   .homepage_desktop_image > *{
     min-height: 100%!important;
     max-width: 100%;

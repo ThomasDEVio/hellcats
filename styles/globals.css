@@ -278,7 +278,9 @@ p{
   }
   
 }
-
+html {
+  scroll-behavior: smooth;
+}
 .overlay_nr_03 br{
   display: none;
 }

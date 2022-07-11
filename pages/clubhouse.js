@@ -34,8 +34,7 @@ export default function Home() {
     const Desktop = useMediaQuery({ query: '(min-width: 769px)' })
     let clubhouse_indicator_1 = "",
         clubhouse_indicator_2 = "",
-        clubhouse_indicator_3 = "",
-        clubhouse_indicator_4 = "";
+        clubhouse_indicator_3 = "";
     const [state, setState] = useState("")
 
     if (state === 1) {
@@ -44,15 +43,13 @@ export default function Home() {
         clubhouse_indicator_2 = 'clubhouse_indicator';
     } else if (state === 3) {
         clubhouse_indicator_3 = 'clubhouse_indicator';
-    } else if (state === 4) {
-        clubhouse_indicator_4 = 'clubhouse_indicator';
     }
 
     return (
         <>
             <div className={styles.Clubhouse_container + " container"}>
                 {Desktop && <ClubHouseOverlay />}
-                <div className={styles.page_heading + ' page_heading'}><h1>THE CLUBHOUSE</h1></div>
+                <div className={styles.page_heading + ' page_heading'}><h1 id="trouble">THE CLUBHOUSE</h1></div>
                 <VisibilitySensor
                     onChange={(isVisible) => {
                         isVisible && setState(1)
@@ -78,25 +75,22 @@ export default function Home() {
                     </>
                 </VisibilitySensor>
 
-                {Desktop && <Vision />}
-                {Mobile && <TeamMobile />}
-                {Desktop && <TeamDesktop />}
+                <Team />
             </div>
 
             <ClubHouseFooter />
 
             <div className={styles.clubhouse_indicators}>
                 <ul>
-                    <li className={'cluhouse_indicator ' + clubhouse_indicator_1}></li>
-                    <li className={'cluhouse_indicator ' + clubhouse_indicator_2}></li>
-                    <li className={'cluhouse_indicator ' + clubhouse_indicator_3}></li>
-                    <li className={'cluhouse_indicator ' + clubhouse_indicator_4}></li>
+                    <a href="#trouble" className={'cluhouse_indicator ' + clubhouse_indicator_1}></a>
+                    <a href="#team" className={'cluhouse_indicator ' + clubhouse_indicator_2}></a>
+                    <a href="#community" className={'cluhouse_indicator ' + clubhouse_indicator_3}></a>
                 </ul>
             </div>
         </>
     )
 
-    function Vision() {
+    function Team() {
         return (
             <VisibilitySensor
                 onChange={(isVisible) => {
@@ -104,44 +98,13 @@ export default function Home() {
                 }}
             >
                 <>
-                    <h2 className='subtitle'>THE VISION</h2>
-                    <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industrys standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</p>
-
-                    <p>It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged.</p>
-
-                    <p>It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
-                    <Image alt="" src={clubhouse_vision} />
-                </>
-            </VisibilitySensor>
-        )
-    }
-    function TeamMobile() {
-        return (
-            <VisibilitySensor
-                onChange={(isVisible) => {
-                    isVisible && setState(3)
-                }}
-            >
-                <>
-                    <h2 className='subtitle'>THE TEAM</h2>
-                    <TeamCarousel />
-                </>
-            </VisibilitySensor>
-        )
-    }
-
-    function TeamDesktop() {
-        return (
-            <VisibilitySensor
-                onChange={(isVisible) => {
-                    isVisible && setState(3)
-                }}
-            >
-                <>
-                    <h2 className='subtitle'>THE TEAM</h2>
-                    <div className={styles.team_grid}>
-                        <AllTeamMembers />
-                    </div>
+                    <h2 id="team" className='subtitle'>THE TEAM</h2>
+                    {Mobile && <TeamCarousel />}
+                    {Desktop &&
+                        <div className={styles.team_grid}>
+                            <AllTeamMembers />
+                        </div>
+                    }
                 </>
             </VisibilitySensor>
         )
@@ -153,10 +116,10 @@ export default function Home() {
         return (
             <VisibilitySensor
                 onChange={(isVisible) => {
-                    isVisible && setState(4)
+                    isVisible && setState(3)
                 }}
             >
-                <div className={styles.double_trouble + " container"}>
+                <div id='community' className={styles.double_trouble + " container"}>
                     <h2>COMMUNITY</h2>
                     <h2>COLLABORATION</h2>
                     <h2>CREATIVITY.</h2>
