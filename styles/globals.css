@@ -133,7 +133,6 @@ p{
 .subtitle + p{
   margin-top: 0;
 }
-
 .slick-dots li button:before{
   display: inline-block;
   width: 22px;
@@ -234,7 +233,7 @@ p{
   }
   .vision_nr_03 h2{
       max-width: 400px;
-      line-height: 70px!important;
+      line-height: 50px!important;
   }
   .overlay_nr_02{
     display: flex!important;
@@ -244,7 +243,7 @@ p{
   .overlay_nr_02 img{
     position: static!important;
     width: auto!important;
-    max-width: 70%;
+    max-width: 55%;
   }
   .overlay_nr_02 h2,
   .overlay_nr_02 h3{
@@ -257,6 +256,9 @@ p{
   }
   .overlay_nr_03{
     flex-direction: row-reverse!important;
+  }
+  .overlay_nr_03 > div > div{
+    padding-left: 0;
   }
   .overlay_nr_03 img{
     left: 0;
@@ -281,9 +283,7 @@ p{
 html {
   scroll-behavior: smooth;
 }
-.overlay_nr_03 br{
-  display: none;
-}
+
 @media (max-width: 1650px){
   .vision_nr_03 img{
       max-height: 90%;
@@ -300,9 +300,7 @@ html {
   }
 }
 @media (max-width: 1150px){
-  .vision_nr_03 br{
-      display: none;
-  }
+
   .vision_nr_01 h2,
   .vision_nr_02 h2,
   .vision_nr_03 h2{
@@ -317,9 +315,4 @@ html {
   }
 }
 
-@media (max-width: 768px){
-  .visions_mobile br{
-      display: none;
-  }
-}
 

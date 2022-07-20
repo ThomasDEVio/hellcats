@@ -32,6 +32,7 @@
 .clubhouse_grid{
     display: flex;
     flex-wrap: wrap;
+    margin-left: -1%;
 }
 .clubhouse_grid > div{
     width: 33.33%;
@@ -105,6 +106,11 @@
     }
     .Clubhouse_container h2{
         font-size: 4rem;
+    }
+    .Clubhouse_container h3{
+        font-weight: 600;
+        margin: 5px 0 10px;
+        font-size: 1.4rem;
     }
     .ClubHouseOverlay{
         position: fixed;
