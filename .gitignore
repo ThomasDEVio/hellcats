@@ -12,6 +12,9 @@
 /.next/
 /out/
 
+# VSC
+/.vscode/
+
 # production
 /build
 

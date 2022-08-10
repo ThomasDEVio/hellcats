@@ -1,6 +1,5 @@
 import Image from 'next/image'
 import styles from '../styles/Clubhouse.module.css'
-import double_trouble_mobile from '../public/images/double_trouble_mobile.png'
 import React, { Component, useState } from "react";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
@@ -9,15 +8,6 @@ import { useMediaQuery } from 'react-responsive'
 
 import VisibilitySensor from 'react-visibility-sensor';
 
-import clubhouse_1 from '../public/images/clubhouse_grid/clubhouse_1.jpg'
-import clubhouse_2 from '../public/images/clubhouse_grid/clubhouse_2.jpg'
-import clubhouse_3 from '../public/images/clubhouse_grid/clubhouse_3.jpg'
-import clubhouse_4 from '../public/images/clubhouse_grid/clubhouse_4.jpg'
-import clubhouse_5 from '../public/images/clubhouse_grid/clubhouse_5.jpg'
-import clubhouse_6 from '../public/images/clubhouse_grid/clubhouse_6.jpg'
-import clubhouse_7 from '../public/images/clubhouse_grid/clubhouse_7.jpg'
-import clubhouse_8 from '../public/images/clubhouse_grid/clubhouse_8.jpg'
-import clubhouse_9 from '../public/images/clubhouse_grid/clubhouse_9.jpg'
 import taylor from '../public/images/team_members/taylor.png'
 import dimitri from '../public/images/team_members/dimitri.png'
 import lucas from '../public/images/team_members/lucas.png'
@@ -26,8 +16,10 @@ import ki77y from '../public/images/team_members/ki77y.png'
 import jake from '../public/images/team_members/jake.png'
 import reeves from '../public/images/team_members/reeves.png'
 import crotty from '../public/images/team_members/crotty.png'
-import double_trouble_desktop from '../public/images/double_trouble_desktop.png'
-import clubhouse_vision from '../public/images/clubhouse_vision.png'
+import overlay_desktop from '../public/images/three_cats_desktop.png'
+import trouble_slider_one from '../public/images/trouble_slider_one.png'
+import trouble_slider_two from '../public/images/trouble_slider_two.png'
+import trouble_slider_three from '../public/images/trouble_slider_three.png'
 
 export default function Home() {
     const Mobile = useMediaQuery({ query: '(max-width: 768px)' })
@@ -65,16 +57,8 @@ export default function Home() {
                         <h3>Come join the Club, it’s time to #RaiseHell.</h3>
 
 
-                        <div className={styles.clubhouse_grid}>
-                            <div><Image alt='' src={clubhouse_1} /></div>
-                            <div><Image alt='' src={clubhouse_2} /></div>
-                            <div><Image alt='' src={clubhouse_3} /></div>
-                            <div><Image alt='' src={clubhouse_4} /></div>
-                            <div><Image alt='' src={clubhouse_5} /></div>
-                            <div><Image alt='' src={clubhouse_6} /></div>
-                            <div><Image alt='' src={clubhouse_7} /></div>
-                            <div><Image alt='' src={clubhouse_8} /></div>
-                            <div><Image alt='' src={clubhouse_9} /></div>
+                        <div className={styles.clubhouse_slider_container}>
+                            <TroubleSlider />
                         </div>
                     </>
                 </VisibilitySensor>
@@ -84,13 +68,15 @@ export default function Home() {
 
             <ClubHouseFooter />
 
-            <div className={styles.clubhouse_indicators}>
-                <ul>
-                    <a href="#trouble" className={'cluhouse_indicator ' + clubhouse_indicator_1}></a>
-                    <a href="#team" className={'cluhouse_indicator ' + clubhouse_indicator_2}></a>
-                    <a href="#community" className={'cluhouse_indicator ' + clubhouse_indicator_3}></a>
-                </ul>
-            </div>
+            {Desktop &&
+                <div className={styles.clubhouse_indicators}>
+                    <ul>
+                        <a href="#trouble" className={'cluhouse_indicator ' + clubhouse_indicator_1}></a>
+                        <a href="#team" className={'cluhouse_indicator ' + clubhouse_indicator_2}></a>
+                        <a href="#community" className={'cluhouse_indicator ' + clubhouse_indicator_3}></a>
+                    </ul>
+                </div>
+            }
         </>
     )
 
@@ -128,7 +114,7 @@ export default function Home() {
                     <h2>COMMUNITY</h2>
                     <h2>COLLABORATION</h2>
                     <h2>CREATIVITY.</h2>
-                    {Mobile && <Image loading="eager" alt='' src={double_trouble_mobile} />}
+                    {Mobile && <Image loading="eager" alt='' src={overlay_desktop} />}
                 </div>
 
             </VisibilitySensor>
@@ -155,7 +141,7 @@ function AllTeamMembers() {
 function ClubHouseOverlay() {
     return (
         <div className={styles.ClubHouseOverlay}>
-            <Image alt="" src={double_trouble_desktop} loading="eager" />
+            <Image alt="" src={overlay_desktop} loading="eager" />
         </div>
     )
 }
@@ -170,7 +156,53 @@ function TeamMember(props) {
     )
 }
 
+const trouble_slider_settings = {
+    arrows: true,
+    slidesToShow: 3,
+    slidesToScroll: 2,
+    autoplay: true,
+    dots: true,
+    dotsClass: "trouble-dots",
+    infinite: true,
+    speed: 2000,
+    autoplaySpeed: 50000,
+    responsive: [
 
+        {
+            breakpoint: 768,
+            settings: {
+                slidesToShow: 1,
+                slidesToScroll: 1,
+                centerMode: true,
+
+
+            }
+        }
+    ]
+};
+export class TroubleSlider extends Component {
+    render() {
+        return (
+            <div className={styles.trouble_slider}>
+                <Slider {...trouble_slider_settings}>
+                    <div><TroubleItem src={trouble_slider_one} /></div>
+                    <div><TroubleItem src={trouble_slider_two} /></div>
+                    <div><TroubleItem src={trouble_slider_three} /></div>
+                    <div><TroubleItem src={trouble_slider_one} /></div>
+                    <div><TroubleItem src={trouble_slider_two} /></div>
+                    <div><TroubleItem src={trouble_slider_three} /></div>
+                </Slider>
+            </div>
+        );
+    }
+}
+function TroubleItem(props) {
+    return (
+        <div className={styles.trouble_item}>
+            <Image alt='Trouble item' src={props.src} />
+        </div>
+    )
+}
 const settings = {
     arrows: true,
     slidesToShow: 1,

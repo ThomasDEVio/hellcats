@@ -30,8 +30,10 @@ export function DesktopMenu() {
                 </Link>
             </div>
             <div>
+                <Link href="https://migration.oneplanetnft.io/"><a>MIGRATE</a></Link>
                 <Link href="/vision"><a>VISION</a></Link>
                 <Link href="/clubhouse"><a>THE CLUBHOUSE</a></Link>
+                <Link href="/staking"><a>STAKING</a></Link>
                 <a href="#"><Image width={27} height={22} alt='Twitter' src={twitter} /></a>
                 <a href="#"><Image width={27} height={14} alt='Medium' src={medium} /></a>
                 <a href="#"><Image width={27} height={19} alt='Discord' src={discord} /></a>
@@ -53,6 +55,8 @@ export function MobileMenu() {
                     <li onClick={() => toggleMobileMenu()}><Link href="/"><h2>HOME</h2></Link></li>
                     <li onClick={() => toggleMobileMenu()}><Link href="/vision"><h2>VISION</h2></Link></li>
                     <li onClick={() => toggleMobileMenu()}><Link href="/clubhouse"><h2>THE CLUBHOUSE</h2></Link></li>
+                    <li onClick={() => toggleMobileMenu()}><Link href="/staking"><h2>STAKING</h2></Link></li>
+                    <li onClick={() => toggleMobileMenu()}><Link href="https://migration.oneplanetnft.io/"><h2>MIGRATE</h2></Link></li>
                 </ul>
 
                 <div className="mobile_social_menu">

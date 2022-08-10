@@ -1,6 +1,8 @@
 
 .double_trouble{
-    background-color: #C6061E;
+    background-color: #C6061E!important;
+    background-image: url(../public/images/smoked_out.png);
+    background-size: cover;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -24,25 +26,7 @@
 .double_trouble h2:last-of-type{
     margin-bottom: -15px;
 }
-.clubhouse_grid{
-    display: flex;
-    flex-wrap: wrap;
-}
 
-.clubhouse_grid{
-    display: flex;
-    flex-wrap: wrap;
-    margin-left: -1%;
-}
-.clubhouse_grid > div{
-    width: 33.33%;
-    box-sizing: border-box;
-    overflow: hidden;
-    padding: 2.5%;
-}
-.clubhouse_grid > div > *{
-    transform: scale(1.1);
-}
 .slider{
     margin:0 0 50px;
 }
@@ -52,13 +36,13 @@
     border-radius: 5px;
     width: fit-content;  
     padding: 15px;
-    margin: 20px 10px;
+    margin: 20px auto;
     text-transform: uppercase;
 }
 .team_member h4{
     font-weight: 600;
     margin: 5px 0 10px;
-    font-size: 1.3rem;
+    font-size: 1rem;
     line-height: 0.9rem;
 }
 .team_member h5{
@@ -66,7 +50,24 @@
     margin:0;
 }
 
+.trouble_item{
+    padding: 10px;
+    box-shadow: 0px 0px 3px 1px rgba(0, 0, 0, 0.11);
+    border-radius: 5px;
+    margin: 10px;
+}
+.trouble_item img,
+.trouble_item span{
+    width: 100%!important;
+    height: auto;
+}
 @media (min-width: 769px){
+    .trouble_item img{
+        filter:grayscale(1)
+    }
+    .trouble_item img:hover{
+        filter:grayscale(0)
+    }
     .double_trouble h2{
         font-size: 10vw;
         line-height: 8vw;
@@ -162,14 +163,24 @@
         width: 31%;
         margin: 1%;
     }
-
     .team_grid > div > div{
         margin: 0;
         height: 100%;
     }
+    .clubhouse_slider_container .trouble_slider{
+        width: 100%;
+        padding: 20px;
+    }
+    
 }
 
-@media (max-width: 1200px)and(min-width: 769px){
+@media (max-width: 769px) {
+    
+    .double_trouble{
+        background-size: contain;
+    }
+}
+@media (max-width: 1200px) and (min-width: 769px){
     .team_grid > div{
         width: 47%;
         margin: 1.5%;

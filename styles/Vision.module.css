@@ -19,10 +19,11 @@
     font-size: 15vw;
 }
 .vision_container img{
-    transform: scale(1.19);
+    /* transform: scale(1.19); */
     margin: auto;
     margin-left: -5%;
     margin-top: 50px;
+    max-width: 100%;
 }
 .vision_overlay_menu{
     background: #F5F5F5;
@@ -39,8 +40,7 @@
     justify-content: space-between;
 }
 .vision_overlay_menu img{
-    margin: 0;
-    transform: none;
+    margin: auto!important;
 }
 .overlay_title{
     display: flex;
@@ -132,13 +132,14 @@
     }
     .vision_container h2{
         font-size: 96px;
-        line-height: 40px;
+        line-height: 60px;
         font-weight: 400;
     }
     .visions_container img{
         width: 100%;
         margin: auto;
         transform: none;
+        max-height: 70%;
     }
     .vision_container.vision_nr_01{
         padding-bottom: 0;
@@ -302,11 +303,11 @@
     background: #f1f1f1;
   }
 
-  @media (max-width: 1600px){
+@media (max-width: 1600px){
     .overlay_title h3{
         font-size: 100px;
     }
-  }
+}
 @media (max-width: 1400px){
     .overlay_title h3{
         font-size: 90px;
@@ -332,9 +333,24 @@
         font-size: 50px;
         line-height: 60px;
     }
-        
     .multichain_desktop h2{
         font-size: 1.5rem;
         padding: 0 10px;
+    }
+}
+@media (max-width: 768px){
+    .vision_container:nth-child(2) > img{
+       transform: scale(1.19); 
+    }
+    .vision_container:nth-child(2) .vision_overlay_menu img{
+        transform: rotate(-20deg);
+        max-width: 60%;
+        margin: auto;
+    }
+    .vision_overlay_texts h3{
+        font-size: 35px;
+    }
+    .overlay_title + p{
+        margin-top: 0;
     }
 }
