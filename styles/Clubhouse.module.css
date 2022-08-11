@@ -61,6 +61,7 @@
     width: 100%!important;
     height: auto;
 }
+
 @media (min-width: 769px){
     .trouble_item img{
         filter:grayscale(1)
@@ -205,5 +206,15 @@
     .double_trouble{
         padding: 7vw 5vw;
         align-items: baseline;
+    }
+}
+@media (max-width: 340px){
+    .team_member h5{
+        min-height: 50px;
+    }
+}
+@media (max-width: 313px){
+    .team_member h5{
+        min-height: 75x;
     }
 }
