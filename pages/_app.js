@@ -4,7 +4,6 @@ import Head from 'next/head'
 import Menu from '../components/menu.jsx'
 import React, { Component, useState, useEffect } from "react";
 
-console.log(process.env.NEXT_PUBLIC_PREFIX)
 export function ClientOnly({ children, ...delegated }) {
   const [hasMounted, setHasMounted] = useState(false);
   useEffect(() => {

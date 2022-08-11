@@ -20,6 +20,10 @@ import overlay_desktop from '../public/images/three_cats_desktop.png'
 import trouble_slider_one from '../public/images/trouble_slider_one.png'
 import trouble_slider_two from '../public/images/trouble_slider_two.png'
 import trouble_slider_three from '../public/images/trouble_slider_three.png'
+let slider_interval = 5000;
+if(process.env.NEXT_PUBLIC_PREFIX == "/hellcats") {
+    slider_interval = 50000;
+}
 
 export default function Home() {
     const Mobile = useMediaQuery({ query: '(max-width: 768px)' })
@@ -27,7 +31,7 @@ export default function Home() {
     let clubhouse_indicator_1 = "",
         clubhouse_indicator_2 = "",
         clubhouse_indicator_3 = "";
-    const [state, setState] = useState("")
+    const [state, setState] = useState("");
 
     if (state === 1) {
         clubhouse_indicator_1 = 'clubhouse_indicator';
@@ -165,7 +169,7 @@ const trouble_slider_settings = {
     dotsClass: "trouble-dots",
     infinite: true,
     speed: 2000,
-    autoplaySpeed: 5000,
+    autoplaySpeed: slider_interval,
     responsive: [
 
         {
@@ -210,7 +214,7 @@ const settings = {
     centerMode: true,
     infinite: true,
     speed: 2000,
-    autoplaySpeed: 50000,
+    autoplaySpeed: slider_interval,
     // responsive: [
 
     //     {
