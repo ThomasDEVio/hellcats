@@ -33,16 +33,16 @@ export function DesktopMenu() {
                 </Link>
             </div>
             <div>
-                <Link href="https://migration.oneplanetnft.io/"><a>MIGRATE</a></Link>
+                <Link href="https://migration.oneplanetnft.io/"><a className="migrateMenuLink">MIGRATE</a></Link>
                 <Link href="/vision"><a className={`${router.pathname === '/vision'
                   ? 'activeMenu' : 'notActiveMenu'}`}>VISION</a></Link>
                 <Link href="/clubhouse"><a className={`${router.pathname === '/clubhouse'
                   ? 'activeMenu' : 'notActiveMenu'}`}>THE CLUBHOUSE</a></Link>
                 <Link href="/staking"><a className={`${router.pathname === '/staking'
                   ? 'activeMenu' : 'notActiveMenu'}`}>STAKING</a></Link>
-                <a target="_blank" rel="noreferrer" href="https://twitter.com/HellCatsNFT"><Image width={27} height={22} alt='Twitter' src={twitter} /></a>
-                <a target="_blank" rel="noreferrer" href="https://hellcatsnft.medium.com/"><Image width={27} height={14} alt='Medium' src={medium} /></a>
-                <a target="_blank" rel="noreferrer" href="https://discord.gg/hellcatsnft"><Image width={27} height={19} alt='Discord' src={discord} /></a>
+                <a className="social_links" target="_blank" rel="noreferrer" href="https://twitter.com/HellCatsNFT"><Image width={27} height={22} alt='Twitter' src={twitter} /></a>
+                <a className="social_links" target="_blank" rel="noreferrer" href="https://hellcatsnft.medium.com/"><Image width={27} height={14} alt='Medium' src={medium} /></a>
+                <a className="social_links" target="_blank" rel="noreferrer" href="https://discord.gg/hellcatsnft"><Image width={27} height={19} alt='Discord' src={discord} /></a>
             </div>
         </div>
     )

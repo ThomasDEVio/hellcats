@@ -171,9 +171,7 @@ p{
   border-radius: 5px;
   color: #fff;
   padding: 6px 25px;
-  /* display: inline-flex;
-  justify-content: center;
-  align-items: center; */
+  transition: 0.2s linear;
   display: inline-flex;
   margin: 0 10px;
   align-items: center;
@@ -188,8 +186,20 @@ p{
   color: #C6061E!important;
   border-color:#C6061E!important;
 }
+.desktop_menu .migrateMenuLink:hover{
+  background-color: transparent!important;
+  color: #8247E5!important;
+  border-color: #8247E5!important;
+}
 .mobile_menu_overlay .activeMenu{
   text-decoration: underline;
+}
+.social_links:hover{
+  transition: 0.2s linear;
+  background-color: #fff;
+}
+.social_links:hover img{
+  filter: brightness(0) saturate(100%) invert(18%) sepia(69%) saturate(6563%) hue-rotate(346deg) brightness(76%) contrast(107%);
 }
 
 @media (min-width: 769px){
