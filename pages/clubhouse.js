@@ -129,7 +129,7 @@ function AllTeamMembers() {
             <div><TeamMember src={taylor} role="CO-FOUNDER" name="Taylor Arnold" desc="started HellCats as a way to make friends." /></div>
             <div><TeamMember src={dimitri} role="CO-FOUNDER" name="DIMITRI PANOTIS" desc="DECIDED HE WAS COUGHING UP TOO MANY FUR BALLS." /></div>
             <div><TeamMember src={lucas} role="PROJECT LEAD" name="Lucas Salazar" desc="likes eating his tuna on a strict schedule." /></div>
-            <div><TeamMember src={gabriel} role="MARKETING MANAGER" name="GABRIEL FOOS" desc="knower of things, destroyer of stuff" /></div>
+            <div><TeamMember src={gabriel} role="MARKETING MANAGER" name="GABRIEL FOO" desc="knower of things, destroyer of stuff" /></div>
             <div><TeamMember src={ki77y} role="TECHNICAL DEVELOPER" name="KI77Y" desc="A wizard who will insult you with Discord Bots." /></div>
             <div><TeamMember src={jake} role="ART DIRECTOR" name="Jake Mackessy" desc="used up eight of his nine lives..." /></div>
             <div><TeamMember src={reeves} role="HEAD OF PARTNERSHIPS" name="Simon Reeves" desc="the Cat in the Hat, also likes cotton balls." /></div>
@@ -165,7 +165,7 @@ const trouble_slider_settings = {
     dotsClass: "trouble-dots",
     infinite: true,
     speed: 2000,
-    autoplaySpeed: 50000,
+    autoplaySpeed: 5000,
     responsive: [
 
         {
@@ -185,9 +185,6 @@ export class TroubleSlider extends Component {
         return (
             <div className={styles.trouble_slider}>
                 <Slider {...trouble_slider_settings}>
-                    <div><TroubleItem src={trouble_slider_one} /></div>
-                    <div><TroubleItem src={trouble_slider_two} /></div>
-                    <div><TroubleItem src={trouble_slider_three} /></div>
                     <div><TroubleItem src={trouble_slider_one} /></div>
                     <div><TroubleItem src={trouble_slider_two} /></div>
                     <div><TroubleItem src={trouble_slider_three} /></div>
@@ -234,7 +231,7 @@ export class TeamCarousel extends Component {
                     <div><TeamMember src={taylor} role="CO-FOUNDER" name="Taylor Arnold" desc="started HellCats as a way to make friends." /></div>
                     <div><TeamMember src={dimitri} role="CO-FOUNDER" name="DIMITRI PANOTIS" desc="DECIDED HE WAS COUGHING UP TOO MANY FUR BALLS." /></div>
                     <div><TeamMember src={lucas} role="PROJECT LEAD" name="Lucas Salazar" desc="likes eating his tuna on a strict schedule." /></div>
-                    <div><TeamMember src={gabriel} role="MARKETING MANAGER" name="GABRIEL FOOS" desc="knower of things, destroyer of stuff" /></div>
+                    <div><TeamMember src={gabriel} role="MARKETING MANAGER" name="GABRIEL FOO" desc="knower of things, destroyer of stuff" /></div>
                     <div><TeamMember src={ki77y} role="TECHNICAL DEVELOPER" name="KI77Y" desc="A wizard who will insult you with Discord Bots." /></div>
                     <div><TeamMember src={jake} role="ART DIRECTOR" name="Jake Mackessy" desc="used up eight of his nine lives..." /></div>
                     <div><TeamMember src={reeves} role="HEAD OF PARTNERSHIPS" name="Simon Reeves" desc="the Cat in the Hat, also likes cotton balls." /></div>

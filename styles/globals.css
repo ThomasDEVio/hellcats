@@ -1,29 +1,3 @@
-@font-face {
-  font-family: "AlumniSans";
-  src: url("/hellcats/fonts/AlumniSans-Black.ttf") format("truetype");
-  font-display: swap;
-  font-weight: bold;
-}
-@font-face {
-  font-family: "AlumniSans";
-  src: url("/hellcats/fonts/AlumniSans-Regular.ttf") format("truetype");
-  font-display: swap;
-  font-weight: 400;
-}
-@font-face {
-  font-family: "AlumniSans";
-  src: url("/hellcats/fonts/AlumniSans-SemiBold.ttf") format("truetype");
-  font-display: swap;
-  font-weight: 500;
-}
-@font-face {
-  font-family: "AlumniSans";
-  src: url("/hellcats/fonts/AlumniSans-Bold.ttf") format("truetype");
-  font-display: swap;
-  font-weight: 600;
-}
-
-
 html,
 body {
   padding: 0;
@@ -203,9 +177,19 @@ p{
   display: inline-flex;
   margin: 0 10px;
   align-items: center;
+  border: 2px transparent solid;
 }
 .desktop_menu a img{
   min-width: 20px;
+}
+.desktop_menu .activeMenu,
+.desktop_menu .notActiveMenu:hover{
+  background-color: transparent!important;
+  color: #C6061E!important;
+  border-color:#C6061E!important;
+}
+.mobile_menu_overlay .activeMenu{
+  text-decoration: underline;
 }
 
 @media (min-width: 769px){
@@ -338,7 +322,6 @@ html {
   .vision_nr_03 h2{
     font-size: 50px!important;
     line-height: 40px!important;
-    z-index: 999;
     position: relative;
   }
   .vision_nr_01 h1,

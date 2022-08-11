@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  basePath: '/hellcats',
+  basePath: process.env.NEXT_PUBLIC_PREFIX,
   experimental: { images: { layoutRaw: true } }
 }
 

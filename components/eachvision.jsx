@@ -41,7 +41,7 @@ export default function Vision(props) {
                 <img src={overlay_image} alt="" layout="fill" />
 
                 <button className={styles.overlay_close} onClick={() => toggleOverlay()}>
-                    <Image src="/hellcats/images/close.svg" alt="Close" layout="fill"/>
+                    <Image src={process.env.NEXT_PUBLIC_PREFIX+"/images/close.svg"} alt="Close" layout="fill"/>
                 </button>
             </div>
         )

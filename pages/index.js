@@ -31,7 +31,7 @@ function DesktopPage() {
       </span>
 
       <span className={styles.homepage_desktop_image}>
-        <Image priority alt='' src={double_trouble_desktop} height="100%" layout="fixed" />
+        <Image priority alt='' src={double_trouble_desktop} height="100%" layout="raw" />
       </span>
 
     </>
