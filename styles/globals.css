@@ -14,6 +14,9 @@ a {
 
 * {
   box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none; /*Safari*/
+  -moz-user-select: none; /*Firefox*/
 }
 
 button{
@@ -56,6 +59,7 @@ ul{
   justify-content: space-between;
   align-items: center;
   box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.11);
+  min-height: 96px;
 }
 .mobile_menu_container button{
   margin-top: 15px;
@@ -281,6 +285,13 @@ p{
     background-color: #000000!important;
     opacity: 0.9!important;
   }
+
+
+  /* web3 css parts */
+  .connectWallet{
+    margin-left: 3rem!important;
+  }
+
   
 }
 html {
@@ -356,6 +367,20 @@ html {
       max-width: 70%;
       padding-bottom: 50px;
   }
+  .connectWallet{
+    background-color: #C6061E;
+    color: #fff;
+    padding: 10px;
+    border-radius: 5px;
+    display: block;
+    text-align: center;
+  }
+  .mobileMenuOverlayOpened{
+    box-shadow: none;
+  }
+  .mobileMenuOverlayOpened + span div.mobile_menu_overlay{
+    padding-top: 0!important;
+  }
 }
 
 
@@ -364,3 +389,17 @@ html {
     top: 48%;
   }
 }
+
+.disconnectButton{
+  background-color: #fff!important;
+  padding: 6px 15px!important;
+  display: block;
+}
+
+.stakingHeader{
+  font-size: 5rem;
+  text-transform: uppercase;
+  color: #C6061E;
+  margin: 0;
+}
+

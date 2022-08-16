@@ -3,6 +3,8 @@ import '../styles/fonts.css'
 import Head from 'next/head'
 import Menu from '../components/menu.jsx'
 import React, { Component, useState, useEffect } from "react";
+import { useRouter } from 'next/router';
+import  Script  from 'next/script';
 
 export function ClientOnly({ children, ...delegated }) {
   const [hasMounted, setHasMounted] = useState(false);
@@ -16,16 +18,20 @@ export function ClientOnly({ children, ...delegated }) {
 }
 
 function MyApp({ Component, pageProps }) {
+  const router = useRouter();
+
   return (
     <ClientOnly>
       <Head>
         <title>HellCats</title>
         <meta name="description" content="HellCats official website #RAISEHELL" />
         <link rel="icon" href={process.env.NEXT_PUBLIC_PREFIX+"/favicon.png"} />
-        <script defer data-domain="hellcatsnft.com" src="https://plausible.thomasdev.io/js/plausible.js"></script>
 
       </Head>
-      <Menu />
+      
+      <Script strategy="lazyOnload"  src="https://plausible.thomasdev.io/js/plausible.js"/>
+      {router.pathname === '/staking_test' ? <Menu web3={true} /> : <Menu />}
+
       <Component {...pageProps} />
     </ClientOnly>
   )
