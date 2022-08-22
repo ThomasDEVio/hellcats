@@ -1,10 +1,49 @@
 .tabContainer{
     display: flex;
 }
-.tabContainer .tabHead{
+.tabHead{
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     background: #F5F5F5;
     box-shadow: 0px 0px 3px 1px rgba(0, 0, 0, 0.25);
+    padding: 30px 0;
+    min-height: 70vh;
+    margin-right: 20px;
+}
+.tabHead a{
+    display: flex;
+    align-items: center;
+    padding: 12px 19px;
+    padding-right: 5vw;
+}
+.tabHead a h5{
+    font-style: normal;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 20px;
+    letter-spacing: 0.02em;
+    margin: 0;
+    padding-left: 11px;
+}
+.tabHead a span{
+    display: block;
+    width: 20px!important;
+    height: 20px;
+    position: relative;
+}
+.tabBody {
+    background: #F5F5F5;
+    box-shadow: 0px 0px 3px 1px rgba(0, 0, 0, 0.25);
+    width: 100%;
+    padding: 1.5rem 2rem 0.8rem;
+}
+.tabBody h5{
+    font-weight: 400;
+    font-size: 1.15rem;
+    line-height: normal;
+    margin: 0;
+}
+.dashboardContainers:not(:last-child){
+    margin-bottom: 50px;
 }

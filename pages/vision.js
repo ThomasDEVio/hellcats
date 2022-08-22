@@ -18,7 +18,7 @@ export default function Home() {
                 <EachVision number="03" title="WORLD AND LORE" img={process.env.NEXT_PUBLIC_PREFIX+"/images/vision_three" + desktop + ".png"}>Just like us as individuals, every HellCat and HellHound has a story. We want to share that story with the world, be it through art&nbsp;&&nbsp;comics or even other avenues such as film&nbsp;&&nbsp;animation.<br />The Cat Caper comic marks the first glimpse into the world of the Troublemakers and who they are.<br />Through the expansion of the Troublemakers universe, lore and our community, we aim to be a formidable force in media and pop culture as THE brand of the metaverse.</EachVision>
             </div>
 
-            <Multichain />
+            {/* <Multichain /> */}
 
         </div>
     )

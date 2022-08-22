@@ -12,7 +12,7 @@ export default function Staking() {
     return (
         <>
             <div className={styles.Staking_container + " container"}>
-                <h1 className='stakingHeader'>staking & rewards</h1>
+                <h1 className='stakingHeader'>staking &amp; rewards</h1>
                 <Tabs />
             </div>
         </>
