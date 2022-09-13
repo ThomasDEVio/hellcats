@@ -78,7 +78,7 @@ export function DesktopMenu(props) {
                   ? 'activeMenu' : 'notActiveMenu'}`}>STAKING</a></Link>
                 <a className="social_links" target="_blank" rel="noreferrer" href="https://twitter.com/HellCatsNFT"><Image width={27} height={22} alt='Twitter' src={twitter} /></a>
                 <a className="social_links" target="_blank" rel="noreferrer" href="https://hellcatsnft.medium.com/"><Image width={27} height={14} alt='Medium' src={medium} /></a>
-                <a className="social_links" target="_blank" rel="noreferrer" href="https://discord.gg/hellcatsnft"><Image width={27} height={19} alt='Discord' src={discord} /></a>
+                <a className="social_links" target="_blank" rel="noreferrer" href="https://discord.gg/Gn2K6e2C5b"><Image width={27} height={19} alt='Discord' src={discord} /></a>
             
                 {web3 ? <ConnectWallet /> : null}
             </div>
@@ -111,7 +111,7 @@ export function MobileMenu(props) {
                 <div className="mobile_social_menu">
                     <a target="_blank" rel="noreferrer" href="https://twitter.com/HellCatsNFT"><Image width={27} height={22} alt='Twitter' src={twitter} /></a>
                     <a target="_blank" rel="noreferrer" href="https://hellcatsnft.medium.com/"><Image width={27} height={14} alt='Medium' src={medium} /></a>
-                    <a target="_blank" rel="noreferrer" href="https://discord.gg/hellcatsnft"><Image width={27} height={19} alt='Discord' src={discord} /></a>
+                    <a target="_blank" rel="noreferrer" href="https://discord.gg/Gn2K6e2C5b"><Image width={27} height={19} alt='Discord' src={discord} /></a>
                 </div>
             </div>
         )

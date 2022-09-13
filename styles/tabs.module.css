@@ -11,6 +11,9 @@
     min-height: 70vh;
     margin-right: 20px;
 }
+.tabHead div{
+    margin: 8px -2px 8px 0
+}
 .tabHead a{
     display: flex;
     align-items: center;
@@ -25,6 +28,7 @@
     letter-spacing: 0.02em;
     margin: 0;
     padding-left: 11px;
+    white-space: nowrap;
 }
 .tabHead a span{
     display: block;
@@ -38,12 +42,140 @@
     width: 100%;
     padding: 1.5rem 2rem 0.8rem;
 }
+.tabBody > div{
+    height: 100%;
+}
 .tabBody h5{
     font-weight: 400;
     font-size: 1.15rem;
     line-height: normal;
     margin: 0;
 }
+
 .dashboardContainers:not(:last-child){
-    margin-bottom: 50px;
+    margin-bottom: 30px;
+}
+.dashboardContainers:first-of-type{
+    margin-top: 20px;
+}
+
+.searchFormStaking{
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+}
+.searchFormStaking button{
+    background-color: #fff;
+    display: inline-flex;
+    align-items: center;
+    font-size: 1.25rem;
+    font-weight: 600;
+    padding: 8px;
+    margin-left: 15px;
+    box-shadow: 0px 0px 2px 1px rgba(0, 0, 0, 0.11);
+    border-radius: 5px; 
+}
+.searchFormStaking button span{
+    margin-right: 5px!important;
+}
+.searchFormStaking > div:first-of-type{
+    background-color: white;
+    position: relative;
+    box-shadow: 0px 0px 2px 1px rgba(0, 0, 0, 0.11);
+    padding: 4px 10px;    
+    border-radius: 5px;
+    vertical-align: middle;
+    display: inline-flex;
+    align-items: center;
+}
+.searchFormStaking input::placeholder{
+    font-weight: 600;
+    color: #000;
+}
+.searchFormStaking input{
+    background-color: transparent;
+    border: none;
+    font-size: 1.2rem;
+}
+.FilterContainer{
+    position: relative;
+}
+.FilterContainer > div{
+    position: absolute;
+    left: 15px;
+    top: calc(100% + 15px);
+    display: flex;
+    background-color: #fff;
+    flex-direction: column;
+    box-shadow: 0px 0px 2px 1px rgba(0, 0, 0, 0.11);
+    border-radius: 5px;
+    padding: 5px 8px;
+    z-index: 9999;
+}
+.FilterContainer label{
+    font-size: 1.35rem;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+}
+.FilterContainer input{
+    display: none;
+}
+.FilterContainer span{
+    border: 1px solid #C6061E;
+    border-radius: 3px;
+    width: 17px;
+    height: 17px;
+    display: inline-block;
+    margin-right: 8px;
+    position: relative;
+}
+.FilterContainer input:checked + span{
+    background-color: #C6061E;
+}
+.FilterContainer input:checked + span:before{
+    content: "✔";
+    color: #fff;
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: auto;
+    top: 0;
+    bottom: 0;
+    text-align: center;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.emptyWallet{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100%;
+    max-width: 80%;
+    margin: 0 auto;
+}
+.emptyWallet h2{
+    color: #C6061E;
+    letter-spacing: 0.02em;
+    font-size: 3rem;
+    text-transform: uppercase;
+    margin: 20px auto;
+}
+.emptyWallet h5{
+    color: rgba(0, 0, 0, 0.9);
+    text-align: center;
+    text-transform: uppercase;
+    max-width: 85%;
+    margin: 0 0 1.5rem;
+}
+.emptyWallet button{
+    text-align: center;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    background: #C6061E;
+    border-radius: 5px;
+    padding: 5px 23px;
+    font-size: 1.4rem;
 }

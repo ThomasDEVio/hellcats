@@ -4,6 +4,7 @@ import double_trouble_mobile from '../public/images/double_trouble_mobile.png'
 import double_trouble_desktop from '../public/images/double_trouble_desktop.png'
 import double_trouble from '../public/images/double_trouble.png'
 import { useMediaQuery } from 'react-responsive'
+import ImageRaw from 'next/future/image'
 
 
 export default function Home() {
@@ -31,7 +32,7 @@ function DesktopPage() {
       </span>
 
       <span className={styles.homepage_desktop_image}>
-        <Image priority alt='' src={double_trouble_desktop} height="100%" layout="raw" />
+        <ImageRaw priority alt='' src={double_trouble_desktop} layout="raw" />
       </span>
 
     </>

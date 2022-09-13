@@ -58,6 +58,7 @@
     }
     .Staking_container{
         text-align: center;
+        min-height: 100vh;
     }
     .Staking_container h1 span{
         position: absolute;

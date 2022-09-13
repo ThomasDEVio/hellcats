@@ -2,10 +2,15 @@ import Link from "next/link"
 import { withRouter } from "next/router"
 import styles from '../styles/tabs.module.css'
 import Image from "next/image"
-import Statsbox from "../components/statsbox.jsx"
+import {Statsbox} from "../components/statsbox.jsx"
 import {LatestItem} from "../components/items.jsx"
 import {WalletItem} from "../components/items.jsx"
 import {StakedItem} from "../components/items.jsx"
+import {MarketplaceItem} from "../components/items.jsx"
+import Search_icon from "../public/images/staking/search_icon.png"
+import filter from "../public/images/staking/filter.png"
+import sort from "../public/images/staking/sort.png"
+import { useState } from "react"
 
 function TabHeadLink(props){
   return (
@@ -87,9 +92,25 @@ function Dashboard(){
     )
 }
 function Wallet(){
+  let random = Math.floor(Math.random() * 10);
+
+  function EmptyWallet(){
+    return (
+      <div className={styles.emptyWallet}>
+        <h2>This wallet does not hold any hellcats!</h2>
+        <h5>The staking system reserved exclusively for members of HellCats &amp; HellHounds.
+You can find your Cats &amp; Hounds on the following marketplaces:</h5>
+        <button>BUY ON MAGIC EDEN</button>
+      </div>
+    )
+  }
   return (
       <div>
-        <div className='statsboxContainer'>
+        {random <= 2 ? 
+
+        <EmptyWallet /> 
+        : 
+        <div className='statsboxContainer statsboxContainerScrollable'>
           <WalletItem img="temp1" title="HELLCAT #2345" subtitle="amount: 1 nft" />
           <WalletItem img="temp2" title="hellcat #2345" subtitle="amount: 1 nft" />
           <WalletItem img="temp3" title="kyojin wl spot" subtitle="amount: 2 wl spots" />
@@ -100,14 +121,16 @@ function Wallet(){
           <WalletItem img="temp2" title="hellcat #2345" subtitle="amount: 1 nft" />
           <WalletItem img="temp3" title="kyojin wl spot" subtitle="amount: 2 wl spots" />
           <WalletItem img="temp4" title="hellcat #2345" subtitle="amount: 1 nft" />
-        </div>
+        </div>}
+        
       </div>
   )
 }
+
 function Staked(){  //staked nfts
     return (
       <div>
-        <div className='statsboxContainer'>
+        <div className='statsboxContainer statsboxContainerScrollable'>
           <StakedItem img="temp2" title="HELLCAT #2345" subtitle="amount: 1 nft" />
           <StakedItem img="temp4" title="hellcat #2345" subtitle="amount: 1 nft" />
           <StakedItem img="temp3" title="kyojin wl spot" subtitle="amount: 2 wl spots" />
@@ -116,14 +139,79 @@ function Staked(){  //staked nfts
       </div>
     )
 }
+function FilterContainer(){
+  return (
+    <div>
+      <label><input type="checkbox" value='NFTs'/><span></span>NFTs</label>
+      <label><input type="checkbox" value='Merchandise'/><span></span>Merchandise</label>
+      <label><input type="checkbox" value='Vouchers'/><span></span>Vouchers</label>
+      <label><input type="checkbox" value='Whitelist'/><span></span>Whitelist</label>
+      <label><input type="checkbox" value='Hellcoins'/><span></span>Hellcoins</label>
+      <label><input type="checkbox" value='Metaverse items'/><span></span>Metaverse items</label>
+    </div>
+  )
+}
+function Filter(){
+  const [toggleFilter, setToggleFilter] = useState(false);
+  function filterToggle(event){
+    event.preventDefault()
+    if(toggleFilter){
+      setToggleFilter(false)
+    }else{
+      setToggleFilter(true)
+    }
+  }
+  return (
+    <span className={styles.FilterContainer}>
+      <button onClick={(event)=>filterToggle(event)}><Image alt="" src={filter}/>FILTER</button>
+      {toggleFilter && <FilterContainer />}
+    </span>
+  )
+}
+function ReSort(){
+  const [lowOrHighFirst, setLowOrHighFirst] = useState("low");
+  const [buttonText, setButtonText] = useState("LOW TO HIGH");
+
+  function sortFunc(event){
+    event.preventDefault();
+    if(lowOrHighFirst === "low"){
+      setLowOrHighFirst("high");
+      setButtonText("HIGH TO LOW");
+    }else{
+      setLowOrHighFirst("low");
+      setButtonText("LOW TO HIGH");
+    }
+  }
+  return (
+    <button onClick={(event)=>sortFunc(event)}><Image alt="" src={sort}/>{buttonText}</button>
+  )
+}
+function SearchFormStaking(){
+  async function handleSearch(event){
+    console.log(event.target.value) //handle search logic here
+  }
+  return(
+    <form className={styles.searchFormStaking} onChange={handleSearch} >
+      <div>
+        <input type='text' name='search' placeholder="SEARCH..." />
+        <Image alt="" src={Search_icon} />
+      </div>
+      <div>
+        <Filter />
+        <ReSort/>
+      </div>
+    </form>
+  )
+}
 function Marketplace(){
     return (
       <div>
-        <div className='statsboxContainer'>
-          <LatestItem img="temp4" title="HELLCAT #2345" subtitle="amount: 1 nft" />
-          <LatestItem img="temp2" title="hellcat #2345" subtitle="amount: 1 nft" />
-          <LatestItem img="temp1" title="kyojin wl spot" subtitle="amount: 2 wl spots" />
-          <LatestItem img="temp3" title="hellcat #2345" subtitle="amount: 1 nft" />
+        <SearchFormStaking />
+        <div className='statsboxContainer statsboxContainerScrollable'>
+          <MarketplaceItem img="temp4" type="auction" title="HELLCAT #2345" subtitle="amount: 1 nft" />
+          <MarketplaceItem img="temp2" type="buy_now" title="hellcat #2345" subtitle="amount: 1 nft" />
+          <MarketplaceItem img="temp1" type="raffle"  title="kyojin wl spot" subtitle="amount: 2 wl spots" />
+          <MarketplaceItem img="temp3" type="auction" title="hellcat #2345" subtitle="amount: 1 nft" />
         </div>
       </div>
     )
@@ -131,7 +219,8 @@ function Marketplace(){
 function Purchased(){
     return (
       <div>
-        <div className='statsboxContainer'>
+      <SearchFormStaking />
+        <div className='statsboxContainer statsboxContainerScrollable'>
           <LatestItem img="temp3" title="HELLCAT #2345" subtitle="amount: 1 nft" />
           <LatestItem img="temp4" title="hellcat #2345" subtitle="amount: 1 nft" />
           <LatestItem img="temp1" title="kyojin wl spot" subtitle="amount: 2 wl spots" />

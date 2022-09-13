@@ -1,12 +1,20 @@
 html,
-body {
+body{
   padding: 0;
   margin: 0;
   font-family: AlumniSans, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
     Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
-    font-size: 16px;
+  font-size: 16px;
 }
-
+button{
+  font-family: AlumniSans, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
+    Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  cursor: pointer;
+}
+input{
+  font-family: AlumniSans, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
+    Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+}
 a {
   color: inherit;
   text-decoration: none;
@@ -17,6 +25,10 @@ a {
   user-select: none;
   -webkit-user-select: none; /*Safari*/
   -moz-user-select: none; /*Firefox*/
+}
+
+b{
+  font-weight: 600;
 }
 
 button{
@@ -31,6 +43,12 @@ ul{
   padding-left: 0;
   list-style-type: none;
 }
+
+picture img{
+  margin-bottom: -6px;
+}
+
+
 .animation-enter {
   opacity: 0.01;
 }
@@ -116,6 +134,11 @@ p{
 }
 .subtitle + p{
   margin-top: 0;
+}
+.team_slider .slick-track .slick-slide {
+  display:flex;
+  padding: 20px;
+  justify-content:center;
 }
 .slick-dots li button:before{
   display: inline-block;
@@ -322,8 +345,33 @@ html {
   background-color: #C6061E;
 }
 
-
-
+.red_button{
+  background-color: #C6061E;
+  border-radius: 5px;
+  font-size: 1.2rem;
+  display: block;
+  width: 100%;
+  margin: 7px auto;
+  color: #fff;
+  font-weight: 600;
+  padding: 7px;
+  line-height: 1.2rem;
+  border: 1px solid #C6061E;
+  transition: 0.15s linear;
+}
+.red_button:hover{
+  background-color: #fff;
+  color: #C6061E;
+}
+.red_button + button{
+  background-color: #fff;
+  border-color: #C6061E;
+  color: #C6061E;
+}
+.red_button + button:hover{
+  background-color: #C6061E;
+  color: #fff;
+}
 
 
 @media (max-width: 1650px){
@@ -413,7 +461,6 @@ html {
 .activeTab{
   background-color: #C6061E;
   color: #fff;
-  margin-right: -2px;
 }
 .activeTab img{
   filter: brightness(0) saturate(100%) invert(100%) sepia(93%) saturate(0%) hue-rotate(201deg) brightness(106%) contrast(106%);
@@ -424,7 +471,14 @@ html {
   flex-wrap: wrap;
   margin: 0 -10px;
   max-height: 590px;
-  overflow-y: scroll;
+  align-items: stretch;
+}
+/* .statsboxContainer::after {
+  content: "";
+  flex: auto;
+} */
+.statsboxContainerScrollable{
+  overflow-y: auto;
 }
 /* width */
 ::-webkit-scrollbar {
@@ -443,3 +497,6 @@ html {
   background: #C6061E;
   border-radius: 86px;
 }
+
+
+

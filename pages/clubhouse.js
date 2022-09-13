@@ -16,10 +16,14 @@ import ki77y from '../public/images/team_members/ki77y.png'
 import jake from '../public/images/team_members/jake.png'
 import reeves from '../public/images/team_members/reeves.png'
 import crotty from '../public/images/team_members/crotty.png'
+import pinkas from '../public/images/team_members/pinkas.jpg'
+import thomas from '../public/images/team_members/thomas.jpg'
 import overlay_desktop from '../public/images/three_cats_desktop.png'
 import trouble_slider_one from '../public/images/trouble_slider_one.png'
 import trouble_slider_two from '../public/images/trouble_slider_two.png'
 import trouble_slider_three from '../public/images/trouble_slider_three.png'
+
+
 let slider_interval = 5000;
 if(process.env.NEXT_PUBLIC_PREFIX == "/hellcats") {
     slider_interval = 50000;
@@ -138,6 +142,8 @@ function AllTeamMembers() {
             <div><TeamMember src={jake} role="ART DIRECTOR" name="Jake Mackessy" desc="used up eight of his nine lives..." /></div>
             <div><TeamMember src={reeves} role="HEAD OF PARTNERSHIPS" name="Simon Reeves" desc="the Cat in the Hat, also likes cotton balls." /></div>
             <div><TeamMember src={crotty} role="Business Development" name="Simon Crotty" desc="The logical degenerate and advocate of all things iced out." /></div>
+            <div><TeamMember src={pinkas} role="UX/UI Designer" name="CryptoPinkas" desc="Likes milk, catnip, and delivering exceptional user experiences" /></div>
+            <div><TeamMember src={thomas} role="FULL STACK DEVELOPER" name="ThomasDEV" desc="Software wizard &amp; engineer, loves cats, cars and life" /></div>
         </>
     )
 }
@@ -230,7 +236,7 @@ const settings = {
 export class TeamCarousel extends Component {
     render() {
         return (
-            <div className={styles.slider}>
+            <div className={styles.slider+" team_slider"}>
                 <Slider {...settings}>
                     <div><TeamMember src={taylor} role="CO-FOUNDER" name="Taylor Arnold" desc="started HellCats as a way to make friends." /></div>
                     <div><TeamMember src={dimitri} role="CO-FOUNDER" name="DIMITRI PANOTIS" desc="DECIDED HE WAS COUGHING UP TOO MANY FUR BALLS." /></div>
@@ -240,7 +246,9 @@ export class TeamCarousel extends Component {
                     <div><TeamMember src={jake} role="ART DIRECTOR" name="Jake Mackessy" desc="used up eight of his nine lives..." /></div>
                     <div><TeamMember src={reeves} role="HEAD OF PARTNERSHIPS" name="Simon Reeves" desc="the Cat in the Hat, also likes cotton balls." /></div>
                     <div><TeamMember src={crotty} role="Business Development" name="Simon Crotty" desc="The logical degenerate and advocate of all things iced out." /></div>
-                </Slider>
+                    <div><TeamMember src={pinkas} role="UX/UI Designer" name="CryptoPinkas" desc="Likes milk, catnip, and delivering exceptional user experiences" /></div>
+                    <div><TeamMember src={thomas} role="FULL STACK DEVELOPER" name="ThomasDEV" desc="Software wizard &amp; engineer, loves cats, cars and life" /></div>
+        </Slider>
             </div>
         );
     }

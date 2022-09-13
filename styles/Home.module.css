@@ -80,6 +80,7 @@
   .homepage_desktop_image img{
     width: auto!important;
     min-width: unset!important;
+    height: 100%!important;
   }
   .homepage_desktop_image > *{
     min-height: 100%!important;
