@@ -1,5 +1,6 @@
 .tabContainer{
     display: flex;
+    justify-content: space-between;
 }
 .tabHead{
     display: flex;
@@ -245,7 +246,7 @@
         margin: 0;
     }
 }
-@media screen and (max-width: 1000px) {
+@media screen and (max-width: 999.9px) {
     .tabBody{
         max-width: 100%;
         margin-top: 80px;;

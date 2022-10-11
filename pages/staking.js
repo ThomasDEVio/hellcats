@@ -3,20 +3,18 @@ import styles from '../styles/Staking.module.css'
 import React, { Component, useState } from "react";
 import { useMediaQuery } from 'react-responsive'
 
-import sideCat from '../public/images/staking_placeholder.png'
 import sideCatMobile from '../public/images/staking_placeholder_mobile.png'
 import sideCatOverlay from '../public/images/staking_placeholder_overlay.png'
 import ImageRaw from 'next/future/image'
 export default function Staking() {
     const Mobile = useMediaQuery({ query: '(max-width: 768px)' })
-    const Desktop = useMediaQuery({ query: '(min-width: 769px)' })
+    const Desktop = useMediaQuery({ query: '(min-width: 769.9px)' })
 
     return (
         <>
             <div className={styles.Staking_container + " container"}>
                 {Desktop &&
                     <div className={styles.Placeholder_container}>
-                        <div><ImageRaw alt='' src={sideCat} loading="eager" layout='raw' /></div>
                         <div>
                             <h1>COMING SOON</h1>
                             <h4>TROUBLE IS BREWING...</h4>

@@ -33,7 +33,7 @@ function MyApp({ Component, pageProps }) {
       <Script strategy="lazyOnload"  src="https://plausible.thomasdev.io/js/plausible.js"/>
 
       <WalletContextProvider>
-        {router.pathname === '/staking_test' ? <Menu web3={true} /> : <Menu />}
+        {router.pathname === '/' ? <Menu home={true} /> : <Menu />}
         <Component {...pageProps} />
       </WalletContextProvider>
     </ClientOnly>

@@ -18,10 +18,10 @@
     line-height: normal;
     text-align: center;
     text-transform: uppercase;
-    margin-bottom: 5px;
     /* white-space: nowrap; */
     color: #2C363F;
     margin: 10px;
+    margin-bottom: 5px;
     font-size: 1rem;
     font-family:Arial, Helvetica, sans-serif;
 }
@@ -73,7 +73,7 @@
         font-size: 0.8rem;
     }
 }
-@media screen and (max-width: 1000px){
+@media screen and (max-width: 999.9px){
     .statsbox,
     .WhiteStatsbox{
         min-width: 90%;

@@ -13,7 +13,7 @@ div .Staking_container{
 
 
 
-@media screen and (max-width: 1000px){
+@media screen and (max-width: 999.9px){
   div .Staking_container{
     padding: 10px!important;
   }

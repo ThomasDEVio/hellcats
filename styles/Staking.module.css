@@ -13,13 +13,10 @@
     top: 0;
     background-color: #C6061E;
     display: flex;
-    align-items: flex-end;
-    justify-content: flex-start;
+    align-items: center;
+    justify-content: center;
 }
-.Placeholder_container > div:last-child{
-    align-self: center;
-    padding-top: 5%;
-}
+
 .Placeholder_container div img{
     max-height: calc(100vh - 150px);
     width: auto;
@@ -32,7 +29,7 @@
     color: #fff;
 }
 .Staking_container h1{
-    font-size: 11vw;
+    font-size: 6vw;
     line-height: 10vw;
     margin: auto;
 }
@@ -46,15 +43,15 @@
 
 @media screen and (max-width: 768px) {
     .Staking_container h1{
-        font-size: 25vw;
-        line-height: 20vw;
+        font-size: 8vw;
+        line-height: 10vw;
         position: relative;
         display: inline-block;
         margin-top: 80px;
     }
     .Staking_container h4{
-        font-size: 10vw;
-        line-height: 11vw;
+        font-size: 6vw;
+        line-height: 6vw;
     }
     .Staking_container{
         text-align: center;

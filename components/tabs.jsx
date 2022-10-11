@@ -16,13 +16,14 @@ import { WalletContext } from "../components/walletContext";
 
 function Tabs({ router }) {
   const Desktop = useMediaQuery({ query: "(min-width: 1000px)" });
-  const Mobile = useMediaQuery({ query: "(max-width: 999px)" });
+  const Mobile = useMediaQuery({ query: "(max-width: 999.9px)" });
   const [MobileMenuVisible, setMobileMenuVisible] = useState(false);
 
   const [showWallets, setShowWallets] = useState(false);
   const [fileNamesArray, setFileNamesArray] = useState([]);
   let WalletFromContext = useContext(WalletContext);
   let wallet = WalletFromContext.account;
+
   useEffect(() => {
     setFileNamesArray([])
   },[])
@@ -129,6 +130,9 @@ function Tabs({ router }) {
         </div>
       );
     } else if (props.type === "mobile") {
+      if (props.active) {
+        return;
+      }
       return (
         <div onClick={() => MobileMenuItemOnClicker(props.backend_name)}>
           <span>
@@ -210,12 +214,13 @@ function Tabs({ router }) {
       : styles.select;
 
     return (
-      <div className={styles.tabContainer + " " + styles.tabContainerMobile}>
+      <div className={styles.tabContainer}>
         <div className={contentClassname}>
           {isTabDashboard && (
             <TabHeadLink
               type="mobile_active"
               backend_name="dashboard"
+              active={`${isTabStaked ? "activeTab" : ""}`}
               user_friendly_name="DASHBOARD"
             />
           )}
@@ -223,6 +228,7 @@ function Tabs({ router }) {
             <TabHeadLink
               type="mobile_active"
               backend_name="wallet"
+              active={`${isTabStaked ? "activeTab" : ""}`}
               user_friendly_name="MY WALLET"
             />
           )}
@@ -230,6 +236,7 @@ function Tabs({ router }) {
             <TabHeadLink
               type="mobile_active"
               backend_name="staked"
+              active={`${isTabStaked ? "activeTab" : ""}`}
               user_friendly_name="MY STAKED NFTS"
             />
           )}
@@ -377,6 +384,10 @@ function Tabs({ router }) {
         {isWalletEmpty ? (
           <EmptyWallet />
         ) : (
+          <>
+          <div>
+            <h2>{fileNamesArray.length}</h2>
+          </div>
           <div className="statsboxContainer statsboxContainerScrollable">
             {showWallets &&
               fileNamesArray.map((element, index) => {
@@ -400,6 +411,7 @@ function Tabs({ router }) {
         <WalletItem img="temp3" title="kyojin wl spot" subtitle="amount: 2 wl spots" />
         <WalletItem img="temp4" title="hellcat #2345" subtitle="amount: 1 nft" /> */}
           </div>
+          </>
         )}
       </div>
     );
