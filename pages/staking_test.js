@@ -6,12 +6,9 @@ import Link from "next/link"
 import Tabs from "../components/tabs.jsx"
 
 export default function Staking() {
-    const Mobile = useMediaQuery({ query: '(max-width: 768px)' })
-    const Desktop = useMediaQuery({ query: '(min-width: 769px)' })
-
     return (
         <>
-            <div className={styles.Staking_container + " container"}>
+            <div className={styles.Staking_container + " container staking_container"}>
                 <h1 className='stakingHeader'>staking &amp; rewards</h1>
                 <Tabs />
             </div>

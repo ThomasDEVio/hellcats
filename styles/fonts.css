@@ -22,3 +22,9 @@
   font-display: swap;
   font-weight: 600;
 }
+
+@font-face {
+  font-family: "AkiraExpanded";
+  src: url("/hellcats/fonts/AkiraExpanded.otf") format("opentype");
+  font-display: swap;
+}

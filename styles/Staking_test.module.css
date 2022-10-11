@@ -1,3 +1,20 @@
 div .Staking_container{
-  padding: 70px 50px 50px!important;
+  padding: min(10%,70px) 50px 50px!important;
+}
+
+.stakingHeader{
+  font-size: 2rem;
+  text-transform: uppercase;
+  color: #C6061E;
+  margin: 20px 0;
+  line-height: 100%;
+}
+
+
+
+
+@media screen and (max-width: 1000px){
+  div .Staking_container{
+    padding: 10px!important;
+  }
 }

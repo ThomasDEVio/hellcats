@@ -39,6 +39,10 @@ button{
 h1,h2,h3,h4,h5{
   font-family: AlumniSans;
 }
+.staking_container h1, .staking_container h2, .staking_container h3, .staking_container h4, .staking_container h5{
+  font-family: AkiraExpanded;
+}
+
 ul{
   padding-left: 0;
   list-style-type: none;
@@ -137,8 +141,11 @@ p{
 }
 .team_slider .slick-track .slick-slide {
   display:flex;
-  padding: 20px;
+  padding: 20px 5px;
   justify-content:center;
+}
+.team_slider .slick-track .slick-slide div{
+  min-height: 250px;
 }
 .slick-dots li button:before{
   display: inline-block;
@@ -191,6 +198,8 @@ p{
 }
 .logo_link_container{
   cursor: pointer;
+  display: block;
+  width: max(110px,10vw);
 }
 .desktop_menu + div{
   padding-top: 100px!important;
@@ -354,7 +363,7 @@ html {
   margin: 7px auto;
   color: #fff;
   font-weight: 600;
-  padding: 7px;
+  padding: 9px;
   line-height: 1.2rem;
   border: 1px solid #C6061E;
   transition: 0.15s linear;
@@ -450,33 +459,23 @@ html {
   display: block;
 }
 
-.stakingHeader{
-  font-size: 5rem;
-  text-transform: uppercase;
-  color: #C6061E;
-  margin: 20px 0;
-  line-height: 100%;
-}
-
 .activeTab{
-  background-color: #C6061E;
-  color: #fff;
+  background-color: #fff;
+  color: #C6061E;
 }
-.activeTab img{
-  filter: brightness(0) saturate(100%) invert(100%) sepia(93%) saturate(0%) hue-rotate(201deg) brightness(106%) contrast(106%);
+.activeTab a span{
+  filter: invert(8%) sepia(82%) saturate(6320%) hue-rotate(348deg) brightness(107%) contrast(70%)!important;
 }
-
 .statsboxContainer{
   display: flex;
-  flex-wrap: wrap;
   margin: 0 -10px;
   max-height: 590px;
   align-items: stretch;
+  overflow: auto;
+  max-width: 100%;
+  flex-wrap: wrap;
 }
-/* .statsboxContainer::after {
-  content: "";
-  flex: auto;
-} */
+
 .statsboxContainerScrollable{
   overflow-y: auto;
 }
@@ -488,7 +487,6 @@ html {
 /* Track */
 ::-webkit-scrollbar-track {
   background: #FFFFFF;
-  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.25);
   border-radius: 72px;
 }
 
@@ -500,3 +498,57 @@ html {
 
 
 
+@media screen and (max-width: 1000px){
+  .stakingHeader{
+    text-align: center;
+    color: #C6061E;
+    font-size: 1.5rem;
+    font-weight: bolder;
+  }
+
+  .statsboxContainer{
+    display: block;
+  }
+  .statsboxContainerScrollable{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+  }
+  .statsboxContainerScrollable{
+    overflow-y: visible;
+    max-height: 100%!important;
+  }
+  .latestItemContainer > div{
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+
+@media screen and (max-width: 440px) {
+  .slick-dots li,
+  .slick-dots li button,
+  .slick-dots li button:before,
+  .trouble-dots li button{
+    width: 16px!important;
+    height: 16px!important;
+  }
+}
+@media screen and (max-width: 388px) {
+  .slick-dots li,
+  .slick-dots li button,
+  .slick-dots li button:before,
+  .trouble-dots li button{
+    width: 13px!important;
+    height: 13px!important;
+  }
+}
+@media screen and (max-width: 340px) {
+  .slick-dots li,
+  .slick-dots li button,
+  .slick-dots li button:before,
+  .trouble-dots li button{
+    width: 11px!important;
+    height: 11px!important;
+  }
+}

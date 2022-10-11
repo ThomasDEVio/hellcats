@@ -5,6 +5,7 @@ import Menu from '../components/menu.jsx'
 import React, { Component, useState, useEffect } from "react";
 import { useRouter } from 'next/router';
 import  Script  from 'next/script';
+import { WalletContextProvider} from '../components/walletContext'
 
 export function ClientOnly({ children, ...delegated }) {
   const [hasMounted, setHasMounted] = useState(false);
@@ -30,9 +31,11 @@ function MyApp({ Component, pageProps }) {
       </Head>
       
       <Script strategy="lazyOnload"  src="https://plausible.thomasdev.io/js/plausible.js"/>
-      {router.pathname === '/staking_test' ? <Menu web3={true} /> : <Menu />}
 
-      <Component {...pageProps} />
+      <WalletContextProvider>
+        {router.pathname === '/staking_test' ? <Menu web3={true} /> : <Menu />}
+        <Component {...pageProps} />
+      </WalletContextProvider>
     </ClientOnly>
   )
 }

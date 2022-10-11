@@ -2,8 +2,9 @@
     padding: 10px;
     width: 100%;
     max-width: max(25%, 260px);
+    min-width: 210px;
 }
-.latestItemContainer div{
+.latestItemContainer > div{
     padding: 18px 18px 13px;
     background: #FFFFFF;
     box-shadow: 0px 0px 3px 1px rgba(0, 0, 0, 0.25);
@@ -14,12 +15,16 @@
 
     height: 100%;/*test*/
 }
+.latestItemContainer div > span{
+    text-align: center;
+    display: block;
+}
 .latestItemContainer h4{
     text-transform: uppercase;
     line-height: normal;
     margin: 0;
-    margin-top: 8px;
     font-size: 1.1rem;
+    font-family: Arial, Helvetica, sans-serif;
 }
 .latestItemContainer h5{
     margin: 15px 0!important;
@@ -28,7 +33,7 @@
 h4.latestItemTitle{
     margin-bottom: 5px;
     font-weight: 600;
-    font-size: 1.25rem;
+    font-family: Arial, Helvetica, sans-serif;
 }
 .latestItemSubtitle{
     font-weight: 400;
@@ -38,6 +43,9 @@ h4.latestItemTitle{
 .latestItemContainer img{
     max-width: 100%;
     width: 100%;
+    text-align: center;
+    height: auto;
+    margin-bottom: 1vw;
 }
 .latestItemContainer button{
     background-color: #BDBDBD;
@@ -55,7 +63,7 @@ h4.latestItemTitle{
     transition: 0.3s linear;
 }
 
-.latestItemContainer div:hover{
+.latestItemContainer > div:hover{
     border-color: #C6061E;
     box-shadow: 0px 0px 3px 1px rgba(0, 0, 0, 0.25);
 }
@@ -119,8 +127,7 @@ h4.latestItemTitle{
     justify-content: space-between;
     margin-bottom: 10px;
     max-height: 90vh;
-    overflow-y: scroll;
-    overflow-x: hidden;
+    overflow-y: auto;
     max-width: 95vw;
 }
 .MarketplaceModalLeft{
@@ -130,6 +137,21 @@ h4.latestItemTitle{
 .MarketplaceModalLeft img{
     width: 100%;
     height: auto;
+    max-height: 100%;
+}
+
+.MarketplaceFiftyFifty img{
+    width: auto;
+    height: auto;
+    max-height: 100%;
+}
+.MarketplaceFiftyFifty .MarketplaceModalLeft{
+    width: 50%!important;
+    max-height: 100vh;
+    text-align: center;
+}
+.MarketplaceFiftyFifty .MarketplaceModalRight{
+    width: 50%!important;
 }
 
 .MarketplaceModalRight{
@@ -185,14 +207,21 @@ h4.latestItemTitle{
     border-bottom: 1px solid #000000;
     font-size: 1.4rem;
     font-weight: 600;
-    max-width: 100px;
+    max-width: calc(100% - 50px);
+}
+.MarketplaceModalRightSectionLeft form input + span{
+    position: relative;
+    left: -14px;
+}
+.MarketplaceModalRightSectionLeft form input:hover + span{
+    display: none!important;
 }
 .MarketplaceModalRightSectionLeft form input:hover,
 .MarketplaceModalRightSectionLeft form input:active{
     outline: none;
 }
-.MarketplaceModalRightSectionLeft form button{
-    margin-top: 3%;
+.MarketplaceModalRightSectionLeft form > button{
+    margin-top: 6%;
 }
 .MarketplaceModalRightSectionContainer{
     display: flex;
@@ -223,12 +252,16 @@ h4.latestItemTitle{
     margin-top: 3%;
     height: 100%;
 }
+.MarketplaceBidHistory h4{
+    margin: 0;
+    font-weight: 500;
+}
 .MarketplaceBidHistory h5{
     text-transform: uppercase;
     color: #C6061E;
     font-weight: 500;
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    margin-bottom: 0.6rem;
 }
 .MarketplaceBidHistory div div{
     display: flex;
@@ -281,9 +314,98 @@ h4.latestItemTitle{
 .checkoutModal div button{
     margin-top: 50px;
 }
+.sizeAndQuantity select{
+    width: 70%;
+    height: 100%;
+    padding: 6px;
+    border-color: #ccc;
+    background-color: #fff;
+}
+.sizeAndQuantity select option{
+    padding: 10px;
+}
+.sizeAndQuantity select + div{
+    width: 30%;
+    margin-left: 10px;
+    height: 100%;
+}
+.sizeAndQuantity .halfWidthNumber{
+    padding: 0 10px;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0;
+}
+.fullWidthNumber{
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #C6061E;
+    outline: none;
+    border-radius: 2px;
+    padding: 0 10px;
+    max-width: 100%!important;
+    align-items: flex-end!important;
+}
+.fullWidthNumber + button{
+    margin-top: 4%!important;
+    margin-bottom: 0;
+}
+.fullWidthNumber button{
+    font-size: 30px;
+    line-height: 25px;
+    font-weight: 500;
+}
+.fullWidthNumber input{
+    appearance: none;
+    border:none!important;
+    text-align: center;
+}
+.fullWidthNumber input::-webkit-outer-spin-button,
+.fullWidthNumber input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
 
-@media (max-width: 1300px){
-    /* h4.latestItemTitle{
-        min-height: 50px;
-    } */
+/* Firefox */
+input.fullWidthNumber[type=number] {
+  -moz-appearance: textfield;
+}
+
+.stakingModalDescription{
+    margin-top: 12px;
+}
+@media (max-width: 1000px){
+    .latestItemContainer{
+        width: 50%;
+        margin: 0;
+        padding: 5px;
+        min-width: 150px;
+    }
+    .latestItemContainer > div{
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .latestItemContainer h5{
+        display: none;
+    }
+    .latestItemContainer button{
+        background-color: #C6061E;
+        margin-top: 0;
+    }
+    .unstakeModal{
+        max-width: 90%;
+        padding: 50px 20px;
+    }
+    .unstakeModal *{
+        font-family: AlumniSans;
+    }
+    .unstakeModal h2{
+        font-size: 2rem;
+    }
 }

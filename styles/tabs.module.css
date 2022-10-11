@@ -5,26 +5,25 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    background: #F5F5F5;
+    background: #EAE6E2;
     box-shadow: 0px 0px 3px 1px rgba(0, 0, 0, 0.25);
     padding: 30px 0;
     min-height: 70vh;
     margin-right: 20px;
+    max-width: 30%;
 }
 .tabHead div{
     margin: 8px -2px 8px 0
 }
 .tabHead a{
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     padding: 12px 19px;
     padding-right: 5vw;
 }
 .tabHead a h5{
     font-style: normal;
     font-weight: 600;
-    font-size: 20px;
-    line-height: 20px;
     letter-spacing: 0.02em;
     margin: 0;
     padding-left: 11px;
@@ -35,19 +34,23 @@
     width: 20px!important;
     height: 20px;
     position: relative;
+      filter: brightness(0) saturate(100%) invert(18%) sepia(3%) saturate(3993%) hue-rotate(168deg) brightness(92%) contrast(88%);
+
+
 }
 .tabBody {
-    background: #F5F5F5;
+    background: #EAE6E2;
     box-shadow: 0px 0px 3px 1px rgba(0, 0, 0, 0.25);
     width: 100%;
     padding: 1.5rem 2rem 0.8rem;
+    max-width: 85%;
 }
 .tabBody > div{
     height: 100%;
 }
 .tabBody h5{
     font-weight: 400;
-    font-size: 1.15rem;
+    font-size: 0.75rem;
     line-height: normal;
     margin: 0;
 }
@@ -159,16 +162,17 @@
 .emptyWallet h2{
     color: #C6061E;
     letter-spacing: 0.02em;
-    font-size: 3rem;
     text-transform: uppercase;
+    text-align: center;
+    line-height: 150%;
     margin: 20px auto;
 }
 .emptyWallet h5{
     color: rgba(0, 0, 0, 0.9);
     text-align: center;
-    text-transform: uppercase;
     max-width: 85%;
     margin: 0 0 1.5rem;
+    font-family: Arial, Helvetica, sans-serif;
 }
 .emptyWallet button{
     text-align: center;
@@ -178,4 +182,103 @@
     border-radius: 5px;
     padding: 5px 23px;
     font-size: 1.4rem;
+}
+.select{
+    height: 50px;
+    overflow:hidden;
+    width: 300px;
+    max-width: 90%;
+    display:block;
+    margin: auto;
+}
+.select{
+    background: #FFFFFF;
+    box-shadow: 0px 0px 5px 1px rgba(0, 0, 0, 0.25);
+    border-radius: 5px;
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: 20px auto;
+    z-index: 99;
+    padding: 10px 15px;
+}
+.select.MobileMenuVisible{
+    height: fit-content;
+}
+.select::after {
+    content: "";
+    width: 16px;
+    height: 10px;
+    background-image: url("https://hellcatsnft.com/images/staking/down_arrow.png");
+    position: absolute;
+    right: 15px;
+    top: 20px;
+    margin: auto;
+}
+.select div{
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 10px;
+    line-height: 30px;
+    margin: 40px auto;
+}
+.select div:first-of-type{
+    margin-top: 0;
+}
+
+.select div span{
+    display: flex;
+    align-items: center;
+}
+.select h5{
+    font-family: AlumniSans;
+    font-weight: 500;
+    font-size: 1.5rem;
+    line-height: 30px;
+    margin: auto 10px;
+}
+
+
+@media (max-width: 1200px){
+    .tabBody h5{
+        margin: 0;
+    }
+}
+@media screen and (max-width: 1000px) {
+    .tabBody{
+        max-width: 100%;
+        margin-top: 80px;;
+        padding: 0;
+    }
+    .dashboardContainers{
+        width: 100%;
+    }
+    .dashboardContainers h5{
+        font-family: AlumniSans;
+    }
+    .tabBody {
+        background: #fff;
+        box-shadow: none;
+        padding: 0 15px;
+    }
+    .dashboardContainers:last-of-type > div{
+        display: flex;
+    }
+
+    .emptyWallet{
+        text-align: center;
+        max-width: 100%;
+        margin: 50px auto;
+    }
+    .emptyWallet *{
+        font-family: AlumniSans;
+    }
+    .emptyWallet h2{
+        font-size: 2rem;
+    }
+    .tabBody h5{
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
 }

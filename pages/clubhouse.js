@@ -10,14 +10,17 @@ import VisibilitySensor from 'react-visibility-sensor';
 
 import taylor from '../public/images/team_members/taylor.png'
 import dimitri from '../public/images/team_members/dimitri.png'
-import lucas from '../public/images/team_members/lucas.png'
-import gabriel from '../public/images/team_members/gabriel.png'
 import ki77y from '../public/images/team_members/ki77y.png'
-import jake from '../public/images/team_members/jake.png'
+import crotty from '../public/images/team_members/crotty.jpg'
+import lucas from '../public/images/team_members/lucas.png'
 import reeves from '../public/images/team_members/reeves.png'
-import crotty from '../public/images/team_members/crotty.png'
-import pinkas from '../public/images/team_members/pinkas.jpg'
+import jake from '../public/images/team_members/jake.png'
+import gabriel from '../public/images/team_members/gabriel.png'
 import thomas from '../public/images/team_members/thomas.jpg'
+import chem from '../public/images/team_members/chem.jpg'
+import pinkas from '../public/images/team_members/pinkas.jpg'
+import viv from '../public/images/team_members/viv.jpg'
+import alice from '../public/images/team_members/alice.jpg'
 import overlay_desktop from '../public/images/three_cats_desktop.png'
 import trouble_slider_one from '../public/images/trouble_slider_one.png'
 import trouble_slider_two from '../public/images/trouble_slider_two.png'
@@ -134,16 +137,19 @@ export default function Home() {
 function AllTeamMembers() {
     return (
         <>
-            <div><TeamMember src={taylor} role="CO-FOUNDER" name="Taylor Arnold" desc="started HellCats as a way to make friends." /></div>
-            <div><TeamMember src={dimitri} role="CO-FOUNDER" name="DIMITRI PANOTIS" desc="DECIDED HE WAS COUGHING UP TOO MANY FUR BALLS." /></div>
-            <div><TeamMember src={lucas} role="PROJECT LEAD" name="Lucas Salazar" desc="likes eating his tuna on a strict schedule." /></div>
-            <div><TeamMember src={gabriel} role="MARKETING MANAGER" name="GABRIEL FOO" desc="knower of things, destroyer of stuff" /></div>
+           <div><TeamMember src={taylor} role="CO-FOUNDER" name="Taylor Arnold" desc="started HellCats as a way to make friends." /></div>
+            <div><TeamMember src={dimitri} role="CO-FOUNDER" name="DIMITRI PANOTIS" desc="travels to unknown territories" /></div>
             <div><TeamMember src={ki77y} role="TECHNICAL DEVELOPER" name="KI77Y" desc="A wizard who will insult you with Discord Bots." /></div>
-            <div><TeamMember src={jake} role="ART DIRECTOR" name="Jake Mackessy" desc="used up eight of his nine lives..." /></div>
+            <div><TeamMember src={crotty} role="Product Lead" name="Simon Crotty" desc="Transforms ideas into experiences" /></div>
+            <div><TeamMember src={lucas} role="Project Manager" name="Lucas Salazar" desc="likes eating his tuna on a strict schedule." /></div>
             <div><TeamMember src={reeves} role="HEAD OF PARTNERSHIPS" name="Simon Reeves" desc="the Cat in the Hat, also likes cotton balls." /></div>
-            <div><TeamMember src={crotty} role="Business Development" name="Simon Crotty" desc="The logical degenerate and advocate of all things iced out." /></div>
-            <div><TeamMember src={pinkas} role="UX/UI Designer" name="CryptoPinkas" desc="Likes milk, catnip, and delivering exceptional user experiences" /></div>
+            <div><TeamMember src={jake} role="ART DIRECTOR" name="Jake Mackessy" desc="used up eight of his nine lives..." /></div>
+            <div><TeamMember src={gabriel} role="MARKETING MANAGER" name="GABRIEL FOO" desc="knower of things, destroyer of stuff" /></div>
             <div><TeamMember src={thomas} role="FULL STACK DEVELOPER" name="ThomasDEV" desc="Software wizard &amp; engineer, loves cats, cars and life" /></div>
+            <div><TeamMember src={chem} role="Community Manager" name="ChemGiannis" desc="Can make a meme out of anything, while talking non stop" /></div>
+            <div><TeamMember src={pinkas} role="UX/UI Designer" name="CryptoPinkas" desc="Likes milk, catnip, and delivering exceptional user experiences" /></div>
+            <div><TeamMember src={viv} role="Creative Writer" name="Viv Medeiros" desc="Expert at Zoning Out" /></div>
+            <div><TeamMember src={alice} role="Merchandise &amp; Design" name="Alice Crotty" desc="Bridges the brand into wearables and accessories" /></div>
         </>
     )
 }
@@ -239,16 +245,19 @@ export class TeamCarousel extends Component {
             <div className={styles.slider+" team_slider"}>
                 <Slider {...settings}>
                     <div><TeamMember src={taylor} role="CO-FOUNDER" name="Taylor Arnold" desc="started HellCats as a way to make friends." /></div>
-                    <div><TeamMember src={dimitri} role="CO-FOUNDER" name="DIMITRI PANOTIS" desc="DECIDED HE WAS COUGHING UP TOO MANY FUR BALLS." /></div>
-                    <div><TeamMember src={lucas} role="PROJECT LEAD" name="Lucas Salazar" desc="likes eating his tuna on a strict schedule." /></div>
-                    <div><TeamMember src={gabriel} role="MARKETING MANAGER" name="GABRIEL FOO" desc="knower of things, destroyer of stuff" /></div>
+                    <div><TeamMember src={dimitri} role="CO-FOUNDER" name="DIMITRI PANOTIS" desc="travels to unknown territories" /></div>
                     <div><TeamMember src={ki77y} role="TECHNICAL DEVELOPER" name="KI77Y" desc="A wizard who will insult you with Discord Bots." /></div>
-                    <div><TeamMember src={jake} role="ART DIRECTOR" name="Jake Mackessy" desc="used up eight of his nine lives..." /></div>
+                    <div><TeamMember src={crotty} role="Product Lead" name="Simon Crotty" desc="Transforms ideas into experiences" /></div>
+                    <div><TeamMember src={lucas} role="Project Manager" name="Lucas Salazar" desc="likes eating his tuna on a strict schedule." /></div>
                     <div><TeamMember src={reeves} role="HEAD OF PARTNERSHIPS" name="Simon Reeves" desc="the Cat in the Hat, also likes cotton balls." /></div>
-                    <div><TeamMember src={crotty} role="Business Development" name="Simon Crotty" desc="The logical degenerate and advocate of all things iced out." /></div>
-                    <div><TeamMember src={pinkas} role="UX/UI Designer" name="CryptoPinkas" desc="Likes milk, catnip, and delivering exceptional user experiences" /></div>
+                    <div><TeamMember src={jake} role="ART DIRECTOR" name="Jake Mackessy" desc="used up eight of his nine lives..." /></div>
+                    <div><TeamMember src={gabriel} role="MARKETING MANAGER" name="GABRIEL FOO" desc="knower of things, destroyer of stuff" /></div>
                     <div><TeamMember src={thomas} role="FULL STACK DEVELOPER" name="ThomasDEV" desc="Software wizard &amp; engineer, loves cats, cars and life" /></div>
-        </Slider>
+                    <div><TeamMember src={chem} role="Community Manager" name="ChemGiannis" desc="Can make a meme out of anything, while talking non stop" /></div>
+                    <div><TeamMember src={pinkas} role="UX/UI Designer" name="CryptoPinkas" desc="Likes milk, catnip, and delivering exceptional user experiences" /></div>
+                    <div><TeamMember src={viv} role="Creative Writer" name="Viv Medeiros" desc="Expert at Zoning Out" /></div>
+                    <div><TeamMember src={alice} role="Merchandise &amp; Design" name="Alice Crotty" desc="Bridges the brand into wearables and accessories" /></div>
+                </Slider>
             </div>
         );
     }

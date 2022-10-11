@@ -5,13 +5,13 @@ import { CSSTransitionGroup } from 'react-transition-group' // ES6
 import twitter from "../public/images/twitter.svg" // ES6
 import medium from "../public/images/medium.svg" // ES6
 import discord from "../public/images/discord.svg"
-import disconnect from "../public/images/disconnect.png"
 import { useMediaQuery } from 'react-responsive'
 import { useRouter } from 'next/router'
+import ConnectButton from '/components/connect_button.js'
 
 export default function Menu(props){
-  const Mobile = useMediaQuery({ query: '(max-width: 768px)' })
-  const Desktop = useMediaQuery({ query: '(min-width: 769px)' })
+    const Desktop = useMediaQuery({ query: '(min-width: 1000px)' })
+  const Mobile = useMediaQuery({ query: '(max-width: 999px)' })
   const web3 = props.web3;
 
   return (
@@ -22,38 +22,6 @@ export default function Menu(props){
   )
 }
 
-function ConnectWallet(){
-    const [walletConnected, setWalletConnected] = useState(false);
-
-    function connectToWeb3(){
-        if(!walletConnected){
-            setWalletConnected(true);//show address & disconnect button + connect to web3
-        }
-    }
-    function disconnectWeb3(){
-        setWalletConnected(false);//show connect button + hide address & disconnect button
-    }
-
-    function WalletButton(props){
-        return (<a className="connectWallet" onClick={()=>{connectToWeb3()}} target="_blank" rel="noreferrer">{props.text}</a>)
-    }
-    function ConnectedWeb3Header(){
-        if(walletConnected){
-            return (
-                <>
-                    <WalletButton text="SOL323m.....21343ld" />
-                    <a className="disconnectButton" onClick={()=>{disconnectWeb3()}} ><Image src={disconnect} alt="" layout="fixed"/></a>
-                </>
-            )
-        }
-    }
-
-    return (
-        <>
-            {walletConnected ? <ConnectedWeb3Header/> : <WalletButton text="CONNECT YOUR WALLET" /> }
-        </>
-    )
-}
 
 export function DesktopMenu(props) {
     const router = useRouter()
@@ -80,7 +48,7 @@ export function DesktopMenu(props) {
                 <a className="social_links" target="_blank" rel="noreferrer" href="https://hellcatsnft.medium.com/"><Image width={27} height={14} alt='Medium' src={medium} /></a>
                 <a className="social_links" target="_blank" rel="noreferrer" href="https://discord.gg/Gn2K6e2C5b"><Image width={27} height={19} alt='Discord' src={discord} /></a>
             
-                {web3 ? <ConnectWallet /> : null}
+                {web3 ? <ConnectButton /> : null}
             </div>
         </div>
     )
@@ -94,7 +62,7 @@ export function MobileMenu(props) {
         return (
             <div className="mobile_menu_overlay">
 
-                {web3 ? <ConnectWallet /> : null}
+                {web3 ? <ConnectButton /> : null}
 
                 <ul>
                     <li onClick={() => toggleMobileMenu()}><Link href="/"><h2 className={`${router.pathname === '/'
