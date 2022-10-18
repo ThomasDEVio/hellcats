@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import styles from "../styles/items.module.css";
 import Image from "next/image";
+import ImageRaw from "next/future/image";
 import { useEffect, useState } from "react";
 import { CSSTransitionGroup } from 'react-transition-group' // ES6
 import closeImg from "../public/images/close.svg";
@@ -201,7 +202,7 @@ export function MarketplaceItem(props){
         function AuctionMarketplaceModal(props){
             return (<div className={styles.MarketplaceModal}>
                 <div className={styles.MarketplaceModalLeft}>
-                    <img layout='raw' alt="" src={`${process.env.NEXT_PUBLIC_PREFIX}/images/staking/${props.props.img}.png`} />
+                    <ImageRaw alt="" src={`${process.env.NEXT_PUBLIC_PREFIX}/images/staking/${props.props.img}.png`} />
                 </div>
                 <div className={styles.MarketplaceModalRight}>
                     <button className={styles.stakeCloseBtn} onClick={()=>{setShowMarketplaceModal(false)}}>
@@ -282,7 +283,7 @@ export function MarketplaceItem(props){
 
             return (<div className={styles.MarketplaceModal}>
                 <div className={styles.MarketplaceModalLeft}>
-                    <img layout='raw' alt="" src={`${process.env.NEXT_PUBLIC_PREFIX}/images/staking/${props.props.img}.png`} />
+                    <ImageRaw alt="" src={`${process.env.NEXT_PUBLIC_PREFIX}/images/staking/${props.props.img}.png`} />
                 </div>
                 <div className={styles.MarketplaceModalRight}>
                     <button className={styles.stakeCloseBtn} onClick={()=>{setShowMarketplaceModal(false)}}>
@@ -370,7 +371,7 @@ export function MarketplaceItem(props){
             return (
             <div className={styles.MarketplaceModal+" "+styles.MarketplaceFiftyFifty}>
                 <div className={styles.MarketplaceModalLeft}>
-                    <img layout='raw' alt="" src={`${process.env.NEXT_PUBLIC_PREFIX}/images/staking/${props.props.img}.png`} />
+                    <ImageRaw alt="" src={`${process.env.NEXT_PUBLIC_PREFIX}/images/staking/${props.props.img}.png`} />
                 </div>
                 <div className={styles.MarketplaceModalRight}>
                     <button className={styles.stakeCloseBtn} onClick={()=>{setShowMarketplaceModal(false)}}>

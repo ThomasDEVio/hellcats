@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
+import { createContext } from 'react';
 
-export const WalletContext = React.createContext({
+export const WalletContext = createContext({
   account: undefined,
   setAccount: () => {}
 })
@@ -8,14 +9,14 @@ export const WalletContext = React.createContext({
 export const WalletContextProvider = (props) => {
   
     useEffect(() => {
-        if(window.ethereum !== undefined){
+        if(window.ethereum !== undefined && state !== "disconnected"){
           window.ethereum.on('accountsChanged', function (accounts) {
-            setState({...state, account: accounts[0]})
+            setState({...state, account: accounts[0].toLowerCase()})
           })
             ethereum
             .request({ method: 'eth_accounts' })
             .then((accounts) => {
-              setState({...state, account: accounts[0]})
+              setState({...state, account: accounts[0].toLowerCase()})
             })
             .catch((error) => {
                 console.error(
@@ -39,7 +40,7 @@ export const WalletContextProvider = (props) => {
 
     useEffect(() => {
       if (state.account) {
-        console.log("this is the new account: " + state.account)
+        console.log("Account set to: " + state.account)
       }
     }, [state]);
 

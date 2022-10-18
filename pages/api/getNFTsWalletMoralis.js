@@ -62,14 +62,14 @@ export default async function handle(req,res){
         let stop = false;
 
         while (response.hasNext() && !stop) {
-        try {
-            const nextResponse = await response.next();
-            results.push(...nextResponse.result);
-            response = nextResponse;
-        } catch (err) {
-            stop = true;
-            console.log(err);
-        }
+            try {
+                const nextResponse = await response.next();
+                results.push(...nextResponse.result);
+                response = nextResponse;
+            } catch (err) {
+                stop = true;
+                console.log(err);
+            }
         }
 
         return results;

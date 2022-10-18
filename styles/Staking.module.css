@@ -1,65 +1,20 @@
-.Staking_container{
-    background-color: #C6061E; 
-    /* max-height: 100vh; */
-    /* overflow: hidden; */
-    /* max-height: calc(100vh - 75px); */
-}
-.Placeholder_container{
-    max-height: 100vh;
-    position: fixed;
-    bottom: 0%;
-    left:0;
-    right: 0;
-    top: 0;
-    background-color: #C6061E;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+div .Staking_container{
+  padding: min(10%,70px) 50px 50px!important;
 }
 
-.Placeholder_container div img{
-    max-height: calc(100vh - 150px);
-    width: auto;
+.stakingHeader{
+  font-size: 2rem;
+  text-transform: uppercase;
+  color: #C6061E;
+  margin: 20px 0;
+  line-height: 100%;
 }
 
 
-.Staking_container h1,
-.Staking_container h4{
-    text-align: center;
-    color: #fff;
-}
-.Staking_container h1{
-    font-size: 6vw;
-    line-height: 10vw;
-    margin: auto;
-}
-.Staking_container h4{
-    font-size: 4vw;
-    line-height: 3vw;
-    font-weight: 500;
-    margin: auto;
-}
 
 
-@media screen and (max-width: 768px) {
-    .Staking_container h1{
-        font-size: 8vw;
-        line-height: 10vw;
-        position: relative;
-        display: inline-block;
-        margin-top: 80px;
-    }
-    .Staking_container h4{
-        font-size: 6vw;
-        line-height: 6vw;
-    }
-    .Staking_container{
-        text-align: center;
-        min-height: 100vh;
-    }
-    .Staking_container h1 span{
-        position: absolute;
-        bottom: calc(100% - 50px);
-        right: 30px;
-    }
+@media screen and (max-width: 999.9px){
+  div .Staking_container{
+    padding: 10px!important;
+  }
 }

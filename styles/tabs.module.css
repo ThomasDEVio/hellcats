@@ -54,6 +54,7 @@
     font-size: 0.75rem;
     line-height: normal;
     margin: 0;
+    padding-bottom: 5px;
 }
 
 .dashboardContainers:not(:last-child){
@@ -61,6 +62,18 @@
 }
 .dashboardContainers:first-of-type{
     margin-top: 20px;
+}
+.noRecentPurchases{
+    background: #FFFFFF;
+    box-shadow: 0px 0px 3px 1px rgba(0, 0, 0, 0.25);
+    border-radius: 5px;
+    padding: 25px;
+    min-height: 257px;
+    margin-top: 5px;
+}
+.noRecentPurchases p{
+    text-align: left;
+    margin: 0;
 }
 
 .searchFormStaking{
@@ -167,22 +180,27 @@
     text-align: center;
     line-height: 150%;
     margin: 20px auto;
+    max-width: 600px;
 }
 .emptyWallet h5{
     color: rgba(0, 0, 0, 0.9);
     text-align: center;
-    max-width: 85%;
     margin: 0 0 1.5rem;
     font-family: Arial, Helvetica, sans-serif;
+    max-width: 600px;
 }
-.emptyWallet button{
+.emptyWallet a{
     text-align: center;
     text-transform: uppercase;
     color: #FFFFFF;
     background: #C6061E;
     border-radius: 5px;
-    padding: 5px 23px;
-    font-size: 1.4rem;
+    padding: 12px 23px;
+    font-size: 0.7rem;
+    margin: 10px;
+    font-family: AkiraExpanded;
+    min-width: 200px;
+    display: inline-block;
 }
 .select{
     height: 50px;
@@ -239,7 +257,40 @@
     line-height: 30px;
     margin: auto 10px;
 }
-
+.stakeAllMobile{
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: auto;
+    z-index: 99999;
+    background-color: #fff;
+    padding: 10px;
+}
+.stakeAllMobile button{
+    max-width: 90%;
+}
+.stakeAllDesktopContainer{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+.stakeAllDesktopContainer p{
+    font-family: Arial, Helvetica, sans-serif;
+    color: #C6061E;
+    text-transform: none!important;
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+.stakeAllDesktopContainer button{
+    max-width: 270px;
+    margin: 0;
+    font-size: 0.8rem;
+    font-family: AkiraExpanded;
+    letter-spacing: 0.1rem;
+}
 
 @media (max-width: 1200px){
     .tabBody h5{
@@ -251,35 +302,31 @@
         max-width: 100%;
         margin-top: 80px;;
         padding: 0;
-    }
-    .dashboardContainers{
-        width: 100%;
-    }
-    .dashboardContainers h5{
-        font-family: AlumniSans;
-    }
-    .tabBody {
         background: #fff;
         box-shadow: none;
         padding: 0 15px;
     }
+    .dashboardContainers{
+        width: 100%;
+    }
     .dashboardContainers:last-of-type > div{
         display: flex;
+        flex-wrap: nowrap;
     }
 
     .emptyWallet{
         text-align: center;
         max-width: 100%;
-        margin: 50px auto;
+        margin: 20px auto;
     }
-    .emptyWallet *{
-        font-family: AlumniSans;
-    }
+
     .emptyWallet h2{
         font-size: 2rem;
     }
-    .tabBody h5{
-        font-size: 1.5rem;
-        margin-bottom: 20px;
+    .emptyWallet h2{
+        font-size: 1.2rem;
+    }
+    .emptyWallet h5{
+        font-size: 1rem;
     }
 }

@@ -14,14 +14,21 @@
 
 .homepage_desktop_image{
   position: fixed;
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   bottom: 0;
   top: 0;
+  left: 0;
+  right: 0;
 }
-.homepage_mobile_image > *,
-.homepage_desktop_image > *{
+.homepage_mobile_image > *{
   min-height: 100%!important;
-  max-width: 100%;
+  width: auto;
+  height: auto;
+  display: inline;
+  text-align: center;
+  margin: auto;
 }
 
 .homepage_mobile_image{
@@ -34,4 +41,13 @@
 }
 .homepage_mobile_image > *{
   position: relative;
+  min-width: 100%;
+  height: auto;
+}
+
+@media screen and (min-width: 1800px) {
+  .homepage_mobile_image > *,
+  .homepage_desktop_image > *{
+    min-width: 100vw;
+  }
 }

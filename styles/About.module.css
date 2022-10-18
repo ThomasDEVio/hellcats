@@ -27,6 +27,13 @@
 	margin-right: auto;
 }
 
+@media screen and (max-width: 999.9px) and (min-width: 769px){
+	.team_grid section>div {
+		min-width: 187px!important;
+	}
+
+}
+
 @media (min-width: 769px) {
 	.trouble_section * {
 		text-align: left;

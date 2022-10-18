@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model hellcats {
+  id                  Int     @id @default(autoincrement())
+  token_id            Int?    @unique(map: "nft_nr") @db.SmallInt
+  name                String? @unique(map: "name") @db.VarChar(50)
+  nft_metadata_number String  @unique(map: "nft_metadata_number") @db.VarChar(10)
+  latest_change       String? @db.VarChar(100)
+  date_staked         String  @db.VarChar(30)
+  staked              Boolean
+  points              Int     @db.SmallInt
+  owner               String  @db.VarChar(50)
+  image_link          String  @db.VarChar(100)
+}
+
+model hellhounds {
+  id                  Int     @id @default(autoincrement())
+  token_id            Int?    @unique(map: "nft_nr") @db.SmallInt
+  name                String? @unique(map: "name") @db.VarChar(50)
+  nft_metadata_number String  @unique(map: "nft_metadata_number") @db.VarChar(10)
+  latest_change       String? @db.VarChar(100)
+  date_staked         String  @db.VarChar(30)
+  staked              Boolean
+  points              Int     @db.SmallInt
+  owner               String  @db.VarChar(50)
+  image_link          String  @db.VarChar(100)
+}
+
+model users {
+  id               Int    @id @default(autoincrement())
+  wallet           String @unique(map: "wallet") @db.VarChar(100)
+  total_tmt_earned String @db.VarChar(50)
+  total_tmt_spent  String @db.VarChar(50)
+  current_balance  String @db.VarChar(50)
+}

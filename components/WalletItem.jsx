@@ -1,54 +1,87 @@
 /* eslint-disable @next/next/no-img-element */
 import { CSSTransitionGroup } from 'react-transition-group' // ES6
 import styles from "../styles/items.module.css";
-import { useState } from 'react';
+import { useState, useContext, useEffect } from 'react';
+import { WalletContext } from "../components/walletContext";
+import { useMediaQuery } from 'react-responsive';
+import UnstakeModal from "./UnstakeModal";
+import StakeModal from "./StakeModal";
+import { useRouter } from 'next/router'
 
 export function WalletItem(props){
-    const [showStaked, setShowStaked] = useState(false);
-    let image_src = props.img;
+    let WalletFromContext = useContext(WalletContext);
+    let wallet = WalletFromContext.account;
+    const [showUnstakedModal, setShowUnstakedModal] = useState(false);
+    const Desktop = useMediaQuery({ query: "(min-width: 1000px)" });
+    const Mobile = useMediaQuery({ query: "(max-width: 999.9px)" });
+    const router = useRouter()
+    const [showStakedModal, setShowStakedModal] = useState(false);
+    const [staked, setStaked] = useState(props.staked);
 
-    function stake(title){
-        // alert('stake '+title+image_src)
-        setShowStaked(true); //after logic is implemented, hide item from wallet
+    useEffect(() => {
+        console.log('staked status schanged')
+        console.log(props.staked)
+    }, [staked,props.staked]);
+
+    async function stake(title){
+        await fetch(process.env.NEXT_PUBLIC_WHOLEPATH_FETCH + "/api/stakeNFTs", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                "wallet": wallet,
+                "nft": title,
+            }),
+        })
+        .then(response => response.json())
+        .then(data => {
+            console.log('Success:', data);
+            if(data.search("already") != -1){
+                router.reload();
+                return;
+            }
+            setShowStakedModal(true); 
+            setStaked(true)
+        });
     }
-    function StakeModal(){
-        setTimeout(() => {
-            setShowStaked(false);
-        }, 3000)
-        return (
-            <div className={styles.stakeModal}>
-                <div className={styles.latestItemContainer}>
-                    <div>
-                        <h4 className={styles.latestItemTitle}>{props.title}</h4>
-                        <picture>
-                            <img alt="" src={image_src} />
-                        </picture>
-                        <h6>STAKED SUCCESSFULLY</h6>
-                    </div>
-                </div>
-            </div>
-        )
-    }
+    
 
     return (
         <>
-            <div className={styles.latestItemContainer}>
+            <div className={styles.latestItemContainer+" "+styles.walletItem}>
                 <div>
                     <h4 className={styles.latestItemTitle}>{props.title}</h4>
                     <div>
                         <picture>
-                            <img alt="" src={image_src} />
+                            <img alt="" src={props.img} />
                         </picture>
-                        <button onClick={()=>stake(props.title,image_src)}>Stake</button>
+                        {staked ? 
+                            <button className={styles.stakeButtons} onClick={()=>{setShowUnstakedModal(true)}}>UNSTAKE</button>
+                            :
+                            <button className={styles.stakeButtons} onClick={()=>{stake(props.title)}}>STAKE</button>
+                        }
+                        
                     </div>
                 </div>
             </div>
+
+            {Desktop && 
             <CSSTransitionGroup
                 transitionName="animation"
                 transitionEnterTimeout={300}
                 transitionLeaveTimeout={300}>
-                {showStaked && <StakeModal />}
-            </CSSTransitionGroup>
+                {showStakedModal && <StakeModal title={props.title} img={props.img} setShowStakedModal={setShowStakedModal} />}
+            </CSSTransitionGroup>}
+            {Mobile && <>{showStakedModal && <StakeModal title={props.title} img={props.img} setShowStakedModal={setShowStakedModal} />}</>} 
+
+            {Desktop && <CSSTransitionGroup
+                transitionName="animation"
+                transitionEnterTimeout={300}
+                transitionLeaveTimeout={300}>
+                {showUnstakedModal && <UnstakeModal title={props.title} setStaked={setStaked} setShowUnstakedModal={setShowUnstakedModal} />}
+            </CSSTransitionGroup>}
+            {Mobile && <>{showUnstakedModal && <UnstakeModal title={props.title} setStaked={setStaked} setShowUnstakedModal={setShowUnstakedModal} />}</>}
             
         </>
     )

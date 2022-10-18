@@ -132,12 +132,12 @@ export function MobileMenu(props) {
                 
             </div>
 
-            <CSSTransitionGroup
+            {/* <CSSTransitionGroup
                 transitionName="animation"
                 transitionEnterTimeout={300}
-                transitionLeaveTimeout={300}>
+                transitionLeaveTimeout={300}> */}
                 {showMenu ? <MobileMenu /> : null}
-            </CSSTransitionGroup>
+            {/* </CSSTransitionGroup> */}
 
         </>
     )

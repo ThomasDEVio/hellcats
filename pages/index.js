@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import ImageRaw from 'next/image'
+import ImageRaw from 'next/future/image'
 import styles from '../styles/Home.module.css'
 import double_trouble_mobile from '../public/images/v2/homepage_mobile.jpg'
 import double_trouble_desktop from '../public/images/v2/homepage_desktop.jpg'
@@ -13,7 +13,7 @@ export default function Home() {
     <div className={styles.Home_container}>
       <div className={styles.double_trouble}>
 
-        {Mobile && <MobilePage />}
+        {Mobile && <DesktopPage />}
         {Desktop && <DesktopPage />}
 
       </div>
@@ -25,8 +25,12 @@ export default function Home() {
 function DesktopPage() {
   return (
     <>
-      <span className={styles.homepage_desktop_image}>
-        <Image priority alt='' src={double_trouble_desktop} />
+      <span className={styles.homepage_desktop_image}
+      style={{
+      backgroundImage: `url(${double_trouble_desktop.src})`,
+      backgroundPosition: 'top center',
+      backgroundSize: 'cover',
+    }}>
       </span>
     </>
   )

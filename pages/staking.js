@@ -1,36 +1,43 @@
-import Image from 'next/image'
 import styles from '../styles/Staking.module.css'
-import React, { Component, useState } from "react";
-import { useMediaQuery } from 'react-responsive'
+import Tabs from "../components/tabs.jsx"
+import prisma from '../components/prisma'
 
-import sideCatMobile from '../public/images/staking_placeholder_mobile.png'
-import sideCatOverlay from '../public/images/staking_placeholder_overlay.png'
-import ImageRaw from 'next/future/image'
-export default function Staking() {
-    const Mobile = useMediaQuery({ query: '(max-width: 768px)' })
-    const Desktop = useMediaQuery({ query: '(min-width: 769.9px)' })
+function percentage(partialValue, totalValue) {
+    return parseInt((100 * parseInt(partialValue)) / parseInt(totalValue));
+} 
 
+export async function getServerSideProps(context){
+    var startTime = performance.now()
+    const staked_hellcats = await prisma.hellcats.findMany({where: { staked : true}});
+    const staked_hellhounds = await prisma.hellhounds.findMany({where: { staked : true}});
+    const all_hellcats = await prisma.hellcats.count();
+    const all_hellhounds = await prisma.hellhounds.count();
+    const total_nfts_staked = staked_hellcats.length + staked_hellhounds.length;
+    const points_result = await prisma.$queryRaw`SELECT (SELECT sum(points) from hellcats) + (SELECT sum(points) from hellhounds) as result;`
+    const NFTsCount_result = await prisma.$queryRaw`SELECT (SELECT COUNT(*) FROM hellcats) + (SELECT COUNT(*) FROM hellhounds) as result;`
+    var endTime = performance.now()
+    let total_nfts_count = NFTsCount_result[0].result;
+    console.log(`ServerSideProps for Dashboard took ${endTime - startTime} milliseconds`)
+
+    return {
+        props: {
+            total_nfts_staked: percentage(total_nfts_staked, total_nfts_count),
+            total_hellcats_staked: percentage(staked_hellcats.length, all_hellcats),
+            total_hellhounds_staked: percentage(staked_hellhounds.length, all_hellhounds),
+            total_points_staked: points_result[0]?.result?.toString() || 0,
+        }
+    }
+}
+
+export function Staking(props) {
     return (
         <>
-            <div className={styles.Staking_container + " container"}>
-                {Desktop &&
-                    <div className={styles.Placeholder_container}>
-                        <div>
-                            <h1>COMING SOON</h1>
-                            <h4>TROUBLE IS BREWING...</h4>
-                        </div>
-                    </div>
-                }
-                {Mobile &&
-                    <div className={styles.Placeholder_container_mobile}>
-                        <div>
-                            <h1>COMING SOON <span><ImageRaw alt='' src={sideCatOverlay} loading="eager" layout='raw' /></span></h1>
-                            <h4>TROUBLE IS BREWING...</h4>
-                        </div>
-                        <div><ImageRaw alt='' src={sideCatMobile} loading="eager" layout='raw' /></div>
-                    </div>
-                }
+            <div className={styles.Staking_container + " container staking_container"}>
+                <h1 className='stakingHeader'>staking &amp; rewards</h1>
+                <Tabs props={props}/>
             </div>
         </>
     )
 }
+
+export default Staking;

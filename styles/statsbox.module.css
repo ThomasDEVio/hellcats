@@ -1,13 +1,12 @@
 .statsbox,
 .WhiteStatsbox{
     background: #fff;
-    border: 1px solid #C6061E;
     box-shadow: 0px 0px 5px 1px rgba(0, 0, 0, 0.25);
     border-radius: 5px;
     color: #fff;
     padding: 1%;
     width: calc(25% - 2vw);
-    margin: 1vw;
+    margin: 5px 1vw;
     font-size: 1rem;
     display: flex;
     flex-direction: column;
@@ -18,17 +17,20 @@
     line-height: normal;
     text-align: center;
     text-transform: uppercase;
+    font-weight: 400;
     /* white-space: nowrap; */
     color: #2C363F;
     margin: 10px;
     margin-bottom: 5px;
-    font-size: 1rem;
+    font-size: 0.8rem;
     font-family:Arial, Helvetica, sans-serif;
+    font-weight: 600;
 }
 .statsbox h4 span,
 .WhiteStatsbox h4 span{
     font-size: 0.8rem;
     color: #C6061E;
+    margin-left: 3px;
 }
 
 .statsbox h4:last-of-type,
@@ -40,7 +42,8 @@
     font-size: 1.3rem;
 }
 .statsboxValue{
-    font-size: 1.7rem!important;
+    font-size: 1.3rem!important;
+    font-weight: bold!important;
 }
 
 
@@ -53,7 +56,27 @@
     width: calc(50% - 20px);
     margin: 10px;
 }
-
+.statsbox h4 img{
+    margin: auto 5px;
+}
+.statsbox_overlay_container{
+    position: relative;
+    overflow: visible;
+}
+.statsbox_overlay_container span{
+    position: absolute;
+    font-family: Arial, Helvetica, sans-serif;
+    text-transform: none;
+    text-align: justify;
+    color:  #2C363F!important;
+    right: 100%;
+    top: 0;
+    background: #fff;
+    padding: 10px 20px;
+    border: 1px solid #C6061E;
+    border-radius: 5px;
+    width: 370px;
+}
 
 @media (max-width: 1300px){
     .statsboxTitle{
@@ -70,13 +93,24 @@
     }
     .statsbox h4,
     .WhiteStatsbox h4{
-        font-size: 0.8rem;
+        font-size: 0.7rem;
     }
 }
 @media screen and (max-width: 999.9px){
     .statsbox,
     .WhiteStatsbox{
-        min-width: 90%;
-        margin: 20px auto;
+        background: #EAE6E2;
+        mix-blend-mode: normal;
+        box-shadow: 0px 0px 3px 1px rgba(0, 0, 0, 0.25);
+        border-radius: 5px;
+        display: inline-block;
+        width: calc(50% - 10px);
+        margin: 5px;
+        padding: 15px 10px;
+    }
+        
+    .statsbox h4,
+    .WhiteStatsbox h4{
+        text-transform: capitalize;
     }
 }

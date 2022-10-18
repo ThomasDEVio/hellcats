@@ -1,8 +1,8 @@
 .latestItemContainer{
     padding: 10px 1vw;
     width: 100%;
-    max-width: max(25%, 260px);
-    min-width: 210px;
+    max-width: 25%;
+    min-width: 220px;
 }
 .latestItemContainer > div{
     padding: 18px 18px 13px;
@@ -23,8 +23,12 @@
     text-transform: uppercase;
     line-height: normal;
     margin: 0;
-    font-size: 1.1rem;
+    font-size: 0.8rem;
     font-family: Arial, Helvetica, sans-serif;
+}
+.latestItemContainer h4:first-of-type{
+    font-family: AkiraExpanded;
+    font-size: 0.7rem;
 }
 .latestItemContainer h5{
     margin: 15px 0!important;
@@ -55,12 +59,13 @@ h4.latestItemTitle{
     width: 100%;
     color: #fff;
     text-transform: uppercase;
-    font-size: 1.2rem;
+    font-size: 0.74rem;
     line-height: normal;  
     font-weight: 600;
     padding: 4px 7px;
     margin-top: 7px;
     transition: 0.3s linear;
+    font-family: AkiraExpanded;
 }
 
 .latestItemContainer > div:hover{
@@ -98,18 +103,19 @@ h4.latestItemTitle{
     border-radius: 5px;
     text-align: center;
     max-width: 500px;
-    padding: 70px 35px;
+    padding: 70px 35px 30px;
 }
 .unstakeModal h2{
     margin: 0;
-    font-size: 2.5rem;
+    font-size: 1.5rem;
 }
 .unstakeModal p{
-    font-size: 1.4rem;
-    margin: 20px auto;
+    margin: 20px auto 30px;
 }
 .unstakeModal button.stakeButtons{
     max-width: 250px;
+    font-family: AkiraExpanded;
+    font-size: 0.8rem;
 }
 
 .stakeCloseBtn{
@@ -378,6 +384,16 @@ input.fullWidthNumber[type=number] {
 .stakingModalDescription{
     margin-top: 12px;
 }
+.stakedItem h5{
+    font-family: Arial, Helvetica, sans-serif;
+    margin: auto!important;
+}
+.stakeConfirmation{
+    max-width: 90%!important;
+    width: 500px!important;
+    z-index: 9999;
+}
+
 @media (max-width: 1000px){
     .latestItemContainer{
         width: 50%;
@@ -402,10 +418,50 @@ input.fullWidthNumber[type=number] {
         max-width: 90%;
         padding: 50px 20px;
     }
-    .unstakeModal *{
-        font-family: AlumniSans;
+    .unstakeModal p{
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 1rem;
     }
-    .unstakeModal h2{
-        font-size: 2rem;
+    .unstakeModal h2,
+    .unstakeModal b{
+        font-size: 1.5rem;
+        line-height: 2rem;
+        font-family: AkiraExpanded;
+    }
+    .unstakeModal b{
+        color: #C6061E;
+    }
+    .walletItem,
+    .stakedItem{
+        width: 50%;
+    }
+}
+@media (max-width: 1340px) {
+    .walletItem,
+    .stakedItem{
+        max-width: 33%;
+        min-width: unset;
+    }
+}
+@media (max-width: 768.9px) {
+    .walletItem,
+    .stakedItem{
+        max-width: 50%;
+    }
+    .latestItemContainer h4:first-of-type{
+        font-size: 0.6rem;
+    }
+    .latestItemContainer h4{
+        font-size: 0.55rem;
+    }
+}
+@media (max-width: 500px) {
+    .walletItem button,
+    .stakedItem button{
+        font-size: 0.6rem;
+        outline: none;
+    }
+    .latestItemContainer{
+        min-width: 130px;
     }
 }

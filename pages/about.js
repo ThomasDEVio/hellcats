@@ -47,6 +47,7 @@ import vision_three from '../public/images/v2/vision_3.png'
 
 import one_planet from '../public/images/v2/one_planet.png'
 import polygon from '../public/images/v2/polygon.png'
+import partner_tba from '../public/images/v2/partner_tba.svg'
 import mobile_lower_image from '../public/images/v2/mobile_lower_image.jpg'
 import image_desktop from '../public/images/v2/about_desktop.jpg'
 
@@ -245,7 +246,8 @@ function Partners() {
                </span>
                <div>
                     <ImageRaw alt='OnePlanet' src={one_planet} />
-                    <ImageRaw alt='Polygon' src={polygon} />
+                    <ImageRaw alt='TBA' src={partner_tba} />
+                    {/* <ImageRaw alt='Polygon' src={polygon} /> */}
                 </div>
             </div>
         </div>
@@ -281,11 +283,55 @@ function FAQ() {
 }
 function TeamMember(props) {
     const Desktop = useMediaQuery({ query: '(min-width: 769.9px)' })
+    const name = props.name;
+    let inline_styles;
+   
+    switch (name) {
+        case "Taylor Arnold":
+            inline_styles = {background: 'linear-gradient(0deg, rgba(174, 118, 218, 0.5), rgba(174, 118, 218, 0.5))'};
+            break;
+        case "Dimitri Panotis":
+            inline_styles = {background: 'linear-gradient(0deg, rgba(22, 30, 24, 0.5), rgba(22, 30, 24, 0.5))'};
+            break;
+        case "Ki77y":
+            inline_styles = {background: 'linear-gradient(0deg, rgba(255, 114, 184, 0.5), rgba(255, 114, 184, 0.5))'};
+            break;
+        case "Simon Crotty":
+            inline_styles = {background: 'linear-gradient(0deg, rgba(238, 119, 28, 0.5), rgba(238, 119, 28, 0.5))'};
+            break;
+        case "Lucas Salazar":
+            inline_styles = {background: 'linear-gradient(0deg, rgba(65, 2, 0, 0.5), rgba(65, 2, 0, 0.5))'};
+            break;
+        case "Simon Reeves":
+            inline_styles = {background: 'linear-gradient(0deg, rgba(83, 172, 212, 0.5), rgba(83, 172, 212, 0.5))'};
+            break;
+        case "Jake Mackessy":
+            inline_styles = {background: 'linear-gradient(0deg, rgba(238, 119, 28, 0.5), rgba(238, 119, 28, 0.5))'};
+            break;
+        case "Gabriel Foo":
+            inline_styles = {background: 'linear-gradient(0deg, rgba(238, 119, 28, 0.5), rgba(238, 119, 28, 0.5))'};
+            break;
+        case "ThomasDEV":
+            inline_styles = {background: 'linear-gradient(0deg, rgba(153, 95, 199, 0.5), rgba(153, 95, 199, 0.5))'};
+            break;
+        case "ChemGiannis":
+            inline_styles = {background: 'linear-gradient(0deg, rgba(21, 74, 144, 0.5), rgba(21, 74, 144, 0.5))'};
+            break;
+        case "Viv Medeiros":
+            inline_styles = {background: 'linear-gradient(0deg, rgba(22, 30, 24, 0.5), rgba(22, 30, 24, 0.5))'};
+            break;
+        case "CryptoPinkas":
+            inline_styles = {background: 'linear-gradient(0deg, rgba(43, 124, 48, 0.5), rgba(43, 124, 48, 0.5))'};
+            break;
+        case "Alice Crotty":
+            inline_styles = {background: 'linear-gradient(0deg, rgba(22, 30, 24, 0.5), rgba(22, 30, 24, 0.5))'};
+            break;
+    }
     return (
         <div className={styles.team_member}>
-            {Desktop && <ImageRaw alt='Team member' src={props.src} />}
-            <ImageRaw alt='Team member' src={props.hover_src} />
-            <div>
+            <ImageRaw alt='Team member' src={props.src} />
+            {Desktop && <ImageRaw alt='Team member' src={props.hover_src} />}
+            <div style={inline_styles}>
                 <h4>{props.role}</h4>
                 <span>
                     <h4>{props.name}</h4>
@@ -327,7 +373,7 @@ const settings = {
     dotsClass: "slick-dots",
     centerMode: true,
     infinite: true,
-    speed: 2000,
+    speed: 700,
     autoplaySpeed: slider_interval,
     // responsive: [
 
@@ -373,7 +419,7 @@ const trouble_slider_settings = {
     dots: true,
     dotsClass: "trouble-dots",
     infinite: true,
-    speed: 2000,
+    speed: 700,
     autoplaySpeed: slider_interval,
     responsive: [
         {
@@ -407,7 +453,7 @@ const trouble_slider_vision_settings = {
     dots: true,
     dotsClass: "trouble-dots",
     infinite: true,
-    speed: 2000,
+    speed: 700,
     autoplaySpeed: slider_interval,
     responsive: [
         {

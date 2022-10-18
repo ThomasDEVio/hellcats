@@ -1,54 +1,40 @@
 /* eslint-disable @next/next/no-img-element */
 import styles from "../styles/items.module.css";
-import Image from "next/image";
 import { CSSTransitionGroup } from 'react-transition-group' // ES6
 import { useState } from "react";
-import closeImg from "../public/images/close.svg";
+import { useMediaQuery } from 'react-responsive';
+import UnstakeModal from "./UnstakeModal";
 
 export function StakedItem(props){
-    const [showUnstaked, setShowUnstaked] = useState(false);
-    let image_src = `${process.env.NEXT_PUBLIC_PREFIX}/images/staking/${props.img}.png`;
 
-    function unstakeLogic(props){
-        alert('unstake '+props.title)// add logic here
-        setShowUnstaked(false); //after logic is implemented, hide item from wallet
-    }
-    function UnstakeModal(title){
-        return (
-            <div className={styles.stakeModal}>
-                <div className={styles.unstakeModal}>
-                    <button className={styles.stakeCloseBtn} onClick={()=>{setShowUnstaked(false)}}>
-                        <Image src={closeImg} width="24px" height="24px" alt="Close"/>
-                    </button>
-                    <h2>UNSTAKING NOTIFICATION</h2>
-                    <p>If you continue the ustaking process, you will lose all the loyalty points that the same NFT has accumulated for you up to that point. As a result you will see the total number of points you have decreases for this&nbsp;reason.</p>
-                    <button className={styles.stakeButtons+" red_button"} onClick={()=>{setShowUnstaked(false)}}>CANCEL</button>
-                    <button className={styles.stakeButtons+" red_button"} onClick={()=>{unstakeLogic(title)}}>UNSTAKE</button>
-                </div>
-            </div>
-        )
-    }
+    const Desktop = useMediaQuery({ query: "(min-width: 1000px)" });
+    const Mobile = useMediaQuery({ query: "(max-width: 999.9px)" });
+
+    const [showUnstakedModal, setShowUnstakedModal] = useState(false);
+    const getStakedData = props.getStakedData
+
     return (
         <>
-            <div className={styles.latestItemContainer}>
+            <div className={styles.latestItemContainer+" "+styles.stakedItem}>
                 <div>
                     <h4 className={styles.latestItemTitle}>{props.title}</h4>
                     <picture>
-                        <img alt="" src={`${process.env.NEXT_PUBLIC_PREFIX}/images/staking/${props.img}.png`} />
+                        <img alt="" src={`${process.env.NEXT_PUBLIC_PREFIX}/images/${props.img}`} />
                     </picture>
-                    <h5>Total days in staking: <b>20 days</b></h5>
-                    <h5>Accumulated points: <b>3&nbsp;TMT</b></h5>
-                    <h5>Total cap points per NFT: <b>30&nbsp;TMT</b></h5>
-                    <button onClick={()=>setShowUnstaked(true)}>unStake</button>
+                    <h5>Total days staked: <b>{props.totalDaysInStaking}  {props.totalDaysInStaking == 1 ? <>day</> : <>days</>}</b></h5>
+                    <h5>$TMT earned: <b>{props.accumulatedPoints}&nbsp;$TMT</b></h5>
+                    <h5>$TMT cap per NFT: <b>{props.pointsCap}&nbsp;$TMT</b></h5>
+                    <button onClick={()=>setShowUnstakedModal(true)}>unStake</button>
                 </div>
             </div>
 
-            <CSSTransitionGroup
+            {Desktop && <CSSTransitionGroup
                 transitionName="animation"
                 transitionEnterTimeout={300}
                 transitionLeaveTimeout={300}>
-                {showUnstaked && <UnstakeModal title={props.title} />}
-            </CSSTransitionGroup>
+                {showUnstakedModal && <UnstakeModal title={props.title} getStakedData={getStakedData} setShowUnstakedModal={setShowUnstakedModal} />}
+            </CSSTransitionGroup>}
+            {Mobile && <>{showUnstakedModal && <UnstakeModal title={props.title} getStakedData={getStakedData} setShowUnstakedModal={setShowUnstakedModal} />}</>}
         </>
     )
 }

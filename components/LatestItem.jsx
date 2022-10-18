@@ -8,7 +8,7 @@ export function LatestItem(props){
             <div>
                 <h4 className={styles.latestItemTitle}>{props.title}</h4>
                 <picture>
-                    <img alt="" src={`${process.env.NEXT_PUBLIC_PREFIX}/images/staking/${props.img}.png`} />
+                    <img alt="" src={`${process.env.NEXT_PUBLIC_PREFIX}/images/${props.img}`} />
                 </picture>
                 <h4 className={styles.latestItemSubtitle}>{props.subtitle}</h4>
             </div>

@@ -2,18 +2,15 @@ html,
 body{
   padding: 0;
   margin: 0;
-  font-family: AlumniSans, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
-    Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 16px;
 }
 button{
-  font-family: AlumniSans, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
-    Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   cursor: pointer;
 }
 input{
-  font-family: AlumniSans, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
-    Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
 }
 a {
   color: inherit;
@@ -378,6 +375,7 @@ a.social_links{
     border-radius: 100px;
     padding: 9px max(10px,1vw);
     margin: 0 0 0 5px;
+    min-width: 135px;
   }
   a.connectWallet:hover,
   a.connectWallet:active{
@@ -497,6 +495,9 @@ html {
     text-align: center;
     width: 100%;
     display: block;
+    font-family: AkiraExpanded;
+    font-size: 0.7rem;
+    letter-spacing: 0.05rem;
   }
   .mobileMenuOverlayOpened{
     box-shadow: none;
@@ -543,13 +544,15 @@ html {
 .activeTab a span{
   filter: invert(8%) sepia(82%) saturate(6320%) hue-rotate(348deg) brightness(107%) contrast(70%)!important;
 }
+.latestPurchasesContainer{
+  overflow: auto;
+}
 .statsboxContainer{
   display: flex;
-  margin: 0 -10px;
-  max-height: 590px;
+  margin: 0 -1vw;
+  max-height: 77vh;
   align-items: stretch;
-  overflow: auto;
-  max-width: 100%;
+  max-width: calc(100% + 2vw);
   flex-wrap: wrap;
 }
 
@@ -580,7 +583,11 @@ body,
 .stakingHeader{
   color: #C6061E;
 }
-
+@media screen and (max-width: 999.9px) and (min-width: 769px){
+  .stakingHeader{
+    margin-top: 100px;
+  }
+}
 @media screen and (max-width: 999.9px){
   .stakingHeader{
     text-align: center;
@@ -589,18 +596,20 @@ body,
     font-weight: bolder;
   }
 
-  .statsboxContainer{
-    display: block;
-  }
   .statsboxContainerScrollable{
     display: flex;
     flex-wrap: wrap;
     align-items: stretch;
-  }
-  .statsboxContainerScrollable{
     overflow-y: visible;
     max-height: 100%!important;
+    margin: 10px auto;
+    justify-content: center;
   }
+  .statsboxContainerScrollable::after {
+		content: '';
+		flex: auto;
+	}
+
   .latestItemContainer > div{
     display: flex;
     flex-direction: column;
@@ -658,6 +667,11 @@ body,
 }
 .trouble_slider .slick-list .slick-slide{
   height: auto;
+}
+.trouble_slider .slick-list .slick-slide img{
+    max-height: 100%;
+    width: auto;
+    max-width: 100%;
 }
 .trouble_slider .slick-list .slick-slide div{
   height: 100%!important;
