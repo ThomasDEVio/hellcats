@@ -18,11 +18,6 @@ export function WalletItem(props){
     const [showStakedModal, setShowStakedModal] = useState(false);
     const [staked, setStaked] = useState(props.staked);
 
-    useEffect(() => {
-        console.log('staked status schanged')
-        console.log(props.staked)
-    }, [staked,props.staked]);
-
     async function stake(title){
         await fetch(process.env.NEXT_PUBLIC_WHOLEPATH_FETCH + "/api/stakeNFTs", {
             method: 'POST',

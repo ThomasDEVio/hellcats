@@ -8,7 +8,7 @@ import { useMediaQuery } from "react-responsive";
 export default function StakedTab() {
     const [stakedData, setStakedData] = useState([]);
     const [showStaked, setShowStaked] = useState(false);
-    const [isWalletEmpty, setIsWalletEmpty] = useState(true);
+    const [isWalletEmpty, setIsWalletEmpty] = useState();
 
     let WalletFromContext = useContext(WalletContext);
     let wallet =  WalletFromContext.account;
@@ -30,7 +30,7 @@ export default function StakedTab() {
           fetch(process.env.NEXT_PUBLIC_WHOLEPATH_FETCH + "/api/getStakedData?wallet=" +  wallet) 
           .then((response) => response.json())
           .then((data) => {
-            if(data.objectToReturn){ 
+            if(data.objectToReturn?.length > 0){ 
               setStakedData([]);
               for (var key of Object.keys(data.objectToReturn)) {
                 let element = data.objectToReturn[key];
@@ -51,9 +51,12 @@ export default function StakedTab() {
                 ]);
               }
               if(data.objectToReturn.length >= 1){
-                setIsWalletEmpty(false);
+                setIsWalletEmpty("false");
                 setShowStaked(true);
               }
+            }else{
+              setIsWalletEmpty("true");
+              setShowStaked(false);
             }
           });
         } catch (error) {
@@ -61,14 +64,14 @@ export default function StakedTab() {
         }
         return () => controller.abort();
       }else{
-        setIsWalletEmpty(true);
+        setIsWalletEmpty("true");
         setShowStaked(false);
       }
     }
 
     return (
       <div>
-        {isWalletEmpty ?
+        {isWalletEmpty === "true" && (
           <div className={styles.emptyWallet}>
             <h2>This wallet does not have any nfts staked!</h2>
             <h5>
@@ -81,7 +84,8 @@ export default function StakedTab() {
               <a href="https://www.oneplanetnft.io/collections/items/0x895a23ebb9dae1abd34eaae2e11db3ee6233071a" rel="noreferrer" target="_blank">BUY HELLHOUNDS</a>
             </div>
           </div>
-          :
+        )}
+        {isWalletEmpty === "false" && (
           <>
           {/* {Desktop && 
             <div className={styles.stakeAllDesktopContainer}>
@@ -109,7 +113,7 @@ export default function StakedTab() {
               })}
           </div>
           </>
-        }
+        )}
       </div>
     );
   }

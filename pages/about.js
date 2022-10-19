@@ -226,7 +226,7 @@ function AllTeamMembers() {
                     <div><TeamMember hover_src={hover_jake} src={jake} role="Art Director" name="Jake Mackessy" desc="Used up eight of his nine lives..." /></div>
                     <div><TeamMember hover_src={hover_gabriel} src={gabriel} role="Marketing Manager" name="Gabriel Foo" desc="Knower of things, destroyer of stuff." /></div>
                     <div><TeamMember hover_src={hover_thomas} src={thomas} role="Full Stack Developer" name="ThomasDEV" desc="Software wizard &amp; engineer, loves cats, cars and life!" /></div>
-                    <div><TeamMember hover_src={hover_chem} src={chem} role="Community Manager" name="ChemGiannis" desc="Can make a meme out of anything, while talking non stop." /></div>
+                    <div><TeamMember hover_src={hover_chem} src={chem} role="Community Manager" name="Giannis Martakos" desc="Can make a meme out of anything, while talking non stop." /></div>
                     <div><TeamMember hover_src={hover_viv} src={viv} role="Creative Writer" name="Viv Medeiros" desc="Expert at Zoning Out." /></div>
                     <div><TeamMember hover_src={hover_pinkas} src={pinkas} role="UX/UI Designer" name="CryptoPinkas" desc="Likes milk, catnip, and delivering exceptional user experiences." /></div>
                     <div><TeamMember hover_src={hover_alice} src={alice} role="Merchandise &amp; Design" name="Alice Crotty" desc="Bridges the brand into wearables and accessories." /></div>
@@ -314,7 +314,7 @@ function TeamMember(props) {
         case "ThomasDEV":
             inline_styles = {background: 'linear-gradient(0deg, rgba(153, 95, 199, 0.5), rgba(153, 95, 199, 0.5))'};
             break;
-        case "ChemGiannis":
+        case "Giannis Martakos":
             inline_styles = {background: 'linear-gradient(0deg, rgba(21, 74, 144, 0.5), rgba(21, 74, 144, 0.5))'};
             break;
         case "Viv Medeiros":
@@ -330,7 +330,7 @@ function TeamMember(props) {
     return (
         <div className={styles.team_member}>
             <ImageRaw alt='Team member' src={props.src} />
-            {Desktop && <ImageRaw alt='Team member' src={props.hover_src} />}
+            <ImageRaw alt='Team member' src={props.hover_src} />
             <div style={inline_styles}>
                 <h4>{props.role}</h4>
                 <span>
@@ -401,7 +401,7 @@ export class TeamCarousel extends Component {
                     <div><TeamMember hover_src={hover_jake} src={jake} role="Art Director" name="Jake Mackessy" desc="Used up eight of his nine lives..." /></div>
                     <div><TeamMember hover_src={hover_gabriel} src={gabriel} role="Marketing Manager" name="Gabriel Foo" desc="Knower of things, destroyer of stuff." /></div>
                     <div><TeamMember hover_src={hover_thomas} src={thomas} role="Full Stack Developer" name="ThomasDEV" desc="Software wizard &amp; engineer, loves cats, cars and life!" /></div>
-                    <div><TeamMember hover_src={hover_chem} src={chem} role="Community Manager" name="ChemGiannis" desc="Can make a meme out of anything, while talking non stop." /></div>
+                    <div><TeamMember hover_src={hover_chem} src={chem} role="Community Manager" name="Giannis Martakos" desc="Can make a meme out of anything, while talking non stop." /></div>
                     <div><TeamMember hover_src={hover_viv} src={viv} role="Creative Writer" name="Viv Medeiros" desc="Expert at Zoning Out." /></div>
                     <div><TeamMember hover_src={hover_pinkas} src={pinkas} role="UX/UI Designer" name="CryptoPinkas" desc="Likes milk, catnip, and delivering exceptional user experiences." /></div>
                     <div><TeamMember hover_src={hover_alice} src={alice} role="Merchandise &amp; Design" name="Alice Crotty" desc="Bridges the brand into wearables and accessories." /></div>

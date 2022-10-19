@@ -1,22 +1,35 @@
 import { useEffect, useState } from 'react'
 import { createContext } from 'react';
+import { setCookie, getCookie } from 'cookies-next';
+
+
+let WalletFromCookie = getCookie('wallet');
+let defaultWallet = WalletFromCookie || undefined;
 
 export const WalletContext = createContext({
-  account: undefined,
+  account: defaultWallet,
   setAccount: () => {}
 })
 
 export const WalletContextProvider = (props) => {
   
     useEffect(() => {
-        if(window.ethereum !== undefined && state !== "disconnected"){
+        if(window.ethereum !== undefined && state !== "disconnected" && WalletFromCookie !== "disconnected"){
           window.ethereum.on('accountsChanged', function (accounts) {
-            setState({...state, account: accounts[0].toLowerCase()})
+            let account = accounts[0].toLowerCase();
+            setState({...state, account: account})
+            setCookie('wallet', account);
           })
             ethereum
             .request({ method: 'eth_accounts' })
             .then((accounts) => {
-              setState({...state, account: accounts[0].toLowerCase()})
+              //0x7f4A90bd22C54e17AeFd83D995eb287A7e124938   bugged
+              // 0x249c134b254b119b42af0dccd31001258ea43274 big
+              // 0xe9acd5858774d9d7fec3b122ac786f5ca37abb0c unique cat HellCat #2415
+
+              let account = accounts[0].toLowerCase();
+              setState({...state, account: account})
+              setCookie('wallet', account);
             })
             .catch((error) => {
                 console.error(
@@ -28,11 +41,14 @@ export const WalletContextProvider = (props) => {
     }, [setState,state]);
 
   const setAccount = (account) => {
+    if(account === "disconnected"){
+      setCookie('wallet', "disconnected");
+    }
     setState({...state, account: account})
   }
 
   const initState = {
-    account: undefined,
+    account: defaultWallet,
     setAccount: setAccount
   } 
 

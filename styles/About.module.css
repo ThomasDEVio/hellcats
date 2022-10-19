@@ -640,6 +640,13 @@
 		transition: 0.2s linear;
 	}
 }
+@media(hover: none) {
+	.team_member img:first-child {
+		opacity: 1!important;
+	}	.team_member img+img {
+		opacity: 0;
+	}
+}
 
 
 @media (pointer:coarse) {

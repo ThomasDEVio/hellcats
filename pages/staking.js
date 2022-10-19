@@ -7,24 +7,34 @@ function percentage(partialValue, totalValue) {
 } 
 
 export async function getServerSideProps(context){
+    function circulatingSupply(points){
+        // divide points into thousands and show like 13.2k        
+
+        if(points > 1000000){
+            return (points / 1000000).toFixed(1) + "M"
+        }else if(points > 1000){
+            return (points / 1000).toFixed(1) + "k"
+        }else{
+            return points
+        }
+    }
     var startTime = performance.now()
     const staked_hellcats = await prisma.hellcats.findMany({where: { staked : true}});
     const staked_hellhounds = await prisma.hellhounds.findMany({where: { staked : true}});
     const all_hellcats = await prisma.hellcats.count();
     const all_hellhounds = await prisma.hellhounds.count();
     const total_nfts_staked = staked_hellcats.length + staked_hellhounds.length;
-    const points_result = await prisma.$queryRaw`SELECT (SELECT sum(points) from hellcats) + (SELECT sum(points) from hellhounds) as result;`
+    const points_result = await prisma.$queryRaw`SELECT (SELECT sum(current_balance) from users) as result;`
     const NFTsCount_result = await prisma.$queryRaw`SELECT (SELECT COUNT(*) FROM hellcats) + (SELECT COUNT(*) FROM hellhounds) as result;`
     var endTime = performance.now()
     let total_nfts_count = NFTsCount_result[0].result;
     console.log(`ServerSideProps for Dashboard took ${endTime - startTime} milliseconds`)
-
     return {
         props: {
             total_nfts_staked: percentage(total_nfts_staked, total_nfts_count),
             total_hellcats_staked: percentage(staked_hellcats.length, all_hellcats),
             total_hellhounds_staked: percentage(staked_hellhounds.length, all_hellhounds),
-            total_points_staked: points_result[0]?.result?.toString() || 0,
+            total_points_staked: circulatingSupply(points_result[0]?.result) || 0,
         }
     }
 }

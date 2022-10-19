@@ -10,7 +10,7 @@ import { useRouter } from 'next/router'
 export default function WalletTab() {
     const [showWallets, setShowWallets] = useState(false);
     const [fileNamesArray, setFileNamesArray] = useState([]);
-    const [isWalletEmpty, setIsWalletEmpty] = useState(false);
+    const [isWalletEmpty, setIsWalletEmpty] = useState();
     const [showStakedModal, setShowStakedModal] = useState(false);
     const router = useRouter()
 
@@ -31,11 +31,12 @@ export default function WalletTab() {
         .then((response) => response.json())
         .then((data) => {
           setFileNamesArray([])
-          if(data?.hellcats && data?.hellhounds){ // &&  
+          if(data?.hellcats?.length > 0 || data?.hellhounds?.length > 0){ // &&  
             let hellcats = data.hellcats;
             let hellhounds = data.hellhounds;
 
             for (var key of Object.keys(hellcats)) {
+              
               let element = hellcats[key];
               let name = element.name;
               let id = element.nft_metadata_number;
@@ -60,36 +61,25 @@ export default function WalletTab() {
             }
 
             setShowWallets(true);
-          }else{
-            setFileNamesArray([])
-            setShowWallets(false);
-            setIsWalletEmpty(true);
-            console.log('empty wallet')
           }
         });
         } catch (error) {
           console.log(error)
         }
         return () => controller.abort();
-      }else{
+      }else{//if wallet is not connected
         setFileNamesArray([]);
-        setShowWallets(false);
-        setIsWalletEmpty(true);
+        setShowWallets("false");
+        setIsWalletEmpty("true");
       }
     }, [wallet]);
     
     useEffect(() => {
-        if(wallet?.length === 42){
-            setIsWalletEmpty(false);
-        }else{
-            if(fileNamesArray.length > 0) {
-                setIsWalletEmpty(false);
-              }else{
-                setIsWalletEmpty(true);
-              }
-        }
+      if(fileNamesArray.length > 0) {
+          setIsWalletEmpty("false");
+      }
       
-    }, [isWalletEmpty, fileNamesArray, wallet]);
+    }, [fileNamesArray]);
     
     async function stakeAll(){    
       await fetch(process.env.NEXT_PUBLIC_WHOLEPATH_FETCH + "/api/stakeNFTs", {
@@ -129,9 +119,10 @@ export default function WalletTab() {
     }
     return (
       <div>
-        {isWalletEmpty ? (
+        {isWalletEmpty === "true" && (
           <EmptyWallet />
-        ) : (
+        )}
+        {isWalletEmpty === "false" && (
           <>
             {Desktop && 
             <CSSTransitionGroup

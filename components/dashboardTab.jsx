@@ -28,10 +28,14 @@ export default function DashboardTab(props) {
               { signal }
             );
             const data = await response.json();
-            if (data.length > 0) {
+            if (data[0]?.id > 0) {
+              // console.log(data);
               setHasLatestPurchase(true);
               setLatestPurchases(data);
-            }
+            }else{
+              setHasLatestPurchase(false);
+              setLatestPurchases([])
+            }//wallet doesn't have purchases
           };
           getLatestPurchases();
         } catch (error) {

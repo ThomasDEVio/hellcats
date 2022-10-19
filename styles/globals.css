@@ -265,6 +265,9 @@ p{
 .desktop_menu a img{
   min-width: 20px;
 }
+.activeMenu{
+  pointer-events: none;
+}
 .desktop_menu .activeMenu::before,
 .desktop_menu .notActiveMenu:hover::before,
 .desktop_menu .migrateMenuLink:hover::before{
@@ -540,6 +543,7 @@ html {
 .activeTab{
   background-color: #fff;
   color: #C6061E;
+  pointer-events: none;
 }
 .activeTab a span{
   filter: invert(8%) sepia(82%) saturate(6320%) hue-rotate(348deg) brightness(107%) contrast(70%)!important;
