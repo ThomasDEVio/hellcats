@@ -677,11 +677,15 @@ body,
     width: auto;
     max-width: 100%;
 }
-.trouble_slider .slick-list .slick-slide div{
+.trouble_slider .slick-list .slick-slide > div{
   height: 100%!important;
   max-height: unset!important;
   min-width: 270px;
+  padding: 0 10px;
+}
+.trouble_slider .slick-list .slick-slide > div p{
   padding: 0 5px;
+  line-height: 1.4rem;
 }
 
 
@@ -793,10 +797,22 @@ button,
 [type="reset"],
 [type="submit"] {
   -webkit-appearance: button; 
+  appearance: button;
 }
 button:not(:disabled) {
     cursor: pointer;
 }
 .collapse:not(.show) {
   display: none;
+}
+
+
+
+/*admin page */
+.adminTable,
+.adminTable *{
+  -ms-user-select: text!important; /* IE 10+ */
+    user-select: text!important;
+    -webkit-user-select: text!important;
+    -moz-user-select: text!important;
 }

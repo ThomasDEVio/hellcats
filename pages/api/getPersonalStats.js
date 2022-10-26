@@ -35,6 +35,7 @@ export default async function handle(req,res){
       }
     
     async function getPersonalDataForWallet(wallet){
+        let unique_cats = [1041, 1124, 1719, 49, 417, 590, 1312, 1425, 1634, 1704, 1889, 2415]
         let TMTEarnedDaily = 0;
 
         const total_hellcats = await prisma.hellcats.findMany({
@@ -46,33 +47,9 @@ export default async function handle(req,res){
 
         Object.keys(total_hellcats).forEach((key) => {
             TMTEarnedDaily += 6;
-            if(total_hellcats[key].name.includes("cat #1041")){
-                TMTEarnedDaily += 6;
-            }else if(total_hellcats[key].name.includes("cat #1124")){
-                TMTEarnedDaily += 6;
-            }else if(total_hellcats[key].name.includes("cat #1719")){
-                TMTEarnedDaily += 6;
-            }else if(total_hellcats[key].name.includes("cat #49")){
-                TMTEarnedDaily += 6;
-            }else if(total_hellcats[key].name.includes("cat #417")){
-                TMTEarnedDaily += 6;
-            }else if(total_hellcats[key].name.includes("cat #590")){
-                TMTEarnedDaily += 6;
-            }else if(total_hellcats[key].name.includes("cat #1312")){
-                TMTEarnedDaily += 6;
-            }else if(total_hellcats[key].name.includes("cat #1312")){
-                TMTEarnedDaily += 6;
-            }else if(total_hellcats[key].name.includes("cat #1425")){
-                TMTEarnedDaily += 6;
-            }else if(total_hellcats[key].name.includes("cat #1634")){
-                TMTEarnedDaily += 6;
-            }else if(total_hellcats[key].name.includes("cat #1704")){
-                TMTEarnedDaily += 6;
-            }else if(total_hellcats[key].name.includes("cat #1889")){
-                TMTEarnedDaily += 6;
-            }else if(total_hellcats[key].name.includes("cat #1634")){
-                TMTEarnedDaily += 6;
-            }else if(total_hellcats[key].name.includes("cat #2415")){
+
+            let cat_number = total_hellcats[key].name.match(/(\d+)/)[0];
+            if(unique_cats.includes(parseInt(cat_number))){
                 TMTEarnedDaily += 6;
             }
         });

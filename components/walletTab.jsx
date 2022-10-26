@@ -96,7 +96,7 @@ export default function WalletTab() {
           console.log('Success:', data);
           setShowStakedModal(true); 
           setInterval(() => {
-            // router.reload();
+            router.reload();
           },1000);
       });
     }

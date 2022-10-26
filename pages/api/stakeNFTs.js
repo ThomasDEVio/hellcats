@@ -70,7 +70,7 @@ export default async function handle(req,res){
                     let nft_metadata_number = hellhounds[key].nft_metadata_number;
                     stakeIndividualNFT('hellhounds',nft_metadata_number,wallet)
                 });
-                return ['Stacked all users NFTs '+wallet]
+                return ['Staked all users NFTs '+wallet]
             } catch (error) {
                 console.log(error)
                 return ['Error']

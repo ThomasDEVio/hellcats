@@ -3,18 +3,42 @@ import { useState, useContext, useEffect } from "react";
 import { WalletContext } from "./walletContext";
 import styles from "../styles/tabs.module.css";
 import { useMediaQuery } from "react-responsive";
+import {UnstakeAll} from "./UnstakeModal";
+import { CSSTransitionGroup } from 'react-transition-group' // ES6
+import router from "next/router.js";
 
 
 export default function StakedTab() {
     const [stakedData, setStakedData] = useState([]);
     const [showStaked, setShowStaked] = useState(false);
     const [isWalletEmpty, setIsWalletEmpty] = useState();
+    const [showUnstakedModal, setShowUnstakedModal] = useState(false);
 
     let WalletFromContext = useContext(WalletContext);
     let wallet =  WalletFromContext.account;
     const Desktop = useMediaQuery({ query: "(min-width: 1000px)" });
     const Mobile = useMediaQuery({ query: "(max-width: 999.9px)" });
+    async function unstakeAll(){    
 
+      setShowUnstakedModal(true); 
+      return;
+      await fetch(process.env.NEXT_PUBLIC_WHOLEPATH_FETCH + "/api/stakeNFTs", {
+          method: 'POST',
+          headers: {
+              'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+              "wallet": wallet,
+          }),
+      })
+      .then(response => response.json())
+      .then(data => {
+          console.log('Success:', data);
+          setInterval(() => {
+            router.reload();
+          },1000);
+      });
+    }
 
     useEffect(() => {
       getStakedData(wallet)
@@ -87,7 +111,16 @@ export default function StakedTab() {
         )}
         {isWalletEmpty === "false" && (
           <>
-          {/* {Desktop && 
+            {Desktop && 
+            <CSSTransitionGroup
+                transitionName="animation"
+                transitionEnterTimeout={300}
+                transitionLeaveTimeout={300}>
+                {showUnstakedModal && <UnstakeAll title={'unstake_all'} setShowUnstakedModal={setShowUnstakedModal} />}
+            </CSSTransitionGroup>}
+            {Mobile && <>{showUnstakedModal && <UnstakeAll title={'unstake_all'} setShowUnstakedModal={setShowUnstakedModal} />}</>} 
+
+          {Desktop && 
             <div className={styles.stakeAllDesktopContainer}>
               <p></p>
               <button className="red_button" onClick={()=>{unstakeAll()}}>UNSTAKE ALL</button>
@@ -97,7 +130,7 @@ export default function StakedTab() {
             <div className={styles.stakeAllMobile}>
               <button className="red_button" onClick={()=>{unstakeAll()}}>UNSTAKE ALL</button>
             </div>
-          } */}
+          }
           <div className="statsboxContainer statsboxContainerScrollable">
             {showStaked &&
               stakedData.map((element, index) => {

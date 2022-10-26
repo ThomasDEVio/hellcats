@@ -11,7 +11,7 @@ export const WalletContext = createContext({
   setAccount: () => {}
 })
 
-export const WalletContextProvider = (props) => {
+export const WalletContextProvider = ({ children, ...delegated }) => {
   
     useEffect(() => {
         if(window.ethereum !== undefined && state !== "disconnected" && WalletFromCookie !== "disconnected"){
@@ -29,7 +29,6 @@ export const WalletContextProvider = (props) => {
 
               let account = accounts[0].toLowerCase();
               setState({...state, account: account})
-              setCookie('wallet', account);
             })
             .catch((error) => {
                 console.error(
@@ -57,12 +56,13 @@ export const WalletContextProvider = (props) => {
     useEffect(() => {
       if (state.account) {
         console.log("Account set to: " + state.account)
+        setCookie('wallet', state.account);
       }
     }, [state]);
 
   return (
     <WalletContext.Provider value={state}>
-      {props.children}
+      <div {...delegated}>{children}</div>
     </WalletContext.Provider>
   )
 }

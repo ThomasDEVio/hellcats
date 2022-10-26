@@ -53,40 +53,17 @@ export default async function handle(req,res){
             let Difference_In_Days = parseInt(Difference_In_Time / (1000 * 3600 * 24));
             let pointsCap;
             let name = item.name.toLowerCase()
-            //1041, 1124, 1719, 49, 417, 590, 1312, 1425, 1634, 1704, 1889, 2415
-            if(name.includes("cat #1041")){
-                pointsCap = '1332'
-            }else if(name.includes("cat #1124")){
-                pointsCap = '1332'
-            }else if(name.includes("cat #1719")){
-                pointsCap = '1332'
-            }else if(name.includes("cat #49")){
-                pointsCap = '1332'
-            }else if(name.includes("cat #417")){
-                pointsCap = '1332'
-            }else if(name.includes("cat #590")){
-                pointsCap = '1332'
-            }else if(name.includes("cat #1312")){
-                pointsCap = '1332'
-            }else if(name.includes("cat #1312")){
-                pointsCap = '1332'
-            }else if(name.includes("cat #1425")){
-                pointsCap = '1332'
-            }else if(name.includes("cat #1634")){
-                pointsCap = '1332'
-            }else if(name.includes("cat #1704")){
-                pointsCap = '1332'
-            }else if(name.includes("cat #1889")){
-                pointsCap = '1332'
-            }else if(name.includes("cat #1634")){
-                pointsCap = '1332'
-            }else if(name.includes("cat #2415")){
-                pointsCap = '1332'
-            }else if(name.includes("hound")){
+            let unique_cats = [1041, 1124, 1719, 49, 417, 590, 1312, 1425, 1634, 1704, 1889, 2415]
+           if(name.includes("hound")){
                 pointsCap = '333'
             }else if(name.includes("cat")){
-                pointsCap = '666'
-            }else{
+                let cat_number = name.match(/(\d+)/)[0];
+                if(unique_cats.includes(parseInt(cat_number))){
+                    pointsCap = '1332'
+                }else{
+                    pointsCap = '666'
+                }
+            }else{//unique hellhounds
                 pointsCap = '666'
             }
             objectToReturn.push({
