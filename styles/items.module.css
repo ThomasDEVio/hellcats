@@ -74,7 +74,7 @@ h4.latestItemTitle {
 }
 .stakeModal {
   position: fixed;
-  top: 0;
+  top: -20px;
   bottom: 0;
   left: 0;
   right: 0;
@@ -107,6 +107,8 @@ h4.latestItemTitle {
 }
 .unstakeModal p {
   margin: 20px auto 30px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
 }
 .unstakeModal button.stakeButtons {
   max-width: 250px;
@@ -371,12 +373,14 @@ h4.latestItemTitle {
 .fullWidthNumber input::-webkit-outer-spin-button,
 .fullWidthNumber input::-webkit-inner-spin-button {
   -webkit-appearance: none;
+  appearance: none;
   margin: 0;
 }
 
 /* Firefox */
 input.fullWidthNumber[type="number"] {
   -moz-appearance: textfield;
+  appearance: textfield;
 }
 
 .stakingModalDescription {
@@ -415,10 +419,6 @@ input.fullWidthNumber[type="number"] {
   .unstakeModal {
     max-width: 90%;
     padding: 50px 20px;
-  }
-  .unstakeModal p {
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 1rem;
   }
   .unstakeModal h2,
   .unstakeModal b {

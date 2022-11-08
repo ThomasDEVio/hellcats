@@ -1,29 +1,36 @@
-import { useEffect, useState, useCallback } from "react";
-import { createContext } from "react";
-import { setCookie, getCookie } from "cookies-next";
+import React, { useEffect, useState } from "react";
 
-let WalletFromCookie = getCookie("wallet");
-let defaultWallet = WalletFromCookie || undefined;
-
-export const WalletContext = createContext({
-  account: defaultWallet,
+export const WalletContext = React.createContext({
+  account: undefined,
   setAccount: () => {},
 });
 
-export const WalletContextProvider = ({ children, ...delegated }) => {
-  const setAccount = useCallback(
-    (account) => {
-      if (account === "disconnected") {
-        setCookie("wallet", "disconnected");
-      }
-      setState({ ...state, account });
-      // 0x249c134b254b119b42af0dccd31001258ea43274
-    },
-    [state]
-  );
+export const WalletContextProvider = (props) => {
+  // useEffect(() => {
+  //   if (window.ethereum !== undefined) {
+  //     window.ethereum.on("accountsChanged", function (accounts) {
+  //       setState({ ...state, account: accounts[0] });
+  //     });
+  //     ethereum
+  //       .request({ method: "eth_accounts" })
+  //       .then((accounts) => {
+  //         setState({ ...state, account: accounts[0] });
+  //       })
+  //       .catch((error) => {
+  //         console.error(
+  //           `Error fetching accounts: ${error.message}.
+  //               Code: ${error.code}. Data: ${error.data}`
+  //         );
+  //       });
+  //   }
+  // }, [setState, state]);
+
+  const setAccount = (account) => {
+    setState({ ...state, account: account });
+  };
 
   const initState = {
-    account: defaultWallet,
+    account: undefined,
     setAccount: setAccount,
   };
 
@@ -31,14 +38,9 @@ export const WalletContextProvider = ({ children, ...delegated }) => {
 
   useEffect(() => {
     if (state.account) {
-      console.log("Account set to: " + state.account);
-      setCookie("wallet", state.account);
+      console.log("this is the new account: " + state.account);
     }
   }, [state]);
 
-  return (
-    <WalletContext.Provider value={state}>
-      <div {...delegated}>{children}</div>
-    </WalletContext.Provider>
-  );
+  return <WalletContext.Provider value={state}>{props.children}</WalletContext.Provider>;
 };

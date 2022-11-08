@@ -2,9 +2,16 @@ import WalletConnectProvider from "@walletconnect/web3-provider";
 import { useContext, useState, useCallback, useEffect } from "react";
 import { WalletContext } from "../components/walletContext";
 import { setCookie, getCookie, deleteCookie } from "cookies-next";
+// import styles from "../styles/signModal.module.css";
+import styles from "../styles/items.module.css";
+import Image from "next/image";
+import closeImg from "../public/images/close.svg";
 
 export default function WalletConnect() {
   const wallet = useContext(WalletContext);
+  const [provider, setProvider] = useState();
+  const [tempWallet, setTempWallet] = useState(undefined);
+  const [showMobileSignModal, setShowMobileSignModal] = useState(false);
 
   useEffect(() => {
     if (!window.ethereum) {
@@ -13,7 +20,7 @@ export default function WalletConnect() {
     }
     const accountWasChanged = (accounts) => {
       let account = accounts[0]?.toLowerCase();
-      signMessage({ account, refresh: true });
+      signMessage({ account });
     };
 
     const clearAccount = () => {
@@ -26,27 +33,61 @@ export default function WalletConnect() {
       window.ethereum.removeListener("accountsChanged", accountWasChanged);
       window.ethereum.removeListener("disconnect", clearAccount);
     };
-  }, [signMessage]);
+  }, [signMessage, provider]);
+
+  useEffect(() => {
+    if (tempWallet !== undefined) {
+      signMessage({provider,account: tempWallet});
+    }
+  }, [tempWallet, setShowMobileSignModal, signMessage,provider]);
 
   function sleep(ms) {
     return new Promise((resolve) => {
       setTimeout(resolve, ms);
     });
   }
+  function MobileSignModal() {
+    return (
+      <div className={styles.stakeModal}>
+        <div className={styles.unstakeModal}>
+          <button
+            className={styles.stakeCloseBtn}
+            onClick={() => {
+              setShowMobileSignModal(false);
+            }}
+          >
+            <Image src={closeImg} width="24px" height="24px" alt="Close" />
+          </button>
+          <h2>Sign Message</h2>
+          <p>Sign message to prove ownership & login<br/> No gas fee cost.</p>
+
+          <button className={styles.stakeButtons+" red_button"} onClick={()=>{setShowMobileSignModal(false)}}>CANCEL</button>
+          <button className={styles.stakeButtons+" red_button"} onClick={()=>{signMessage({ provider, account: tempWallet })}}>SIGN</button>
+        </div>
+      </div>
+    );
+  }
   const signMessage = useCallback(
-    async ({ provider, account, refresh }) => {
-      console.log("Trying to connect user  " + account);
-      const msg = `0x${Buffer.from(
-        process.env.NEXT_PUBLIC_SIGN_MESSAGE
-      ).toString("hex")}`;
-      let accountSavedInCookie = getCookie(account);
-      let sign;
+    async ({ provider, account }) => {
+      let sign, accountSavedInCookie;
+      if (account) {
+        console.log("Trying to connect user  " + account);
+        accountSavedInCookie = getCookie(account);
+      }
+      const msg = `0x${Buffer.from(process.env.NEXT_PUBLIC_SIGN_MESSAGE).toString("hex")}`;
 
       if (!accountSavedInCookie) {
+        if(!showMobileSignModal) {
+          setShowMobileSignModal(true)
+          return
+        }
         if (provider) {
           try {
             sign = await provider.send("personal_sign", [msg, account]);
-            setCookie(account, sign);
+            if (sign) {
+              setCookie(account, sign);
+              setShowMobileSignModal(false);
+            }
           } catch (error) {
             console.log("Error signing message walletconnect");
             console.log(account);
@@ -55,7 +96,6 @@ export default function WalletConnect() {
             return;
           }
         } else {
-          await sleep(2000); //time for user to close metamask window
           try {
             sign = await window.ethereum.request({
               method: "personal_sign",
@@ -72,30 +112,22 @@ export default function WalletConnect() {
         sign = accountSavedInCookie;
       }
 
-      fetch(
-        process.env.NEXT_PUBLIC_WHOLEPATH_FETCH +
-          "/api/verifyFromMessage?signedMessage=" +
-          sign
-      )
+      fetch(process.env.NEXT_PUBLIC_WHOLEPATH_FETCH + "/api/verifyFromMessage?signedMessage=" + sign)
         .then((res) => res.json())
         .then(async (result) => {
+          setShowMobileSignModal(false);
           if (result.verified === account) {
             // console.log('account verified')
             wallet.setAccount(account);
           } else {
-            console.log(
-              "Accounts do not match, deleting cookie & trying again " +
-                account +
-                " " +
-                result.verified
-            );
+            console.log("Accounts do not match, deleting cookie & trying again " + account + " " + result.verified);
             deleteCookie(account);
             await sleep(500);
             signMessage({ account });
           }
         });
     },
-    [wallet]
+    [wallet,setShowMobileSignModal,showMobileSignModal]
   );
 
   function WalletButton(props) {
@@ -129,10 +161,10 @@ export default function WalletConnect() {
   async function connectCTA() {
     if (typeof window.ethereum !== "undefined") {
       metamaskConnect();
-      console.log("MetaMask is installed!");
+      console.log("Ethereum is defined!");
     } else {
       walletconnect();
-      console.log("MetaMask is not installed!");
+      console.log("Ethereum is undefined!");
     }
   }
   async function disconnectCTA() {
@@ -147,34 +179,37 @@ export default function WalletConnect() {
         137: "https://matic-mainnet.chainstacklabs.com",
       },
       infuraId: "d8737054b1a0401282cb8624a060fc7f",
+      qrcodeModalOptions: {
+        mobileLinks: ["metamask"],
+      },
     });
+    setProvider(provider);
 
     //  Enable session (triggers QR Code modal)
     await provider.enable();
 
     // Subscribe to accounts change
-    provider.on("accountsChanged", async (accounts) => {
-      console.log("Account changed");
-      await sleep(1000);
-      console.log("Account after changed");
-      signMessage({ provider, account: accounts[0].toLowerCase() });
+    provider.on("accountsChanged", (accounts) => {
+      // wallet.setAccount(accounts[0].toLowerCase())
+      setTempWallet(accounts[0].toLowerCase());
+      return;
     });
 
     // Subscribe to chainId change
     provider.on("chainChanged", (chainId) => {
       console.log(chainId);
+      return;
     });
 
     // Subscribe to session disconnection
     provider.on("disconnect", (code, reason) => {
       wallet.setAccount("disconnected");
       console.log(code, reason);
+      return;
     });
 
-    if (provider.connected) {
-      const accounts = await provider.request({ method: "eth_accounts" });
-      signMessage({ provider, account: accounts[0].toLowerCase() });
-    }
+    const accounts = await provider.request({ method: "eth_accounts" });
+    setTempWallet(accounts[0].toLowerCase());
   }
   async function metamaskConnect() {
     const accounts = await window.ethereum.request({
@@ -182,25 +217,20 @@ export default function WalletConnect() {
       params: [{ eth_accounts: {} }],
     });
 
-    if (
-      (accounts[0]?.length < 42 || wallet.account === "disconnected") &&
-      !wallet.account < 42
-    ) {
+    if ((accounts[0]?.length < 42 || wallet.account === "disconnected") && !wallet.account < 42) {
       await window.ethereum.request({
         method: "wallet_requestPermissions",
         params: [{ eth_accounts: {} }],
       });
     }
 
+    setTempWallet(accounts[0].toLowerCase());
     signMessage({ account: accounts[0].toLowerCase() });
   }
 
   function ConnectedWeb3Header() {
     let account = wallet.account;
-    let walletBtnText =
-      account.substring(0, 6) +
-      "..." +
-      account.substring(account.length - 4, account.length);
+    let walletBtnText = account.substring(0, 6) + "..." + account.substring(account.length - 4, account.length);
     if (wallet) {
       return (
         <>
@@ -212,10 +242,13 @@ export default function WalletConnect() {
 
   return (
     <>
+      {showMobileSignModal && <MobileSignModal />}
       {wallet.account && wallet.account !== "disconnected" ? (
         <ConnectedWeb3Header />
       ) : (
-        <WalletButton text="CONNECT YOUR WALLET" />
+        <>
+          <WalletButton text="CONNECT YOUR WALLET" />
+        </>
       )}
     </>
   );
