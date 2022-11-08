@@ -1,340 +1,342 @@
-.tabContainer{
-    display: flex;
-    justify-content: space-between;
+.tabContainer {
+  display: flex;
+  justify-content: space-between;
 }
-.tabHead{
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    background: #EAE6E2;
-    box-shadow: 0px 0px 3px 1px rgba(0, 0, 0, 0.25);
-    padding: 30px 0;
-    min-height: 70vh;
-    margin-right: 20px;
-    max-width: 30%;
+.tabHead {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background: #eae6e2;
+  box-shadow: 0px 0px 3px 1px rgba(0, 0, 0, 0.25);
+  padding: 30px 0;
+  min-height: 70vh;
+  margin-right: 20px;
+  max-width: 30%;
 }
-.tabHead div{
-    margin: 8px -2px 8px 0
+.tabHead div {
+  margin: 8px -2px 8px 0;
 }
-.tabHead a{
-    display: flex;
-    align-items: flex-end;
-    padding: 12px 19px;
-    padding-right: 5vw;
+.tabHead a {
+  display: flex;
+  align-items: flex-end;
+  padding: 12px 19px;
+  padding-right: 5vw;
 }
-.tabHead a h5{
-    font-style: normal;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    margin: 0;
-    padding-left: 11px;
-    white-space: nowrap;
+.tabHead a h5 {
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin: 0;
+  padding-left: 11px;
+  white-space: nowrap;
 }
-.tabHead a span{
-    display: block;
-    width: 20px!important;
-    height: 20px;
-    position: relative;
-      filter: brightness(0) saturate(100%) invert(18%) sepia(3%) saturate(3993%) hue-rotate(168deg) brightness(92%) contrast(88%);
-
-
+.tabHead a span {
+  display: block;
+  width: 20px !important;
+  height: 20px;
+  position: relative;
+  filter: brightness(0) saturate(100%) invert(18%) sepia(3%) saturate(3993%) hue-rotate(168deg) brightness(92%)
+    contrast(88%);
 }
 .tabBody {
-    background: #EAE6E2;
-    box-shadow: 0px 0px 3px 1px rgba(0, 0, 0, 0.25);
-    width: 100%;
-    padding: 1.5rem 2rem 0.8rem;
-    max-width: 85%;
+  background: #eae6e2;
+  box-shadow: 0px 0px 3px 1px rgba(0, 0, 0, 0.25);
+  width: 100%;
+  padding: 1.5rem 2rem 0.8rem;
+  max-width: 85%;
 }
-.tabBody > div{
-    height: 100%;
+.tabBody > div {
+  height: 100%;
 }
-.tabBody h5{
-    font-weight: 400;
-    font-size: 0.75rem;
-    line-height: normal;
-    margin: 0;
-    padding-bottom: 5px;
-}
-
-.dashboardContainers:not(:last-child){
-    margin-bottom: 30px;
-}
-.dashboardContainers:first-of-type{
-    margin-top: 20px;
-}
-.noRecentPurchases{
-    background: #FFFFFF;
-    box-shadow: 0px 0px 3px 1px rgba(0, 0, 0, 0.25);
-    border-radius: 5px;
-    padding: 25px;
-    min-height: 257px;
-    margin-top: 5px;
-}
-.noRecentPurchases p{
-    text-align: left;
-    margin: 0;
+.tabBody h5 {
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: normal;
+  margin: 0;
+  padding-bottom: 5px;
 }
 
-.searchFormStaking{
-    margin-bottom: 5px;
-    display: flex;
-    justify-content: space-between;
+.dashboardContainers:not(:last-child) {
+  margin-bottom: 30px;
 }
-.searchFormStaking button{
-    background-color: #fff;
-    display: inline-flex;
-    align-items: center;
-    font-size: 1.25rem;
-    font-weight: 600;
-    padding: 8px;
-    margin-left: 15px;
-    box-shadow: 0px 0px 2px 1px rgba(0, 0, 0, 0.11);
-    border-radius: 5px; 
+.dashboardContainers:first-of-type {
+  margin-top: 20px;
 }
-.searchFormStaking button span{
-    margin-right: 5px!important;
+.noRecentPurchases {
+  background: #ffffff;
+  box-shadow: 0px 0px 3px 1px rgba(0, 0, 0, 0.25);
+  border-radius: 5px;
+  padding: 25px;
+  min-height: 257px;
+  margin-top: 5px;
 }
-.searchFormStaking > div:first-of-type{
-    background-color: white;
-    position: relative;
-    box-shadow: 0px 0px 2px 1px rgba(0, 0, 0, 0.11);
-    padding: 4px 10px;    
-    border-radius: 5px;
-    vertical-align: middle;
-    display: inline-flex;
-    align-items: center;
-}
-.searchFormStaking input::placeholder{
-    font-weight: 600;
-    color: #000;
-}
-.searchFormStaking input{
-    background-color: transparent;
-    border: none;
-    font-size: 1.2rem;
-}
-.FilterContainer{
-    position: relative;
-}
-.FilterContainer > div{
-    position: absolute;
-    left: 15px;
-    top: calc(100% + 15px);
-    display: flex;
-    background-color: #fff;
-    flex-direction: column;
-    box-shadow: 0px 0px 2px 1px rgba(0, 0, 0, 0.11);
-    border-radius: 5px;
-    padding: 5px 8px;
-    z-index: 9999;
-}
-.FilterContainer label{
-    font-size: 1.35rem;
-    white-space: nowrap;
-    display: inline-flex;
-    align-items: center;
-}
-.FilterContainer input{
-    display: none;
-}
-.FilterContainer span{
-    border: 1px solid #C6061E;
-    border-radius: 3px;
-    width: 17px;
-    height: 17px;
-    display: inline-block;
-    margin-right: 8px;
-    position: relative;
-}
-.FilterContainer input:checked + span{
-    background-color: #C6061E;
-}
-.FilterContainer input:checked + span:before{
-    content: "✔";
-    color: #fff;
-    position: absolute;
-    left: 0;
-    right: 0;
-    margin: auto;
-    top: 0;
-    bottom: 0;
-    text-align: center;
-    font-size: 15px;
-    font-weight: bold;
+.noRecentPurchases p {
+  text-align: left;
+  margin: 0;
 }
 
-.emptyWallet{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    height: 100%;
-    max-width: 80%;
-    margin: 0 auto;
+.searchFormStaking {
+  margin-bottom: 5px;
+  display: flex;
+  justify-content: space-between;
 }
-.emptyWallet h2{
-    color: #C6061E;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    text-align: center;
-    line-height: 150%;
-    margin: 20px auto;
-    max-width: 600px;
+.searchFormStaking button {
+  background-color: #fff;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px;
+  margin-left: 15px;
+  box-shadow: 0px 0px 2px 1px rgba(0, 0, 0, 0.11);
+  border-radius: 5px;
 }
-.emptyWallet h5{
-    color: rgba(0, 0, 0, 0.9);
-    text-align: center;
-    margin: 0 0 1.5rem;
-    font-family: Arial, Helvetica, sans-serif;
-    max-width: 600px;
+.searchFormStaking button span {
+  margin-right: 5px !important;
 }
-.emptyWallet a{
-    text-align: center;
-    text-transform: uppercase;
-    color: #FFFFFF;
-    background: #C6061E;
-    border-radius: 5px;
-    padding: 12px 23px;
-    font-size: 0.7rem;
-    margin: 10px;
-    font-family: AkiraExpanded;
-    min-width: 200px;
-    display: inline-block;
+.searchFormStaking > div:first-of-type {
+  background-color: white;
+  position: relative;
+  box-shadow: 0px 0px 2px 1px rgba(0, 0, 0, 0.11);
+  padding: 4px 10px;
+  border-radius: 5px;
+  vertical-align: middle;
+  display: inline-flex;
+  align-items: center;
 }
-.select{
-    height: 50px;
-    overflow:hidden;
-    width: 300px;
-    max-width: 90%;
-    display:block;
-    margin: auto;
+.searchFormStaking input::placeholder {
+  color: #000;
 }
-.select{
-    background: #FFFFFF;
-    box-shadow: 0px 0px 5px 1px rgba(0, 0, 0, 0.25);
-    border-radius: 5px;
-    position: absolute;
-    left: 0;
-    right: 0;
-    margin: 20px auto;
-    z-index: 99;
-    padding: 10px 15px;
+.searchFormStaking input {
+  background-color: transparent;
+  border: none;
+  outline: none;
 }
-.select.MobileMenuVisible{
-    height: fit-content;
+.FilterContainer {
+  position: relative;
+}
+.FilterContainer > div {
+  position: absolute;
+  left: 15px;
+  top: calc(100% + 15px);
+  display: flex;
+  background-color: #fff;
+  flex-direction: column;
+  box-shadow: 0px 0px 2px 1px rgba(0, 0, 0, 0.11);
+  border-radius: 5px;
+  padding: 5px 8px;
+  z-index: 9999;
+}
+.FilterContainer label {
+  font-size: 1.35rem;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+}
+.FilterContainer input {
+  display: none;
+}
+.FilterContainer span {
+  border: 1px solid #c6061e;
+  border-radius: 3px;
+  width: 17px;
+  height: 17px;
+  display: inline-block;
+  margin-right: 8px;
+  position: relative;
+}
+.FilterContainer input:checked + span {
+  background-color: #c6061e;
+}
+.FilterContainer input:checked + span:before {
+  content: "✔";
+  color: #fff;
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: auto;
+  top: 0;
+  bottom: 0;
+  text-align: center;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.emptyWallet {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  height: 100%;
+  max-width: 80%;
+  margin: 0 auto;
+}
+.emptyWallet h2 {
+  color: #c6061e;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 150%;
+  margin: 20px auto;
+  max-width: 600px;
+}
+.emptyWallet h5 {
+  color: rgba(0, 0, 0, 0.9);
+  text-align: center;
+  margin: 0 0 1.5rem;
+  font-family: Arial, Helvetica, sans-serif;
+  max-width: 600px;
+}
+.emptyWallet a {
+  text-align: center;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: #c6061e;
+  border-radius: 5px;
+  padding: 12px 23px;
+  font-size: 0.7rem;
+  margin: 10px;
+  font-family: AkiraExpanded;
+  min-width: 200px;
+  display: inline-block;
+}
+.select {
+  height: 50px;
+  overflow: hidden;
+  width: 300px;
+  max-width: 90%;
+  display: block;
+  margin: auto;
+}
+.select {
+  background: #ffffff;
+  box-shadow: 0px 0px 5px 1px rgba(0, 0, 0, 0.25);
+  border-radius: 5px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 20px auto;
+  z-index: 99;
+  padding: 10px 15px;
+}
+.select.MobileMenuVisible {
+  height: fit-content;
 }
 .select::after {
-    content: "";
-    width: 16px;
-    height: 10px;
-    background-image: url("https://hellcatsnft.com/images/staking/down_arrow.png");
-    position: absolute;
-    right: 15px;
-    top: 20px;
-    margin: auto;
+  content: "";
+  width: 16px;
+  height: 10px;
+  background-image: url("https://hellcatsnft.com/images/staking/down_arrow.png");
+  position: absolute;
+  right: 15px;
+  top: 20px;
+  margin: auto;
 }
-.select div{
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    padding: 0 10px;
-    line-height: 30px;
-    margin: 40px auto;
+.select div {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 10px;
+  line-height: 30px;
+  margin: 40px auto;
 }
-.select div:first-of-type{
-    margin-top: 0;
+.select div:first-of-type {
+  margin-top: 0;
 }
 
-.select div span{
-    display: flex;
-    align-items: center;
+.select div span {
+  display: flex;
+  align-items: center;
 }
-.select h5{
-    font-family: AlumniSans;
-    font-weight: 500;
-    font-size: 1.5rem;
-    line-height: 30px;
-    margin: auto 10px;
+.select h5 {
+  font-family: AlumniSans;
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 30px;
+  margin: auto 10px;
 }
-.stakeAllMobile{
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    margin: auto;
-    z-index: 99999;
-    background-color: #fff;
-    padding: 10px;
+.stakeAllMobile {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: auto;
+  z-index: 99998;
+  background-color: #fff;
+  padding: 10px;
 }
-.stakeAllMobile button{
-    max-width: 90%;
+.stakeAllMobile button {
+  max-width: 90%;
 }
-.stakeAllDesktopContainer{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 15px;
-    padding-right: 0.8vw;
+.stakeAllDesktopContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-right: 0.8vw;
 }
-.stakeAllDesktopContainer p{
-    font-family: Arial, Helvetica, sans-serif;
-    color: #C6061E;
-    text-transform: none!important;
+.stakeAllDesktopContainer p {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #c6061e;
+  text-transform: none !important;
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.stakeAllDesktopContainer button {
+  max-width: calc(25% - 1.6vw);
+  margin: 0;
+  font-size: 0.8rem;
+  font-family: AkiraExpanded;
+  letter-spacing: 0.1rem;
+}
+.latestPurchasesContainer {
+  overflow: hidden auto;
+}
+.dashboardContainers h4:first-of-type {
+  font-family: AkiraExpanded;
+  font-size: 0.7rem;
+}
+
+@media (max-width: 1340px) {
+  .stakeAllDesktopContainer button {
+    max-width: 31% !important;
+    margin-right: 8px;
+  }
+}
+@media (max-width: 1200px) {
+  .tabBody h5 {
     margin: 0;
-    font-size: 1.2rem;
-    font-weight: 600;
-}
-.stakeAllDesktopContainer button{
-    max-width: calc(25% - 1.6vw);
-    margin: 0;
-    font-size: 0.8rem;
-    font-family: AkiraExpanded;
-    letter-spacing: 0.1rem;
-}
-
-@media (max-width: 1340px){
-    .stakeAllDesktopContainer button{
-        max-width: 31%!important;
-        margin-right: 8px;
-    }
-
-}
-@media (max-width: 1200px){
-    .tabBody h5{
-        margin: 0;
-    }
+  }
 }
 @media screen and (max-width: 999.9px) {
-    .tabBody{
-        max-width: 100%;
-        margin-top: 80px;;
-        padding: 0;
-        background: #fff;
-        box-shadow: none;
-        padding: 0 15px;
-    }
-    .dashboardContainers{
-        width: 100%;
-    }
-    .dashboardContainers:last-of-type > div{
-        display: flex;
-        flex-wrap: nowrap;
-    }
+  .tabBody {
+    max-width: 100%;
+    margin-top: 80px;
+    padding: 0;
+    background: #fff;
+    box-shadow: none;
+    padding: 0 15px;
+  }
+  .dashboardContainers {
+    width: 100%;
+  }
+  .dashboardContainers:last-of-type > div {
+    display: flex;
+    flex-wrap: nowrap;
+  }
 
-    .emptyWallet{
-        text-align: center;
-        max-width: 100%;
-        margin: 20px auto;
-    }
+  .emptyWallet {
+    text-align: center;
+    max-width: 100%;
+    margin: 20px auto;
+  }
 
-    .emptyWallet h2{
-        font-size: 2rem;
-    }
-    .emptyWallet h2{
-        font-size: 1.2rem;
-    }
-    .emptyWallet h5{
-        font-size: 1rem;
-    }
+  .emptyWallet h2 {
+    font-size: 2rem;
+  }
+  .emptyWallet h2 {
+    font-size: 1.2rem;
+  }
+  .emptyWallet h5 {
+    font-size: 1rem;
+  }
 }

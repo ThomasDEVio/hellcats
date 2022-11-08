@@ -1,374 +1,372 @@
-.latestItemContainer{
-    padding: 10px 1vw;
-    width: 100%;
-    max-width: 25%;
-    min-width: 220px;
+.latestItemContainer {
+  padding: 10px 1vw;
+  width: 100%;
+  max-width: 25%;
+  min-width: 220px;
 }
-.latestItemContainer > div{
-    padding: 18px 18px 13px;
-    background: #FFFFFF;
-    box-shadow: 0px 0px 3px 1px rgba(0, 0, 0, 0.25);
-    border-radius: 5px;
-    border: 1px solid transparent;
-    transition: 0.3s linear;
-    position: relative;
+.latestItemContainer > div {
+  padding: 18px 18px 13px;
+  background: #ffffff;
+  box-shadow: 0px 0px 3px 1px rgba(0, 0, 0, 0.25);
+  border-radius: 5px;
+  border: 1px solid transparent;
+  transition: 0.3s linear;
+  position: relative;
 
-    height: 100%;/*test*/
+  height: 100%; /*test*/
 }
-.latestItemContainer div > span{
-    text-align: center;
-    display: block;
+.latestItemContainer div > span {
+  text-align: center;
+  display: block;
 }
-.latestItemContainer h4{
-    text-transform: uppercase;
-    line-height: normal;
-    margin: 0;
-    font-size: 0.8rem;
-    font-family: Arial, Helvetica, sans-serif;
+.latestItemContainer h4 {
+  text-transform: uppercase;
+  line-height: normal;
+  margin: 0;
+  font-size: 0.8rem;
+  font-family: Arial, Helvetica, sans-serif;
 }
-.latestItemContainer h4:first-of-type{
-    font-family: AkiraExpanded;
-    font-size: 0.7rem;
+.latestItemContainer h5 {
+  margin: 15px 0 !important;
+  letter-spacing: 0.2px;
 }
-.latestItemContainer h5{
-    margin: 15px 0!important;
-    letter-spacing: 0.2px;
+h4.latestItemTitle {
+  margin-bottom: 5px;
+  font-weight: 600;
+  font-family: Arial, Helvetica, sans-serif;
 }
-h4.latestItemTitle{
-    margin-bottom: 5px;
-    font-weight: 600;
-    font-family: Arial, Helvetica, sans-serif;
-}
-.latestItemSubtitle{
-    font-weight: 400;
+.latestItemSubtitle {
+  font-weight: 400;
 }
 
 .latestItemContainer picture,
-.latestItemContainer img{
-    max-width: 100%;
-    width: 100%;
-    text-align: center;
-    height: auto;
-    margin-bottom: 1vw;
+.latestItemContainer img {
+  max-width: 100%;
+  width: 100%;
+  text-align: center;
+  height: auto;
+  margin-bottom: 1vw;
 }
-.latestItemContainer button{
-    background-color: #BDBDBD;
-    border-radius: 7px;
-    text-align: center;
-    display: block;
-    width: 100%;
-    color: #fff;
-    text-transform: uppercase;
-    font-size: 0.74rem;
-    line-height: normal;  
-    font-weight: 600;
-    padding: 4px 7px;
-    margin-top: 7px;
-    transition: 0.3s linear;
-    font-family: AkiraExpanded;
-}
-
-.latestItemContainer > div:hover{
-    border-color: #C6061E;
-    box-shadow: 0px 0px 3px 1px rgba(0, 0, 0, 0.25);
+.latestItemContainer button {
+  background-color: #bdbdbd;
+  border-radius: 7px;
+  text-align: center;
+  display: block;
+  width: 100%;
+  color: #fff;
+  text-transform: uppercase;
+  font-size: 0.74rem;
+  line-height: normal;
+  font-weight: 600;
+  padding: 4px 7px;
+  margin-top: 7px;
+  transition: 0.3s linear;
+  font-family: AkiraExpanded;
 }
 
-.latestItemContainer div:hover button{
-    background-color: #C6061E;
-}
-.stakeModal{
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    margin: auto;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: rgba(0, 0, 0, 0.25);
-    z-index: 9999;
-}
-.stakeModal h6{
-    text-align: center;
-    text-transform: uppercase;
-    color: #C6061E;
-    font-size: 1.2rem;
-    font-weight: 600;
-    margin: 13px 0 0;
-}
-.unstakeModal{
-    background-color: #fff;
-    position: relative;
-    border-radius: 5px;
-    text-align: center;
-    max-width: 500px;
-    padding: 70px 35px 30px;
-}
-.unstakeModal h2{
-    margin: 0;
-    font-size: 1.5rem;
-}
-.unstakeModal p{
-    margin: 20px auto 30px;
-}
-.unstakeModal button.stakeButtons{
-    max-width: 250px;
-    font-family: AkiraExpanded;
-    font-size: 0.8rem;
+.latestItemContainer > div:hover {
+  border-color: #c6061e;
+  box-shadow: 0px 0px 3px 1px rgba(0, 0, 0, 0.25);
 }
 
-.stakeCloseBtn{
-    position: absolute;
-    right: 11px;
-    top: 11px;
-    filter: brightness(0) saturate(100%) invert(63%) sepia(0%) saturate(1774%) hue-rotate(137deg) brightness(94%) contrast(91%);
+.latestItemContainer div:hover button {
+  background-color: #c6061e;
 }
-.MarketplaceModal{
-    background-color: #fff;
-    border-radius: 5px;
-    position: relative;
-    padding: 2% 3%;
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 10px;
-    max-height: 90vh;
-    overflow-y: auto;
-    max-width: 95vw;
+.stakeModal {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.25);
+  z-index: 9999;
 }
-.MarketplaceModalLeft{
-    position: relative;
-    min-width: 33%;
+.stakeModal h6 {
+  text-align: center;
+  text-transform: uppercase;
+  color: #c6061e;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 13px 0 0;
 }
-.MarketplaceModalLeft img{
-    width: 100%;
-    height: auto;
-    max-height: 100%;
+.unstakeModal {
+  background-color: #fff;
+  position: relative;
+  border-radius: 5px;
+  text-align: center;
+  max-width: 500px;
+  padding: 70px 35px 30px;
 }
-
-.MarketplaceFiftyFifty img{
-    width: auto;
-    height: auto;
-    max-height: 100%;
+.unstakeModal h2 {
+  margin: 0;
+  font-size: 1.5rem;
 }
-.MarketplaceFiftyFifty .MarketplaceModalLeft{
-    width: 50%!important;
-    max-height: 100vh;
-    text-align: center;
+.unstakeModal p {
+  margin: 20px auto 30px;
 }
-.MarketplaceFiftyFifty .MarketplaceModalRight{
-    width: 50%!important;
-}
-
-.MarketplaceModalRight{
-    position: relative;
-    display: flex;
-    flex-direction: column;
-}
-.traitsContainer{
-    display: flex;
-    align-items: stretch;
-    justify-content: center;
-    width: calc(100% + 20px);
-    margin-top: 3%;
-    margin-bottom: 3%;
-}
-.traitsContainer > div{
-    width: calc(33.33% - 20px);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+.unstakeModal button.stakeButtons {
+  max-width: 250px;
+  font-family: AkiraExpanded;
+  font-size: 0.8rem;
 }
 
-.MarketplaceModalRightSectionLeft{
-    padding: 0 3%;
+.stakeCloseBtn {
+  position: absolute;
+  right: 11px;
+  top: 11px;
+  filter: brightness(0) saturate(100%) invert(63%) sepia(0%) saturate(1774%) hue-rotate(137deg) brightness(94%)
+    contrast(91%);
 }
-.MarketplaceModalRight h3{
-    font-size: 3rem;
-    text-transform: uppercase;
-    margin:0;
-    line-height: 2.1rem;
-    padding: 0 3% 3%;
+
+.MarketplaceModal {
+  background-color: #fff;
+  border-radius: 5px;
+  position: relative;
+  padding: 2% 3%;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  max-height: 90vh;
+  overflow-y: auto;
+  max-width: 95vw;
 }
-.MarketplaceModalRightSectionLeft form{
-    border: 1px solid #C6061E;
-    box-shadow: 0px 0px 5px 1px rgba(0, 0, 0, 0.25);
-    border-radius: 5px;
-    padding: 20px;
+.MarketplaceModalLeft {
+  position: relative;
+  min-width: 33%;
 }
-.MarketplaceModalRightSectionLeft form div{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 10px;
+.MarketplaceModalLeft img {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+}
+
+.MarketplaceFiftyFifty img {
+  width: auto;
+  height: auto;
+  max-height: 100%;
+}
+.MarketplaceFiftyFifty .MarketplaceModalLeft {
+  width: 50% !important;
+  max-height: 100vh;
+  text-align: center;
+}
+.MarketplaceFiftyFifty .MarketplaceModalRight {
+  width: 50% !important;
+}
+
+.MarketplaceModalRight {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.traitsContainer {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  width: calc(100% + 20px);
+  margin-top: 3%;
+  margin-bottom: 3%;
+}
+.traitsContainer > div {
+  width: calc(33.33% - 20px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.MarketplaceModalRightSectionLeft {
+  padding: 0 3%;
+}
+.MarketplaceModalRight h3 {
+  font-size: 3rem;
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 2.1rem;
+  padding: 0 3% 3%;
+}
+.MarketplaceModalRightSectionLeft form {
+  border: 1px solid #c6061e;
+  box-shadow: 0px 0px 5px 1px rgba(0, 0, 0, 0.25);
+  border-radius: 5px;
+  padding: 20px;
+}
+.MarketplaceModalRightSectionLeft form div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
 }
 .MarketplaceModalRightSectionLeft form div h4,
-.MarketplaceModalRightSectionLeft form label{
-    margin: 0;
-    font-weight: 400;
-    font-size: 1.4rem;
+.MarketplaceModalRightSectionLeft form label {
+  margin: 0;
+  font-weight: 400;
+  font-size: 1.4rem;
 }
-.MarketplaceModalRightSectionLeft form input{
-    border:none;
-    border-bottom: 1px solid #000000;
-    font-size: 1.4rem;
-    font-weight: 600;
-    max-width: calc(100% - 50px);
+.MarketplaceModalRightSectionLeft form input {
+  border: none;
+  border-bottom: 1px solid #000000;
+  font-size: 1.4rem;
+  font-weight: 600;
+  max-width: calc(100% - 50px);
 }
-.MarketplaceModalRightSectionLeft form input + span{
-    position: relative;
-    left: -14px;
+.MarketplaceModalRightSectionLeft form input + span {
+  position: relative;
+  left: -14px;
 }
-.MarketplaceModalRightSectionLeft form input:hover + span{
-    display: none!important;
+.MarketplaceModalRightSectionLeft form input:hover + span {
+  display: none !important;
 }
 .MarketplaceModalRightSectionLeft form input:hover,
-.MarketplaceModalRightSectionLeft form input:active{
-    outline: none;
+.MarketplaceModalRightSectionLeft form input:active {
+  outline: none;
 }
-.MarketplaceModalRightSectionLeft form > button{
-    margin-top: 6%;
+.MarketplaceModalRightSectionLeft form > button {
+  margin-top: 6%;
 }
-.MarketplaceModalRightSectionContainer{
-    display: flex;
-    padding-bottom: 5%;
+.MarketplaceModalRightSectionContainer {
+  display: flex;
+  padding-bottom: 5%;
 }
-.MarketplaceModalRightSectionRight{
-    margin-top: -10px;
-    min-width: 300px;
-    display: flex;
-    flex-direction: column;
+.MarketplaceModalRightSectionRight {
+  margin-top: -10px;
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
 }
-.MarketplaceModalRightSectionLeft h5{
-    text-transform: uppercase;
-    font-weight: 600;
-    margin: auto;
+.MarketplaceModalRightSectionLeft h5 {
+  text-transform: uppercase;
+  font-weight: 600;
+  margin: auto;
 }
-.MarketplaceModalRightSectionLeft p{
-    text-align: left;
-    margin-top: 0;
-    margin-bottom: 3%;
-}
-
-.MarketplaceBidHistory{
-    border: 1px solid #C6061E;
-    box-shadow: 0px 0px 5px 1px rgba(0, 0, 0, 0.25);
-    border-radius: 5px;
-    padding: 15px 20px;
-    margin-top: 3%;
-    height: 100%;
-}
-.MarketplaceBidHistory h4{
-    margin: 0;
-    font-weight: 500;
-}
-.MarketplaceBidHistory h5{
-    text-transform: uppercase;
-    color: #C6061E;
-    font-weight: 500;
-    font-size: 1.2rem;
-    margin-bottom: 0.6rem;
-}
-.MarketplaceBidHistory div div{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 10px;
+.MarketplaceModalRightSectionLeft p {
+  text-align: left;
+  margin-top: 0;
+  margin-bottom: 3%;
 }
 
-.checkoutModal{
-    background-color: #F5F5F5;
-    border-radius: 5px;
-    text-align: center;
-    position: relative;
-    padding: 0 25px 30px;
+.MarketplaceBidHistory {
+  border: 1px solid #c6061e;
+  box-shadow: 0px 0px 5px 1px rgba(0, 0, 0, 0.25);
+  border-radius: 5px;
+  padding: 15px 20px;
+  margin-top: 3%;
+  height: 100%;
 }
-.checkoutModal > .stakeCloseBtn{
-    top: 12px;
-    right: 12px;
-    zoom: 0.8;
+.MarketplaceBidHistory h4 {
+  margin: 0;
+  font-weight: 500;
 }
-.checkoutModal h2{
-    text-transform: uppercase;
-    font-size: 2.5rem;
-    margin: 10px auto;
+.MarketplaceBidHistory h5 {
+  text-transform: uppercase;
+  color: #c6061e;
+  font-weight: 500;
+  font-size: 1.2rem;
+  margin-bottom: 0.6rem;
 }
-.checkoutModal div{
-    background: #FFFFFF;
-    border: 1px solid #C6061E;
-    box-shadow: 0px 0px 5px 1px rgba(0, 0, 0, 0.25);
-    border-radius: 5px;
-    padding: 10px 20px 20px;
+.MarketplaceBidHistory div div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
 }
-.checkoutModal div span{
-    margin: 15px auto;
-    display: block;
+
+.checkoutModal {
+  background-color: #f5f5f5;
+  border-radius: 5px;
+  text-align: center;
+  position: relative;
+  padding: 0 25px 30px;
 }
-.checkoutModal div h4{
-    margin: 0;
-    font-weight: 400;
-    font-size: 1.2rem;
+.checkoutModal > .stakeCloseBtn {
+  top: 12px;
+  right: 12px;
+  zoom: 0.8;
 }
-.checkoutModal div h4+h4{
-    font-weight: 600;
-    color: #C6061E;
+.checkoutModal h2 {
+  text-transform: uppercase;
+  font-size: 2.5rem;
+  margin: 10px auto;
 }
-.checkoutModal hr{
-    background-color: #C6061E;
-    height: 3px;
+.checkoutModal div {
+  background: #ffffff;
+  border: 1px solid #c6061e;
+  box-shadow: 0px 0px 5px 1px rgba(0, 0, 0, 0.25);
+  border-radius: 5px;
+  padding: 10px 20px 20px;
 }
-.checkoutModal div button{
-    margin-top: 50px;
+.checkoutModal div span {
+  margin: 15px auto;
+  display: block;
 }
-.sizeAndQuantity select{
-    width: 70%;
-    height: 100%;
-    padding: 6px;
-    border-color: #ccc;
-    background-color: #fff;
+.checkoutModal div h4 {
+  margin: 0;
+  font-weight: 400;
+  font-size: 1.2rem;
 }
-.sizeAndQuantity select option{
-    padding: 10px;
+.checkoutModal div h4 + h4 {
+  font-weight: 600;
+  color: #c6061e;
 }
-.sizeAndQuantity select + div{
-    width: 30%;
-    margin-left: 10px;
-    height: 100%;
+.checkoutModal hr {
+  background-color: #c6061e;
+  height: 3px;
 }
-.sizeAndQuantity .halfWidthNumber{
-    padding: 0 10px;
-    display: flex;
-    justify-content: center;
-    margin-bottom: 0;
+.checkoutModal div button {
+  margin-top: 50px;
 }
-.fullWidthNumber{
-    display: block;
-    width: 100%;
-    text-align: center;
-    font-size: 1.5rem;
-    font-weight: 600;
-    margin: 0;
-    padding: 0;
-    border: 1px solid #C6061E;
-    outline: none;
-    border-radius: 2px;
-    padding: 0 10px;
-    max-width: 100%!important;
-    align-items: flex-end!important;
+.sizeAndQuantity select {
+  width: 70%;
+  height: 100%;
+  padding: 6px;
+  border-color: #ccc;
+  background-color: #fff;
 }
-.fullWidthNumber + button{
-    margin-top: 4%!important;
-    margin-bottom: 0;
+.sizeAndQuantity select option {
+  padding: 10px;
 }
-.fullWidthNumber button{
-    font-size: 30px;
-    line-height: 25px;
-    font-weight: 500;
+.sizeAndQuantity select + div {
+  width: 30%;
+  margin-left: 10px;
+  height: 100%;
 }
-.fullWidthNumber input{
-    appearance: none;
-    border:none!important;
-    text-align: center;
+.sizeAndQuantity .halfWidthNumber {
+  padding: 0 10px;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0;
+}
+.fullWidthNumber {
+  display: block;
+  width: 100%;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #c6061e;
+  outline: none;
+  border-radius: 2px;
+  padding: 0 10px;
+  max-width: 100% !important;
+  align-items: flex-end !important;
+}
+.fullWidthNumber + button {
+  margin-top: 4% !important;
+  margin-bottom: 0;
+}
+.fullWidthNumber button {
+  font-size: 30px;
+  line-height: 25px;
+  font-weight: 500;
+}
+.fullWidthNumber input {
+  appearance: none;
+  border: none !important;
+  text-align: center;
 }
 .fullWidthNumber input::-webkit-outer-spin-button,
 .fullWidthNumber input::-webkit-inner-spin-button {
@@ -377,91 +375,91 @@ h4.latestItemTitle{
 }
 
 /* Firefox */
-input.fullWidthNumber[type=number] {
+input.fullWidthNumber[type="number"] {
   -moz-appearance: textfield;
 }
 
-.stakingModalDescription{
-    margin-top: 12px;
+.stakingModalDescription {
+  margin-top: 12px;
 }
-.stakedItem h5{
-    font-family: Arial, Helvetica, sans-serif;
-    margin: auto!important;
+.stakedItem h5 {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: auto !important;
 }
-.stakeConfirmation{
-    max-width: 90%!important;
-    width: 500px!important;
-    z-index: 9999;
+.stakeConfirmation {
+  max-width: 90% !important;
+  width: 500px !important;
+  z-index: 9999;
 }
 
-@media (max-width: 1000px){
-    .latestItemContainer{
-        width: 50%;
-        margin: 0;
-        padding: 5px;
-        min-width: 150px;
-    }
-    .latestItemContainer > div{
-        padding: 15px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-    }
-    .latestItemContainer h5{
-        display: none;
-    }
-    .latestItemContainer button{
-        background-color: #C6061E;
-        margin-top: 0;
-    }
-    .unstakeModal{
-        max-width: 90%;
-        padding: 50px 20px;
-    }
-    .unstakeModal p{
-        font-family: Arial, Helvetica, sans-serif;
-        font-size: 1rem;
-    }
-    .unstakeModal h2,
-    .unstakeModal b{
-        font-size: 1.5rem;
-        line-height: 2rem;
-        font-family: AkiraExpanded;
-    }
-    .unstakeModal b{
-        color: #C6061E;
-    }
-    .walletItem,
-    .stakedItem{
-        width: 50%;
-    }
+@media (max-width: 1000px) {
+  .latestItemContainer {
+    width: 50%;
+    margin: 0;
+    padding: 5px;
+    min-width: 150px;
+  }
+  .latestItemContainer > div {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .latestItemContainer h5 {
+    display: none;
+  }
+  .latestItemContainer button {
+    background-color: #c6061e;
+    margin-top: 0;
+  }
+  .unstakeModal {
+    max-width: 90%;
+    padding: 50px 20px;
+  }
+  .unstakeModal p {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+  }
+  .unstakeModal h2,
+  .unstakeModal b {
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-family: AkiraExpanded;
+  }
+  .unstakeModal b {
+    color: #c6061e;
+  }
+  .walletItem,
+  .stakedItem {
+    width: 50%;
+  }
 }
 @media (max-width: 1340px) {
-    .walletItem,
-    .stakedItem{
-        max-width: 33%;
-        min-width: unset;
-    }
+  .walletItem,
+  .stakedItem {
+    max-width: 33%;
+    min-width: unset;
+  }
 }
 @media (max-width: 768.9px) {
-    .walletItem,
-    .stakedItem{
-        max-width: 50%;
-    }
-    .latestItemContainer h4:first-of-type{
-        font-size: 0.6rem;
-    }
-    .latestItemContainer h4{
-        font-size: 0.55rem;
-    }
+  .walletItem,
+  .stakedItem {
+    max-width: 50%;
+  }
+  .latestItemContainer h4:first-of-type {
+    font-size: 0.6rem;
+  }
+  .latestItemContainer h4 {
+    font-size: 0.55rem;
+  }
 }
 @media (max-width: 500px) {
-    .walletItem button,
-    .stakedItem button{
-        font-size: 0.6rem;
-        outline: none;
-    }
-    .latestItemContainer{
-        min-width: 130px;
-    }
+  .walletItem button,
+  .stakedItem button {
+    font-size: 0.6rem;
+    outline: none;
+  }
+  .latestItemContainer {
+    min-width: 130px;
+  }
 }

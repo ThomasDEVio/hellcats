@@ -38,5 +38,17 @@ model users {
   wallet           String @unique(map: "wallet") @db.VarChar(100)
   total_tmt_earned String @db.VarChar(50)
   total_tmt_spent  String @db.VarChar(50)
-  current_balance  String @db.VarChar(50)
+  current_balance  Int
+}
+
+model purchases {
+  id       Int    @id @default(autoincrement())
+  type     String @db.VarChar(20)
+  title    String @unique(map: "title") @db.VarChar(50)
+  subtitle String @db.VarChar(50)
+  image    String @db.VarChar(50)
+  date     String @db.VarChar(50)
+  price    Int    @db.MediumInt
+  currency String @db.VarChar(10)
+  owner    String @db.VarChar(50)
 }

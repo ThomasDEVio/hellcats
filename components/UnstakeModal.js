@@ -26,9 +26,14 @@ export function UnstakeAll(props){
         })
         .then(response => response.json())
         .then(data => {
-            console.log('Success:', data);
+            console.log('Response:', data);
+            if(data.search("Error") != -1){ 
+                WalletFromContext.setAccount("disconnected");
+                router.reload(window.location.pathname);
+                return;
+            }
             setInterval(() => {
-              router.reload();
+              router.reload(window.location.pathname);
             },1000);
         });
       }
@@ -61,22 +66,32 @@ export default function UnstakeModal(props){
 
 
     async function unstake(title){
-        await fetch(process.env.NEXT_PUBLIC_WHOLEPATH_FETCH + "/api/unstakeNFTs", {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-                "wallet": wallet,
-                "nft": title,
-            }),
-        })
-        .then(response => response.json())
-        .then(data => {
-            console.log('Success:', data);
-            getStakedData ? getStakedData(wallet) : setStaked(false);
-            
-        });
+        try {
+            await fetch(process.env.NEXT_PUBLIC_WHOLEPATH_FETCH + "/api/unstakeNFTs", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    "wallet": wallet,
+                    "nft": title,
+                }),
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('Response:', data);
+                if(data.search("Error") != -1){
+                    WalletFromContext.setAccount("disconnected");
+                    router.reload(window.location.pathname);
+                    return;
+                }
+                getStakedData ? getStakedData(wallet) : setStaked(false);
+                
+            });
+        } catch (error) {
+            alert("Error on unstake @ File support ticket on Discord please!");
+            console.log(error);
+        }
     }
     async function unstakeLogic(title){
         unstake(title);

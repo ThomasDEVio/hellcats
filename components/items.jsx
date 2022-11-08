@@ -1,12 +1,10 @@
 /* eslint-disable @next/next/no-img-element */
 import styles from "../styles/items.module.css";
 import Image from "next/image";
-import ImageRaw from "next/future/image";
 import { useEffect, useState } from "react";
 import { CSSTransitionGroup } from 'react-transition-group' // ES6
 import closeImg from "../public/images/close.svg";
 import {Statsbox, WhiteStatsbox} from "../components/statsbox.jsx";
-import NativeImage from 'next/future/image'
 import inputNrImage from "../public/images/input_number.png";
 
 export function MarketplaceItem(props){
@@ -202,7 +200,7 @@ export function MarketplaceItem(props){
         function AuctionMarketplaceModal(props){
             return (<div className={styles.MarketplaceModal}>
                 <div className={styles.MarketplaceModalLeft}>
-                    <ImageRaw alt="" src={`${process.env.NEXT_PUBLIC_PREFIX}/images/staking/${props.props.img}.png`} />
+                    <Image alt="" layout="fill" src={`${process.env.NEXT_PUBLIC_PREFIX}/images/staking/${props.props.img}`} />
                 </div>
                 <div className={styles.MarketplaceModalRight}>
                     <button className={styles.stakeCloseBtn} onClick={()=>{setShowMarketplaceModal(false)}}>
@@ -283,7 +281,7 @@ export function MarketplaceItem(props){
 
             return (<div className={styles.MarketplaceModal}>
                 <div className={styles.MarketplaceModalLeft}>
-                    <ImageRaw alt="" src={`${process.env.NEXT_PUBLIC_PREFIX}/images/staking/${props.props.img}.png`} />
+                    <Image layout="fill" alt="" src={`${process.env.NEXT_PUBLIC_PREFIX}/images/${props.props.img}`} />
                 </div>
                 <div className={styles.MarketplaceModalRight}>
                     <button className={styles.stakeCloseBtn} onClick={()=>{setShowMarketplaceModal(false)}}>
@@ -371,7 +369,7 @@ export function MarketplaceItem(props){
             return (
             <div className={styles.MarketplaceModal+" "+styles.MarketplaceFiftyFifty}>
                 <div className={styles.MarketplaceModalLeft}>
-                    <ImageRaw alt="" src={`${process.env.NEXT_PUBLIC_PREFIX}/images/staking/${props.props.img}.png`} />
+                    <Image layout="fill" alt="" src={`${process.env.NEXT_PUBLIC_PREFIX}/images/${props.props.img}`} />
                 </div>
                 <div className={styles.MarketplaceModalRight}>
                     <button className={styles.stakeCloseBtn} onClick={()=>{setShowMarketplaceModal(false)}}>
@@ -445,7 +443,7 @@ export function MarketplaceItem(props){
                     <h4 className={styles.latestItemTitle}>{typeFrontFriendly} - {props.title}</h4>
                     <span>
                         <picture>
-                            <img alt="" src={`${process.env.NEXT_PUBLIC_PREFIX}/images/staking/${props.img}.png`} />
+                            <img alt="" src={`${process.env.NEXT_PUBLIC_PREFIX}/images/${props.img}`} />
                         </picture>
                     </span>
                     <h5>Price: <b>50&nbsp;TMT min entry</b></h5>
