@@ -23,12 +23,12 @@ export default function WalletConnect() {
       if (account?.length > 40){
         setTempWallet(account);
       }else{
-        setAccount("disconnected");
+        wallet.setAccount("disconnected");
       }
     };
 
     const clearAccount = () => {
-      setAccount("disconnected");
+      wallet.setAccount("disconnected");
     };
     window.ethereum.on("accountsChanged", accountWasChanged);
     window.ethereum.on("disconnect", clearAccount);
@@ -37,7 +37,7 @@ export default function WalletConnect() {
       window.ethereum.removeListener("accountsChanged", accountWasChanged);
       window.ethereum.removeListener("disconnect", clearAccount);
     };
-  }, [signMessage, provider]);
+  }, [signMessage, provider,wallet]);
 
   useEffect(() => {
     if (tempWallet !== undefined) {
@@ -127,7 +127,6 @@ export default function WalletConnect() {
             wallet.setAccount(account);
           } else {
             console.log("Accounts do not match, deleting cookie & trying again " + account + " " + result.verified);
-            alert('Accounts do not match, deleting cookie & trying again ' + account + ' ' + result.verified);
             deleteCookie(account);
             signMessage({ account });
           }
