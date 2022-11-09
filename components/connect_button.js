@@ -20,7 +20,11 @@ export default function WalletConnect() {
     }
     const accountWasChanged = (accounts) => {
       let account = accounts[0]?.toLowerCase();
-      signMessage({ account });
+      if (account?.length > 40){
+        setTempWallet(account);
+      }else{
+        setAccount("disconnected");
+      }
     };
 
     const clearAccount = () => {
@@ -41,11 +45,6 @@ export default function WalletConnect() {
     }
   }, [tempWallet, setShowMobileSignModal, signMessage,provider]);
 
-  function sleep(ms) {
-    return new Promise((resolve) => {
-      setTimeout(resolve, ms);
-    });
-  }
   function MobileSignModal() {
     return (
       <div className={styles.stakeModal}>
@@ -59,7 +58,7 @@ export default function WalletConnect() {
             <Image src={closeImg} width="24px" height="24px" alt="Close" />
           </button>
           <h2>Sign Message</h2>
-          <p>Sign message to prove ownership & login<br/> No gas fee cost.</p>
+          <p>Sign message to prove ownership &&nbsp;login!<br/> No gas fee cost.</p>
 
           <button className={styles.stakeButtons+" red_button"} onClick={()=>{setShowMobileSignModal(false)}}>CANCEL</button>
           <button className={styles.stakeButtons+" red_button"} onClick={()=>{signMessage({ provider, account: tempWallet })}}>SIGN</button>
@@ -73,6 +72,12 @@ export default function WalletConnect() {
       if (account) {
         console.log("Trying to connect user  " + account);
         accountSavedInCookie = getCookie(account);
+      }else{
+        const accounts = await window.ethereum.request({
+          method: "eth_requestAccounts",
+          params: [{ eth_accounts: {} }],
+        });
+        account = accounts[0]?.toLowerCase();
       }
       const msg = `0x${Buffer.from(process.env.NEXT_PUBLIC_SIGN_MESSAGE).toString("hex")}`;
 
@@ -99,7 +104,7 @@ export default function WalletConnect() {
           try {
             sign = await window.ethereum.request({
               method: "personal_sign",
-              params: [msg, account, "Example password"],
+              params: [msg, account],
             });
             setCookie(account, sign);
           } catch (err) {
@@ -109,6 +114,7 @@ export default function WalletConnect() {
           }
         }
       } else {
+        console.log('Account already signed')
         sign = accountSavedInCookie;
       }
 
@@ -121,8 +127,8 @@ export default function WalletConnect() {
             wallet.setAccount(account);
           } else {
             console.log("Accounts do not match, deleting cookie & trying again " + account + " " + result.verified);
+            alert('Accounts do not match, deleting cookie & trying again ' + account + ' ' + result.verified);
             deleteCookie(account);
-            await sleep(500);
             signMessage({ account });
           }
         });
@@ -188,20 +194,16 @@ export default function WalletConnect() {
     //  Enable session (triggers QR Code modal)
     await provider.enable();
 
-    // Subscribe to accounts change
     provider.on("accountsChanged", (accounts) => {
-      // wallet.setAccount(accounts[0].toLowerCase())
       setTempWallet(accounts[0].toLowerCase());
       return;
     });
 
-    // Subscribe to chainId change
     provider.on("chainChanged", (chainId) => {
       console.log(chainId);
       return;
     });
 
-    // Subscribe to session disconnection
     provider.on("disconnect", (code, reason) => {
       wallet.setAccount("disconnected");
       console.log(code, reason);
@@ -223,8 +225,7 @@ export default function WalletConnect() {
         params: [{ eth_accounts: {} }],
       });
     }
-
-    setTempWallet(accounts[0].toLowerCase());
+    
     signMessage({ account: accounts[0].toLowerCase() });
   }
 

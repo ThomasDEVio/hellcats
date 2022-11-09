@@ -6,25 +6,6 @@ export const WalletContext = React.createContext({
 });
 
 export const WalletContextProvider = (props) => {
-  // useEffect(() => {
-  //   if (window.ethereum !== undefined) {
-  //     window.ethereum.on("accountsChanged", function (accounts) {
-  //       setState({ ...state, account: accounts[0] });
-  //     });
-  //     ethereum
-  //       .request({ method: "eth_accounts" })
-  //       .then((accounts) => {
-  //         setState({ ...state, account: accounts[0] });
-  //       })
-  //       .catch((error) => {
-  //         console.error(
-  //           `Error fetching accounts: ${error.message}.
-  //               Code: ${error.code}. Data: ${error.data}`
-  //         );
-  //       });
-  //   }
-  // }, [setState, state]);
-
   const setAccount = (account) => {
     setState({ ...state, account: account });
   };
