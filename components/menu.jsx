@@ -49,11 +49,6 @@ export function DesktopMenu(props) {
         </Link>
       </div>
       <div>
-        <Link href="https://migration.oneplanetnft.io/">
-          <a target="_blank" className="migrateMenuLink">
-            MIGRATE
-          </a>
-        </Link>
 
         <Link href="/about">
           <a
@@ -141,13 +136,6 @@ export function MobileMenu(props) {
               >
                 STAKING
               </h2>
-            </Link>
-          </li>
-          <li onClick={() => toggleMobileMenu()}>
-            <Link href="https://migration.oneplanetnft.io/">
-              <a target="_blank">
-                <h2>MIGRATE</h2>
-              </a>
             </Link>
           </li>
         </ul>

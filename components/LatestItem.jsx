@@ -9,7 +9,7 @@ export function LatestItem(props) {
         <picture>
           <img
             alt=""
-            src={`${process.env.NEXT_PUBLIC_PREFIX}/images/${props.img}`}
+            src={`${process.env.NEXT_PUBLIC_PREFIX}/images/marketplace${props.img}`}
           />
         </picture>
         <h4 className={styles.latestItemSubtitle}>{props.subtitle}</h4>

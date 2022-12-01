@@ -20,7 +20,7 @@ export function ClientOnly({ children, ...delegated }) {
 
 function MyApp({ Component, pageProps }) {
   const router = useRouter();
-
+  //maybe trigger on every access, to check raffle endings
   return (
     <ClientOnly>
       <Head>

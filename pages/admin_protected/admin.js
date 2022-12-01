@@ -51,7 +51,7 @@ export default function Admin(props) {
       try {
         const data = {
           wallet: event.target.wallet.value.toLowerCase(),
-          total_tmt_earned: event.target.total_tmt_earned.value,
+          total_tmt_earned: parseInt(event.target.total_tmt_earned.value),
           current_balance: parseInt(event.target.current_balance.value),
         };
         const JSONdata = JSON.stringify(data);
@@ -104,8 +104,8 @@ export default function Admin(props) {
             user_data = user_data.userData;
             const data = {
               wallet: user_data.wallet.toLowerCase(),
-              total_tmt_earned: parseInt(user_data.totalTMTEarned) + parseInt(event.target.points_to_add.value),
-              current_balance: parseInt(user_data.maxTMTAvailable) + parseInt(event.target.points_to_add.value),
+              total_tmt_earned: parseInt(user_data.TMTbalance) + parseInt(event.target.points_to_add.value),
+              current_balance: parseInt(user_data.TMTbalance) + parseInt(event.target.points_to_add.value),
             };
             const JSONdata = JSON.stringify(data);
             const endpoint = process.env.NEXT_PUBLIC_PREFIX + "/api/modifyPointsSecr";

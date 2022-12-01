@@ -23,15 +23,18 @@ export default function DashboardTab(props) {
       const signal = controller.signal;
       try {
         const getLatestPurchases = async () => {
-          const response = await fetch(
-            `${process.env.NEXT_PUBLIC_PREFIX}/api/getLatestPurchases?wallet=${wallet}`,
-            { signal }
-          );
+          const response = await fetch(`${process.env.NEXT_PUBLIC_PREFIX}/api/getLatestPurchases?wallet=${wallet}`, { signal });
           const data = await response.json();
-          if (data[0]?.id > 0) {
-            // console.log(data);
-            setHasLatestPurchase(true);
-            setLatestPurchases(data);
+          if (data) {
+            if (data[0] !== undefined) {
+              if (data[0][0] !== undefined) {
+                if (data[0][0]?.id > 0) {
+                  setHasLatestPurchase(true);
+                  let firstFour = data[0].slice(0, 4);
+                  setLatestPurchases(firstFour);
+                }
+              }
+            }
           } else {
             setHasLatestPurchase(false);
             setLatestPurchases([]);
@@ -54,10 +57,7 @@ export default function DashboardTab(props) {
       const signal = controller.signal;
       try {
         const getPersonalStats = async () => {
-          const response = await fetch(
-            `${process.env.NEXT_PUBLIC_PREFIX}/api/getPersonalStats?wallet=${wallet}`,
-            { signal }
-          );
+          const response = await fetch(`${process.env.NEXT_PUBLIC_PREFIX}/api/getPersonalStats?wallet=${wallet}`, { signal });
           const data = await response.json();
           if (data?.userData?.wallet > 20) {
             setPersonalStats(data);
@@ -77,22 +77,10 @@ export default function DashboardTab(props) {
     return (
       <div className="statsboxContainer">
         {latestPurchases.map((element, index) => {
-          if (element?.name) {
-            let img_name;
-            if (element.name.search("Cat") > 1) {
-              img_name = "hellcats/" + element.nft_metadata_number + ".webp";
-            }
-            if (element.name.search("Hound") > 1) {
-              img_name = "hounds/" + element.nft_metadata_number + ".webp";
-            }
-            return (
-              <LatestItem
-                key={index}
-                img={img_name}
-                title={element.name}
-                subtitle="amount: 1 nft"
-              />
-            );
+          if (element?.title) {
+            let img_name = element?.image.split(",")[0];
+            let subtitle = "amount: " + element.amount + " " + element?.type + " ticket";
+            return <LatestItem key={index} img={img_name} title={element.name} subtitle={subtitle} />;
           }
         })}
       </div>
@@ -101,68 +89,32 @@ export default function DashboardTab(props) {
   function NoRecentPurchases() {
     return (
       <div className={styles.noRecentPurchases}>
-        <p>No items to display. Wallet not connected or empty.</p>
+        <p>No items to display. Wallet not connected or no purchases.</p>
       </div>
     );
   }
-  let TMTEarnedDaily =
-    personalStats?.userData?.TMTEarnedDaily === undefined
-      ? "0"
-      : personalStats?.userData?.TMTEarnedDaily;
-  let TMTbalance =
-    personalStats?.userData?.TMTbalance === undefined
-      ? "0"
-      : personalStats?.userData?.TMTbalance;
-  let totalTMTSpent =
-    personalStats?.userData?.totalTMTSpent === undefined
-      ? "0"
-      : personalStats?.userData?.totalTMTSpent;
-  let maxTMTavailable =
-    personalStats?.userData?.maxTMTAvailable === undefined
-      ? "0"
-      : personalStats?.userData?.maxTMTAvailable;
+  let TMTEarnedDaily = personalStats?.userData?.TMTEarnedDaily === undefined ? "0" : personalStats?.userData?.TMTEarnedDaily;
+  let TMTbalance = personalStats?.userData?.TMTbalance === undefined ? "0" : personalStats?.userData?.TMTbalance;
+  let totalTMTSpent = personalStats?.userData?.totalTMTSpent === undefined ? "0" : personalStats?.userData?.totalTMTSpent;
+  let maxTMTavailable = personalStats?.userData?.maxTMTAvailable === undefined ? "0" : personalStats?.userData?.maxTMTAvailable;
 
   return (
     <div>
       <div className={styles.dashboardContainers}>
         <h5>ALL SYSTEM STATS</h5>
         <div className="statsboxContainer">
-          <Statsbox
-            title="Total NFTs Staked"
-            value={props.props.total_nfts_staked}
-            suffix="%"
-          />
-          <Statsbox
-            title="HellCats Staked"
-            value={props.props.total_hellcats_staked}
-            suffix="%"
-          />
-          <Statsbox
-            title="HellHounds Staked"
-            value={props.props.total_hellhounds_staked}
-            suffix="%"
-          />
-          <Statsbox
-            title="Circulating Supply"
-            value={props.props.total_points_staked}
-            suffix="$TMT"
-          />
+          <Statsbox title="Total NFTs Staked" value={props.props.total_nfts_staked} suffix="%" />
+          <Statsbox title="HellCats Staked" value={props.props.total_hellcats_staked} suffix="%" />
+          <Statsbox title="HellHounds Staked" value={props.props.total_hellhounds_staked} suffix="%" />
+          <Statsbox title="Circulating Supply" value={props.props.total_points_staked} suffix="$TMT" />
         </div>
       </div>
       <div className={styles.dashboardContainers}>
         <h5>PERSONAL STATS</h5>
         <div className="statsboxContainer">
-          <Statsbox
-            title="$TMT earned daily"
-            value={TMTEarnedDaily}
-            suffix="$TMT"
-          />
+          <Statsbox title="$TMT earned daily" value={TMTEarnedDaily} suffix="$TMT" />
           <Statsbox title="$TMT balance" value={TMTbalance} suffix="$TMT" />
-          <Statsbox
-            title="Total $TMT spent"
-            value={totalTMTSpent}
-            suffix="$TMT"
-          />
+          <Statsbox title="Total $TMT spent" value={totalTMTSpent} suffix="$TMT" />
           {Desktop && (
             <Statsbox
               title="Your Max $TMT"
@@ -171,20 +123,10 @@ export default function DashboardTab(props) {
               overlay="The amount of $TMT you can hold is capped by the # of NFTs you’ve staked. For every HellCat NFT staked, you can hold $666 TMT and for every HellHound NFT, 333 $TMT. If you hold 2 Cats and 2 Hounds, the max $TMT you can hold equals 1998 $TMT ( 666 * 2 + 333 * 2)"
             />
           )}
-          {Mobile && (
-            <Statsbox
-              title="Your Max $TMT"
-              value={maxTMTavailable}
-              suffix="$TMT"
-            />
-          )}
+          {Mobile && <Statsbox title="Your Max $TMT" value={maxTMTavailable} suffix="$TMT" />}
         </div>
       </div>
-      <div
-        className={
-          styles.dashboardContainers + " " + styles.latestPurchasesContainer
-        }
-      >
+      <div className={styles.dashboardContainers + " " + styles.latestPurchasesContainer}>
         <h5>LATEST PURCHASED ITEMS</h5>
         {hasLatestPurchase ? <RecentPurchases /> : <NoRecentPurchases />}
       </div>

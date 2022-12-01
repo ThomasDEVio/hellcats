@@ -27,13 +27,13 @@
   font-family: Arial, Helvetica, sans-serif;
 }
 .latestItemContainer h5 {
-  margin: 15px 0 !important;
-  letter-spacing: 0.2px;
+  margin: 10px 0 !important;
 }
 h4.latestItemTitle {
-  margin-bottom: 5px;
+  margin-bottom: 15px;
   font-weight: 600;
   font-family: Arial, Helvetica, sans-serif;
+  min-height: 28px;
 }
 .latestItemSubtitle {
   font-weight: 400;
@@ -41,8 +41,9 @@ h4.latestItemTitle {
 
 .latestItemContainer picture,
 .latestItemContainer img {
+  max-height: 90%;
   max-width: 100%;
-  width: 100%;
+  width: auto;
   text-align: center;
   height: auto;
   margin-bottom: 1vw;
@@ -58,7 +59,7 @@ h4.latestItemTitle {
   font-size: 0.74rem;
   line-height: normal;
   font-weight: 600;
-  padding: 4px 7px;
+  padding: 7px;
   margin-top: 7px;
   transition: 0.3s linear;
   font-family: AkiraExpanded;
@@ -118,14 +119,17 @@ h4.latestItemTitle {
 
 .stakeCloseBtn {
   position: absolute;
-  right: 11px;
+  right: -10px;
+  top: 0;
+  filter: brightness(0) saturate(100%) invert(63%) sepia(0%) saturate(1774%) hue-rotate(137deg) brightness(94%) contrast(91%);
+}
+.unstakeModal .stakeCloseBtn {
   top: 11px;
-  filter: brightness(0) saturate(100%) invert(63%) sepia(0%) saturate(1774%) hue-rotate(137deg) brightness(94%)
-    contrast(91%);
+  right: 11px;
 }
 
 .MarketplaceModal {
-  background-color: #fff;
+  background-color: #eae6e2;
   border-radius: 5px;
   position: relative;
   padding: 2% 3%;
@@ -138,7 +142,7 @@ h4.latestItemTitle {
 }
 .MarketplaceModalLeft {
   position: relative;
-  min-width: 33%;
+  max-width: 30vw;
 }
 .MarketplaceModalLeft img {
   width: 100%;
@@ -164,6 +168,7 @@ h4.latestItemTitle {
   position: relative;
   display: flex;
   flex-direction: column;
+  min-width: 700px;
 }
 .traitsContainer {
   display: flex;
@@ -184,15 +189,16 @@ h4.latestItemTitle {
   padding: 0 3%;
 }
 .MarketplaceModalRight h3 {
-  font-size: 3rem;
+  font-size: 2rem;
+  color: #c6061e;
   text-transform: uppercase;
   margin: 0;
   line-height: 2.1rem;
   padding: 0 3% 3%;
 }
 .MarketplaceModalRightSectionLeft form {
-  border: 1px solid #c6061e;
-  box-shadow: 0px 0px 5px 1px rgba(0, 0, 0, 0.25);
+  background-color: #fff;
+  box-shadow: 0px 0px 3px 1px rgba(0, 0, 0, 0.25);
   border-radius: 5px;
   padding: 20px;
 }
@@ -206,14 +212,13 @@ h4.latestItemTitle {
 .MarketplaceModalRightSectionLeft form label {
   margin: 0;
   font-weight: 400;
-  font-size: 1.4rem;
 }
 .MarketplaceModalRightSectionLeft form input {
   border: none;
   border-bottom: 1px solid #000000;
-  font-size: 1.4rem;
-  font-weight: 600;
+  font-size: 1.25rem;
   max-width: calc(100% - 50px);
+  outline: none;
 }
 .MarketplaceModalRightSectionLeft form input + span {
   position: relative;
@@ -227,6 +232,9 @@ h4.latestItemTitle {
   outline: none;
 }
 .MarketplaceModalRightSectionLeft form > button {
+  font-family: AkiraExpanded;
+  font-size: 1rem;
+  letter-spacing: 1px;
   margin-top: 6%;
 }
 .MarketplaceModalRightSectionContainer {
@@ -234,15 +242,15 @@ h4.latestItemTitle {
   padding-bottom: 5%;
 }
 .MarketplaceModalRightSectionRight {
-  margin-top: -10px;
-  min-width: 300px;
+  min-width: max(40%,250px);
   display: flex;
   flex-direction: column;
 }
 .MarketplaceModalRightSectionLeft h5 {
-  text-transform: uppercase;
+  color: #c6061e;
   font-weight: 600;
-  margin: auto;
+  font-size: 1.1rem;
+  margin: 25px 0 5px;
 }
 .MarketplaceModalRightSectionLeft p {
   text-align: left;
@@ -250,24 +258,59 @@ h4.latestItemTitle {
   margin-bottom: 3%;
 }
 
+.raffleEnded > div{
+  background-color: #fff;
+  border-radius: 5px;
+  text-align: center;
+  padding: 70px 40px!important;
+}
+.raffleEnded h4{
+  margin: 5px 0!important;
+}
+.raffleEnded h4:first-of-type{
+  color: #c6061e;
+}
+.raffleEnded h4:last-of-type{
+  word-break: break-all;
+}
+.raffleEnded h4:last-of-type span{
+  display: block;
+  padding: 5px 0;
+}
+
+.TicketsIPurchased{
+  background-color: #fff;
+  box-shadow: 0px 0px 3px 1px rgba(0, 0, 0, 0.25);
+  border-radius: 5px;
+  padding: 8px 20px;
+  margin-bottom: 7px;
+}
+.TicketsIPurchased h5 {
+  margin: 0;
+  padding-bottom: 0!important;
+}
+.TicketsIPurchased span{
+  color: #c6061e;
+}
 .MarketplaceBidHistory {
-  border: 1px solid #c6061e;
-  box-shadow: 0px 0px 5px 1px rgba(0, 0, 0, 0.25);
+  background-color: #fff;
+  box-shadow: 0px 0px 3px 1px rgba(0, 0, 0, 0.25);
   border-radius: 5px;
   padding: 15px 20px;
-  margin-top: 3%;
   height: 100%;
+  max-height: 80vh;
+  overflow: auto;
 }
 .MarketplaceBidHistory h4 {
   margin: 0;
   font-weight: 500;
+  color: #c6061e;
 }
 .MarketplaceBidHistory h5 {
-  text-transform: uppercase;
   color: #c6061e;
   font-weight: 500;
   font-size: 1.2rem;
-  margin-bottom: 0.6rem;
+  margin: 0 0 20px;
 }
 .MarketplaceBidHistory div div {
   display: flex;
@@ -282,6 +325,8 @@ h4.latestItemTitle {
   text-align: center;
   position: relative;
   padding: 0 25px 30px;
+  max-height: 100vh;
+  overflow-y: auto;
 }
 .checkoutModal > .stakeCloseBtn {
   top: 12px;
@@ -290,7 +335,7 @@ h4.latestItemTitle {
 }
 .checkoutModal h2 {
   text-transform: uppercase;
-  font-size: 2.5rem;
+  font-size: 2rem;
   margin: 10px auto;
 }
 .checkoutModal div {
@@ -345,16 +390,15 @@ h4.latestItemTitle {
   display: block;
   width: 100%;
   text-align: center;
-  font-size: 1.5rem;
+  font-size: 1.1rem;
   font-weight: 600;
   margin: 0;
-  padding: 0;
+  padding: 7px !important;
   border: 1px solid #c6061e;
   outline: none;
   border-radius: 2px;
   padding: 0 10px;
   max-width: 100% !important;
-  align-items: flex-end !important;
 }
 .fullWidthNumber + button {
   margin-top: 4% !important;
@@ -409,9 +453,6 @@ input.fullWidthNumber[type="number"] {
     flex-direction: column;
     justify-content: space-between;
   }
-  .latestItemContainer h5 {
-    display: none;
-  }
   .latestItemContainer button {
     background-color: #c6061e;
     margin-top: 0;
@@ -434,11 +475,39 @@ input.fullWidthNumber[type="number"] {
     width: 50%;
   }
 }
+@media (max-width: 1440px) {
+  .MarketplaceModalRight {
+    zoom: 0.8;
+  }
+}
 @media (max-width: 1340px) {
   .walletItem,
   .stakedItem {
     max-width: 33%;
     min-width: unset;
+  }
+  .latestItemContainer {
+    max-width: 33%;
+  }
+  .MarketplaceModalRight {
+    zoom: 0.7;
+  }
+}
+@media (max-width: 1111px) {
+  .latestItemContainer {
+    max-width: 50%;
+  }
+  .MarketplaceModalRight {
+    zoom: 0.65;
+  }
+  .latestItemContainer h5 {
+    margin: 8px 0 !important;
+  }
+}
+
+@media (max-width: 930px) {
+  .MarketplaceModalRight {
+    zoom: 0.5;
   }
 }
 @media (max-width: 768.9px) {
@@ -452,6 +521,12 @@ input.fullWidthNumber[type="number"] {
   .latestItemContainer h4 {
     font-size: 0.55rem;
   }
+  .MarketplaceModal {
+    flex-direction: column;
+  }
+  .raffleEnded > div{
+    padding: 40px!important;
+  }
 }
 @media (max-width: 500px) {
   .walletItem button,
@@ -460,6 +535,154 @@ input.fullWidthNumber[type="number"] {
     outline: none;
   }
   .latestItemContainer {
-    min-width: 130px;
+    width: 100%;
+    margin: 0;
+    padding: 5px;
+    min-width: 100%;
+  }
+}
+
+/* .product_slider {
+  padding: 0 20px 40px 0;
+} */
+.product_single{
+  position: relative;
+  height: 100%;
+  min-width: 30vw;
+  max-width: 100%;
+  
+}
+.product_slider{
+  padding-bottom: 30px;
+}
+.product_slider,
+.product_slider div {
+  height: 100%;
+  position: relative;
+}
+.products_arrow {
+  position: absolute !important;
+  top: 0;
+  bottom: 0;
+  margin: auto;
+  width: 24px;
+  height: 21px !important;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 1;
+}
+
+@media screen and (max-width: 768.9px) {
+  .MarketplaceModal {
+    background-color: #fff;
+    padding-top: 50px;
+    max-width: 100%;
+    max-height: 100vh;
+  }
+  .MarketplaceModalLeft {
+    max-width: 100%;
+    min-height: 350px;
+  }
+  .MarketplaceModalLeft span,
+  .MarketplaceModalLeft img,
+  .MarketplaceModalLeft div {
+    min-height: 300px;
+  }
+  .MarketplaceModalMobileTopSection {
+    position: relative;
+  }
+  .MarketplaceModalMobileTopSection h3 {
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+    margin: auto;
+    font-size: 1rem;
+  }
+  .MarketplaceModalMobileTopSection > .stakeCloseBtn {
+    left: 0;
+    right: unset;
+    top: 0;
+    bottom: 0;
+  }
+  .MarketplaceModalMobileInfoSection {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+  .fullWidth{
+    width: 100%!important;
+  }
+  .MarketplaceModalMobileInfoSection > div {
+    width: 50%;
+    border-radius: 5px;
+  }
+  .MarketplaceModalMobileInfoSection > div div{
+    margin:7px;
+    box-shadow: 0px 0px 3px 1px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    height: calc(100% - 15px);
+  }
+  .MarketplaceModalMobileInfoSection > div div *{
+    margin: auto;
+    text-transform: uppercase;
+    text-align: center;
+  }
+  .MarketplaceModalMobileInfoSection h4{
+    color: #2C363F;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .MarketplaceModalMobileInfoSection > div div b{
+    color: #c6061e;
+    font-size: 1rem;
+    margin-top: 7px;
+  }
+  .MarketplaceModalRight {
+    zoom: 1;
+    max-width: 100%;
+    min-width: unset;
+  }
+  .stakingModalDescription p{
+    text-align: left;
+    margin-top: 0;
+  }
+  .stakingModalDescription h5{
+    text-transform: uppercase;
+    padding-top: 20px;
+  }
+  .MarketplaceBidHistory h4 {
+    display: none;
+  }
+  .fullWidthNumber{
+    display: flex;
+    justify-content: space-between;
+  }
+  .fullWidthNumber input{
+    font-size: 1.2rem;
+  }
+  .MarketplaceBidHistory + h5{
+    margin-top: 10px!important;
+    font-weight: normal!important;
+  }
+
+
+  .marketplaceModal{
+    top: 0px;
+  }
+  .MarketplaceModalRight{
+    padding-bottom: 20px;
+  }
+
+  .product_single{
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+    height: 90%;
   }
 }

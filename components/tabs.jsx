@@ -57,7 +57,6 @@ function Tabs({ router, props }) {
       if (backend_name === "purchased") {
         isTabPurchased = tab === "purchased";
         router.push("?tab=purchased", undefined, { shallow: true });
-        setMobileMenuVisible(false);
       }
     }
     if (props.type === "desktop") {
@@ -134,13 +133,13 @@ function Tabs({ router, props }) {
             backend_name="staked"
             user_friendly_name="MY STAKED NFTS"
           />
-          {/* <TabHeadLink
+          <TabHeadLink
             type="desktop"
             active={`${isTabMarketplace ? "activeTab" : ""}`}
             backend_name="marketplace"
             user_friendly_name="MARKETPLACE"
           />
-          <TabHeadLink
+          {/* <TabHeadLink
             type="desktop"
             active={`${isTabPurchased ? "activeTab" : ""}`}
             backend_name="purchased"
@@ -209,11 +208,25 @@ function Tabs({ router, props }) {
             />
           )}
           {isTabMarketplace && (
-            <TabHeadLink type="mobile_active" backend_name="marketplace" user_friendly_name="MARKETPLACE" />
+            <TabHeadLink
+              type="mobile_active"
+              setMobileMenuVisible={setMobileMenuVisible}
+              MobileMenuVisible={MobileMenuVisible}
+              backend_name="marketplace"
+              active={`${isTabStaked ? "activeTab" : ""}`}
+              user_friendly_name="MARKETPLACE"
+            />
           )}
-          {isTabPurchased && (
-            <TabHeadLink type="mobile_active" backend_name="purchased" user_friendly_name="PURCHASED ITEMS" />
-          )}
+          {/* {isTabPurchased && (
+            <TabHeadLink
+              type="mobile_active"
+              setMobileMenuVisible={setMobileMenuVisible}
+              MobileMenuVisible={MobileMenuVisible}
+              backend_name="purchased"
+              active={`${isTabStaked ? "activeTab" : ""}`}
+              user_friendly_name="PURCHASED ITEMS"
+            />
+          )} */}
           {MobileMenuVisible && (
             <>
               <TabHeadLink
@@ -234,13 +247,13 @@ function Tabs({ router, props }) {
                 backend_name="staked"
                 user_friendly_name="MY STAKED NFTS"
               />
-              {/* <TabHeadLink
+              <TabHeadLink
                 type="mobile"
                 active={`${isTabMarketplace ? "activeTab" : ""}`}
                 backend_name="marketplace"
                 user_friendly_name="MARKETPLACE"
               />
-              <TabHeadLink
+              {/* <TabHeadLink
                 type="mobile"
                 active={`${isTabPurchased ? "activeTab" : ""}`}
                 backend_name="purchased"

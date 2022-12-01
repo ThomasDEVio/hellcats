@@ -7,6 +7,8 @@ function percentage(partialValue, totalValue) {
 }
 
 export async function getServerSideProps(context) {
+  //fetch checkRaffles
+  fetch(process.env.NEXT_PUBLIC_WHOLEPATH_FETCH + "/api/checkRaffles");
   function circulatingSupply(points) {
     // divide points into thousands and show like 13.2k
 
@@ -25,14 +27,13 @@ export async function getServerSideProps(context) {
   const all_hellhounds = await prisma.hellhounds.count();
   const total_nfts_staked = staked_hellcats.length + staked_hellhounds.length;
   const points_result = await prisma.$queryRaw`SELECT (SELECT sum(current_balance) from users) as result;`;
-  const NFTsCount_result =
-    await prisma.$queryRaw`SELECT (SELECT COUNT(*) FROM hellcats) + (SELECT COUNT(*) FROM hellhounds) as result;`;
+  const NFTsCount_result = await prisma.$queryRaw`SELECT (SELECT COUNT(*) FROM hellcats) + (SELECT COUNT(*) FROM hellhounds) as result;`;
   var endTime = performance.now();
   let total_nfts_count = NFTsCount_result[0].result;
 
   let totalTime = endTime - startTime;
   if (totalTime > 200) {
-    console.log(`ServerSideProp for Dashboard took ${totalTime} milliseconds`);
+    console.log(`ServerSideProp for Dashboard took ${totalTime} milliseconds ` + new Date().toString());
   }
 
   return {

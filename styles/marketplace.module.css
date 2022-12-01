@@ -10,3 +10,9 @@
   max-height: 100%;
   width: auto;
 }
+.noItems{
+  padding: 15px;
+}
+.marketPlaceStatsbox > div{
+  max-width: 33%;
+}

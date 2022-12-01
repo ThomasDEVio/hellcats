@@ -1,4 +1,3 @@
-import Image from "next/image";
 import ImageRaw from "next/future/image";
 import styles from "../styles/Home.module.css";
 import double_trouble_mobile from "../public/images/v2/homepage_mobile.jpg";

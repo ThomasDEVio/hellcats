@@ -118,6 +118,7 @@ export default function WalletConnect() {
         sign = accountSavedInCookie;
       }
 
+      if (sign == undefined) return;
       fetch(process.env.NEXT_PUBLIC_WHOLEPATH_FETCH + "/api/verifyFromMessage?signedMessage=" + sign)
         .then((res) => res.json())
         .then(async (result) => {
@@ -126,7 +127,7 @@ export default function WalletConnect() {
             // console.log('account verified')
             wallet.setAccount(account);
           } else {
-            console.log("Accounts do not match, deleting cookie & trying again " + account + " " + result.verified);
+            console.log("Accounts do not match , deleting cookie & trying again " + account + " " + result.verified);
             deleteCookie(account);
             signMessage({ account });
           }
@@ -174,7 +175,6 @@ export default function WalletConnect() {
   }
   async function disconnectCTA() {
     wallet.setAccount("disconnected");
-    console.log("Wallet Disconnected " + wallet.account);
   }
 
   async function walletconnect() {

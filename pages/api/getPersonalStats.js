@@ -4,9 +4,16 @@ export default async function handle(req, res) {
   if (req.method === "GET") {
     try {
       let wallet = req.query.wallet.toLowerCase();
+      let balance = req.query.onlyBalance;
 
       if (wallet.length == 42) {
         var startTime = performance.now();
+        if (balance == "true") {
+          const user = await prisma.users.findUnique({
+            where: { wallet: wallet },
+          });
+          return res.status(200).json(user?.current_balance);
+        }
         let data = await getPersonalDataForWallet(wallet);
         var endTime = performance.now();
 
@@ -70,15 +77,19 @@ export default async function handle(req, res) {
       where: { wallet: wallet },
     });
 
-    let userData = {
-      wallet: wallet,
-      TMTbalance: user?.current_balance,
-      TMTEarnedDaily: TMTEarnedDaily,
-      totalTMTSpent: user?.total_tmt_spent,
-      maxTMTAvailable: maxTMTcapForUser,
-      userBalance: user?.current_balance,
-    };
-
-    return { userData };
+    if(user){
+      let userData = {
+        wallet: wallet,
+        TMTbalance: user?.current_balance,
+        TMTEarnedDaily: TMTEarnedDaily,
+        totalTMTSpent: user?.total_tmt_spent,
+        maxTMTAvailable: maxTMTcapForUser,
+      };
+  
+      return { userData };
+    }else{
+      console.log('user not found')
+      return { userData: null };
+    }
   }
 }

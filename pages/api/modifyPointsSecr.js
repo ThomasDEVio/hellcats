@@ -6,7 +6,7 @@ export default async function handle(req, res) {
       const modify = await prisma.users.update({
         where: { wallet: req.body.wallet },
         data: {
-          total_tmt_earned: req.body.total_tmt_earned.toString(),
+          total_tmt_earned: parseInt(req.body.total_tmt_earned),
           current_balance: parseInt(req.body.current_balance),
         },
       });
