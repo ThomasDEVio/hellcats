@@ -39,14 +39,18 @@ h4.latestItemTitle {
   font-weight: 400;
 }
 
+.latestItemContainer picture{
+  display: block;
+}
 .latestItemContainer picture,
 .latestItemContainer img {
-  max-height: 90%;
   max-width: 100%;
-  width: auto;
+  width: 100%;
   text-align: center;
   height: auto;
-  margin-bottom: 1vw;
+  margin: auto;
+  margin-bottom: 1.5vw;
+  max-height: 260px;
 }
 .latestItemContainer button {
   background-color: #bdbdbd;
@@ -684,5 +688,11 @@ input.fullWidthNumber[type="number"] {
     bottom: 0;
     margin: auto;
     height: 90%;
+  }
+}
+
+@media (min-width: 2150px){
+  .latestItemContainer {
+    max-width: 400px!important;
   }
 }

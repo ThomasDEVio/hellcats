@@ -21,6 +21,7 @@
     "prisma": "^4.6.0",
     "react": "18.2.0",
     "react-accessible-accordion": "^5.0.0",
+    "react-cool-dimensions": "^3.0.0",
     "react-dom": "18.2.0",
     "react-responsive": "^9.0.0-beta.10",
     "react-slick": "^0.29.0",

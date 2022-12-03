@@ -17,7 +17,7 @@ export default async function handle(req, res) {
     let body = req.body;
 
     try {
-      // if (body.confirmed == true) { will improve speed
+      if (body.confirmed == true) { //will decrease speed
         if (body?.nftTransfers?.length > 0) {
           let nftTransfers = body.nftTransfers[0];
           let which_collection;
@@ -45,7 +45,7 @@ export default async function handle(req, res) {
           console.log(body.nftApprovals?.ERC1155[0]);
           // console.log(body)
         }
-      // }
+      }
 
       return res.status(200).json({ success: "Success" });
     } catch (error) {

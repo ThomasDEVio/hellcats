@@ -74,6 +74,7 @@
 
 .searchFormStaking {
   margin-bottom: 5px;
+  padding: 0 calc(1vw + 10px) 0 1vw;
   display: flex;
   justify-content: space-between;
 }

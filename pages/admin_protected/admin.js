@@ -11,15 +11,12 @@ export async function getServerSideProps(context) {
   };
   const allUsers = await prisma.users.findMany();
   let data = JSON.stringify(allUsers);
-
-  let averageTMT = 0;
-  // let medianTMT =  await prisma.$queryRaw`SET @rowindex := -1; SELECT AVG(d.total_tmt_earned) as Median FROM (SELECT @rowindex:=@rowindex + 1 AS rowindex, users.total_tmt_earned AS total_tmt_earned FROM users ORDER BY users.total_tmt_earned) AS d WHERE d.rowindex IN (FLOOR(@rowindex / 2), CEIL(@rowindex / 2))`
-  // console.log(medianTMT)
-  // medianTMT = 0
-  averageTMT = await prisma.$queryRaw`SELECT AVG(total_tmt_earned) as Average FROM users`;
+  let averageTMT = await prisma.$queryRaw`SELECT AVG(current_balance) as Average FROM users`;
+  await prisma.$queryRaw`SET @rowindex := -1; `;
+  let medianTMT = await prisma.$queryRaw`SELECT AVG(d.current_balance) as Median FROM(SELECT @rowindex:=@rowindex + 1 AS rowindex, users.current_balance AS current_balance FROM users ORDER BY users.current_balance) AS d WHERE d.rowindex IN (FLOOR(@rowindex / 2), CEIL(@rowindex / 2))`;
 
   return {
-    props: { allUsers: data, averageTMT: averageTMT[0].Average }, // will be passed to the page component as props
+    props: { allUsers: data, averageTMT: parseInt(averageTMT[0].Average), medianTMT: parseInt(medianTMT[0].Median) }, // will be passed to the page component as props
   };
 }
 
@@ -159,7 +156,8 @@ export default function Admin(props) {
         </button>
         <br />
         <div style={{ display: "inline-block", margin: "15px" }}>
-          <tr>Average TMT earned total per user: {props.averageTMT}</tr>
+          <tr>Average TMT balance per user: {props.averageTMT}</tr>
+          <tr>Median TMT balance per user: {props.medianTMT}</tr>
         </div>
         <AddPoints />
         <div

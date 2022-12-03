@@ -6,7 +6,7 @@ import { useState, useEffect, useContext } from "react";
 import { WalletContext } from "./walletContext";
 
 export default function MarketplaceTab() {
-  const [lowOrHighFirst, setLowOrHighFirst] = useState("high");
+  const [lowOrHighFirst, setLowOrHighFirst] = useState("newest");
   const [search, setSearch] = useSearchDebounce();
   const [filterCheckboxes, setFilterCheckboxes] = useState({});
   const [marketplaceItems, setMarketplaceItems] = useState({});

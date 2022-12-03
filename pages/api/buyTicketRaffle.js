@@ -7,15 +7,17 @@ export default async function handle(req, res) {
     try {
       const { title, amount, wallet } = req.body.options;
       const reply = await handleBuyTicketsForUser(wallet, amount, title);
-      if (reply.status !== "error") {
+      if (reply.status == "success") {
         return res.status(200).json({ response: "modified" });
-      } else {
+      } else if (reply.status == "warning") {
+        return res.status(200).json({ response: reply.message });
+      } else if (reply.status == "error") {
         console.log(reply);
-        return res.status(200).json({ response: "Error, please contact support on discord." });
+        return res.status(200).json({ response: "Error, please contact support on discord. Error #1" });
       }
     } catch (error) {
       console.log(error);
-      return res.status(200).json({ response: "Error, please contact support on discord." });
+      return res.status(200).json({ response: "Error, please contact support on discord. Error #2" });
     }
   } else if (req.method === "GET") {
     const { wallet, amount, title } = req.query;
@@ -38,6 +40,18 @@ async function handleBuyTicketsForUser(wallet, amount, title) {
   }
   let pointsToSpend = amount * (await previousValue.price);
 
+  if (previousValue.ticket_cap) {
+    let user_current_tickets = parseInt(previousData[wallet]?.amount);
+    if (previousValue.ticket_cap < user_current_tickets + parseInt(amount)) {
+      if (previousValue.ticket_cap == user_current_tickets) {
+        return { status: "warning", message: "Amount too large, ticket cap reached, you can't buy anymore!" };
+      }
+      return {
+        status: "warning",
+        message: "Amount too large, ticket cap reached, you may only buy " + (previousValue.ticket_cap - user_current_tickets) + " more tickets!",
+      };
+    }
+  }
   var startTime = performance.now();
   let spendPointsResponse = await spendPoints(wallet, pointsToSpend);
 
@@ -56,7 +70,7 @@ async function handleBuyTicketsForUser(wallet, amount, title) {
         extra_details: JSON.stringify(addExtraUser),
       },
     });
-    if(modify){
+    if (modify) {
       await prisma.purchases.create({
         data: {
           type: previousValue.type,
@@ -69,7 +83,7 @@ async function handleBuyTicketsForUser(wallet, amount, title) {
           owner: wallet,
         },
       });
-    }else{
+    } else {
       console.log("FATAL ERROR -- Spent points for user but failed to update raffle ticket count!");
       console.log("ERROR REVERT THIS: decremented user balance from: ", wallet, " by: ", amount * previousValue.price + " for buying raffle ticket");
       console.log("Not adding to purchases table!");

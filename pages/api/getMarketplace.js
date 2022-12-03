@@ -2,32 +2,54 @@ import prisma from "../../components/prisma";
 
 export default async function handle(req, res) {
   if (req.method === "POST") {
-    let order,
+    let lowOrHighFirst,
       filtered_array = [],
-      options = req.body.options;
+      options = req.body.options,
+      products;
 
     if (options.lowOrHighFirst == "low") {
-      order = "asc";
+      lowOrHighFirst = "asc";
     } else {
-      order = "desc";
+      lowOrHighFirst = "desc";
     }
-    let products = await prisma.marketplace.findMany({
-      orderBy: [
-        {
-          price: order,
-        },
-      ],
-      where: {
-        OR: [
+
+    if (options.lowOrHighFirst == "newest") {
+      products = await prisma.marketplace.findMany({
+        orderBy: [
           {
-            title: {
-              contains: options.searchText,
-            },
+            date: "desc",
           },
-          { type: { contains: options.searchText } },
         ],
-      },
-    });
+        where: {
+          OR: [
+            {
+              title: {
+                contains: options.searchText,
+              },
+            },
+            { type: { contains: options.searchText } },
+          ],
+        },
+      });
+    } else {
+      products = await prisma.marketplace.findMany({
+        orderBy: [
+          {
+            price: lowOrHighFirst,
+          },
+        ],
+        where: {
+          OR: [
+            {
+              title: {
+                contains: options.searchText,
+              },
+            },
+            { type: { contains: options.searchText } },
+          ],
+        },
+      });
+    }
 
     try {
       if (options.filters) {
@@ -50,7 +72,7 @@ export default async function handle(req, res) {
       if (products != undefined) {
         return res.status(200).json({ response: products });
       } else {
-        console.log("error on line 19 modify_points!");
+        console.log("error on line 53 getMarketplace!");
         return res.status(200).json({ response: "failed" });
       }
     } catch (error) {

@@ -1,5 +1,4 @@
 import Moralis from "moralis";
-import { EvmChain } from "@moralisweb3/evm-utils";
 
 export default async function handle(req, res) {
   if (req.method === "GET") {

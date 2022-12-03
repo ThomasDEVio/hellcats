@@ -9,7 +9,9 @@ const chain = "0x89";
 let unique_cats = [1041, 1124, 1719, 49, 417, 590, 1312, 1425, 1634, 1704, 1889, 2415];
 let nft_not_found_error_counter = 0;
 const fetch = (...args) => import("node-fetch").then(({ default: fetch }) => fetch(...args));
-
+Moralis.start({
+  apiKey,
+});
 function sleep(ms) {
   return new Promise((resolve) => {
     setTimeout(resolve, ms);
@@ -210,9 +212,7 @@ async function addPointsToNFTs() {
 }
 
 const startHellsSmallRefresh = async () => {
-  await Moralis.start({
-    apiKey,
-  });
+
   let hellcats_count = await prisma.hellcats.findMany();
   let hellhounds_count = await prisma.hellhounds.findMany();
 
@@ -223,9 +223,6 @@ const startHellsSmallRefresh = async () => {
   return;
 };
 const startHellsRefresh = async () => {
-  await Moralis.start({
-    apiKey,
-  });
   await getAllMetadataFromACollectionSequentially(hellcats_address, 1, 2500);
   await getAllMetadataFromACollectionSequentially(hellhounds_address, 1, 5000);
   const timeNow = new Date();
@@ -286,9 +283,7 @@ async function refreshMetadataForNFT(address, tokenId, flag) {
   let which_collection;
   address === hellcats_address ? (which_collection = "Hellcats") : (which_collection = "Hellhounds");
   await sleep(200);
-  await Moralis.start({
-    apiKey,
-  });
+
 
   try {
     let response = await Moralis.EvmApi.nft.reSyncMetadata({
@@ -541,4 +536,7 @@ cron.schedule("30 */4 * * *", () => {
   startHellsSmallRefresh();
 });
 
-console.log("databaseCronNode.js V6 has started!");
+console.log("databaseCronNode.js V11 has started!");
+
+
+startHellsSmallRefresh();

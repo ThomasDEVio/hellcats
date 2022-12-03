@@ -6,7 +6,7 @@ export default async function handle(req, res) {
     try {
       var startTime = performance.now();
       latest_purchases = await prisma.purchases.findMany({
-        take: 4,
+        take: 40,//LIMIT TO 4!!!!!!
         orderBy: [
           {
             id: "desc",

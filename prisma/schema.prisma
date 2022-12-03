@@ -49,6 +49,7 @@ model marketplace {
   image         String @db.VarChar(500)
   date          String @db.VarChar(50)
   price         Int    @db.MediumInt
+  ticket_cap    Int    @db.MediumInt
   currency      String @db.VarChar(10)
   extra_details String @db.LongText
   finish_time   String @db.VarChar(50)

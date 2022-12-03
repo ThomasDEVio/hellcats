@@ -1,0 +1,65 @@
+import Image from "next/image";
+import handleRaffleBuy from "../libs/handleRaffleBuy";
+
+export default function RaffleCheckoutModal(props) {
+    const { setShowMarketplaceModal, setShowCheckoutModal, setTicketAmount } = props;
+    useEffect(() => {
+      if (wallet?.length < 42 || !wallet) {
+        setShowMarketplaceModal(false);
+        setShowCheckoutModal(false);
+        setTicketAmount();
+        alert("Please connect your wallet first!");
+        return;
+      }
+      if (userTotalTMTAfterPurchase < 0) {
+        setTicketAmount();
+        setShowCheckoutModal(false);
+        alert("You don't have enough $TMT for this purchase!");
+        return;
+      }
+    }, [setShowCheckoutModal, setShowMarketplaceModal, setTicketAmount]);
+    return (
+      <div className={styles.checkoutModal}>
+        <h2>Checkout</h2>
+        <button
+          className={styles.stakeCloseBtn}
+          onClick={() => {
+            setTicketAmount();
+            setShowCheckoutModal(false);
+          }}
+        >
+          <Image src={closeImg} width="24px" height="24px" alt="Close" />
+        </button>
+        <div>
+          <span>
+            <h4>MY $TMT available for purchase:</h4>
+            <h4>{userTotalTMT} $TMT</h4>
+          </span>
+          <span>
+            <h4>Price per ticket:</h4>
+            <h4>{pricePerTicket} $TMT</h4>
+          </span>
+          <span>
+            <h4>Total tickets x $TMT amount:</h4>
+            <h4>
+              {ticketAmount}&nbsp; x {pricePerTicket}&nbsp;$TMT
+            </h4>
+          </span>
+          <hr />
+          <span>
+            <h4>Amount of $TMT you will have left after purchase:</h4>
+            <h4>{userTotalTMTAfterPurchase} $TMT</h4>
+          </span>
+
+          <button
+            className={styles.stakeButtons + " red_button"}
+            onClick={() => {
+                handleRaffleBuy(item, "raffle", wallet, ticketAmount);
+            }}
+          >
+            PAY WITH $TMT
+          </button>
+        </div>
+      </div>
+    );
+  }
