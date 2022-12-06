@@ -1,9 +1,8 @@
 import prisma from "../../components/prisma";
-import spendPoints from "../../libs/spendPoints";
+import spendPoints from "../../lib/spendPoints";
 
 export default async function handle(req, res) {
   if (req.method === "POST") {
-    let previousData;
     try {
       const { title, amount, wallet } = req.body.options;
       const reply = await handleBuyTicketsForUser(wallet, amount, title);

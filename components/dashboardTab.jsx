@@ -6,8 +6,7 @@ import { WalletContext } from "./walletContext";
 import { useMediaQuery } from "react-responsive";
 
 export default function DashboardTab(props) {
-  let WalletFromContext = useContext(WalletContext);
-  let wallet = WalletFromContext.account;
+    const wallet = useContext(WalletContext).account
 
   const Desktop = useMediaQuery({ query: "(min-width: 1000px)" });
   const Mobile = useMediaQuery({ query: "(max-width: 999.9px)" });
@@ -79,8 +78,9 @@ export default function DashboardTab(props) {
         {latestPurchases.map((element, index) => {
           if (element?.title) {
             let img_name = element?.image.split(",")[0];
-            let subtitle = "amount: " + element.amount + " " + element?.type + " ticket";
-            return <LatestItem key={index} img={img_name} title={element.name} subtitle={subtitle} />;
+            let ticket_or_tickets = element?.amount > 1 ? "tickets" : "ticket";
+            let subtitle = element.amount + " " + element?.type + " "+ticket_or_tickets;
+            return <LatestItem key={index} img={img_name} title={element.title} subtitle={subtitle} />;
           }
         })}
       </div>

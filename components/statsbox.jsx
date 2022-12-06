@@ -5,27 +5,26 @@ import { useState } from "react";
 
 export function Statsbox(props) {
   const [overlay_toggle, setOverlayToggle] = useState(false);
-
+  function Overlay(props) {
+    return (
+      <span className={styles.statsbox_overlay_container}>
+        {overlay_toggle && <span>{props.props.overlay}</span>}
+        <ImageRaw
+          onMouseEnter={() => {
+            setOverlayToggle(true);
+          }}
+          onMouseLeave={() => {
+            setOverlayToggle(false);
+          }}
+          alt=""
+          width={16}
+          height={16}
+          src={statsbox_overlay}
+        />
+      </span>
+    );
+  }
   if (props.overlay) {
-    function Overlay(props) {
-      return (
-        <span className={styles.statsbox_overlay_container}>
-          {overlay_toggle && <span>{props.props.overlay}</span>}
-          <ImageRaw
-            onMouseEnter={() => {
-              setOverlayToggle(true);
-            }}
-            onMouseLeave={() => {
-              setOverlayToggle(false);
-            }}
-            alt=""
-            width={16}
-            height={16}
-            src={statsbox_overlay}
-          />
-        </span>
-      );
-    }
     return (
       <div className={styles.statsbox}>
         <h4 className={styles.statsboxTitle}>

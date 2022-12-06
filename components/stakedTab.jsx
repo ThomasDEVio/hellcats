@@ -5,7 +5,6 @@ import styles from "../styles/tabs.module.css";
 import { useMediaQuery } from "react-responsive";
 import { UnstakeAll } from "./UnstakeModal";
 import { CSSTransitionGroup } from "react-transition-group"; // ES6
-import router from "next/router.js";
 
 export default function StakedTab() {
   const [stakedData, setStakedData] = useState([]);
@@ -13,8 +12,7 @@ export default function StakedTab() {
   const [isWalletEmpty, setIsWalletEmpty] = useState();
   const [showUnstakedModal, setShowUnstakedModal] = useState(false);
 
-  let WalletFromContext = useContext(WalletContext);
-  let wallet = WalletFromContext.account;
+    const wallet = useContext(WalletContext).account
   const Desktop = useMediaQuery({ query: "(min-width: 1000px)" });
   const Mobile = useMediaQuery({ query: "(max-width: 999.9px)" });
 
@@ -27,13 +25,10 @@ export default function StakedTab() {
       console.log("getStakedData with wallet " + wallet);
       const controller = new AbortController();
       const signal = controller.signal;
+
       try {
         //fetching all NFTs from the DB
-        fetch(
-          process.env.NEXT_PUBLIC_WHOLEPATH_FETCH +
-            "/api/getStakedData?wallet=" +
-            wallet
-        )
+        fetch(`${process.env.NEXT_PUBLIC_WHOLEPATH_FETCH}/api/getStakedData?wallet=${wallet}`, { signal })
           .then((response) => response.json())
           .then((data) => {
             if (data.objectToReturn?.length > 0) {

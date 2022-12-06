@@ -8,11 +8,7 @@ import router from "next/router";
 export function UnstakeAll(props){
     let WalletFromContext = useContext(WalletContext);
     let wallet = WalletFromContext.account;
-    let title = props.title;
     const setShowUnstakedModal = props.setShowUnstakedModal;
-    const getStakedData = props.getStakedData;
-    const setStaked = props.setStaked;
-
 
     async function unstakeAll(){    
         await fetch(process.env.NEXT_PUBLIC_WHOLEPATH_FETCH + "/api/unstakeNFTs", {

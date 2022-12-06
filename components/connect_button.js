@@ -8,7 +8,7 @@ import Image from "next/image";
 import closeImg from "../public/images/close.svg";
 
 export default function WalletConnect() {
-  const wallet = useContext(WalletContext);
+  const wallet = useContext(WalletContext)
   const [provider, setProvider] = useState();
   const [tempWallet, setTempWallet] = useState(undefined);
   const [showMobileSignModal, setShowMobileSignModal] = useState(false);

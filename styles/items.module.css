@@ -30,7 +30,6 @@
   margin: 10px 0 !important;
 }
 h4.latestItemTitle {
-  margin-bottom: 15px;
   font-weight: 600;
   font-family: Arial, Helvetica, sans-serif;
   min-height: 28px;
@@ -49,8 +48,12 @@ h4.latestItemTitle {
   text-align: center;
   height: auto;
   margin: auto;
-  margin-bottom: 1.5vw;
-  max-height: 260px;
+  margin-bottom: max(15px,1.5vw);
+}
+.latestItemContainer picture img{
+  margin-bottom: 0!important;
+  width: auto!important;
+  max-height: 100%;
 }
 .latestItemContainer button {
   background-color: #bdbdbd;
@@ -520,11 +523,11 @@ input.fullWidthNumber[type="number"] {
     max-width: 50%;
   }
   .latestItemContainer h4:first-of-type {
-    font-size: 0.6rem;
+    font-size: 0.8rem;
   }
-  .latestItemContainer h4 {
+  /* .latestItemContainer h4 {
     font-size: 0.55rem;
-  }
+  } */
   .MarketplaceModal {
     flex-direction: column;
   }

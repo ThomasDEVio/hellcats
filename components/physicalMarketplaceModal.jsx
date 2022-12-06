@@ -1,5 +1,7 @@
 import Image from "next/image";
-
+import { useState } from "react";
+import styles from "../styles/items.module.css";
+/* eslint-disable */
 export default function PhysicalMarketplaceModal(props) {
     const [count, setCount] = useState(1);
 

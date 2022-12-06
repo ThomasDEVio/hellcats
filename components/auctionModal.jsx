@@ -1,6 +1,7 @@
 import Image from "next/image";
 import closeImg from "../public/images/close.svg";
 
+/* eslint-disable  */
 
 export default function AuctionModal(props) {
     const setShowCheckoutModal = props.setShowCheckoutModal;

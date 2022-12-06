@@ -1,6 +1,4 @@
-import ImageRaw from "next/future/image";
 import styles from "../styles/Home.module.css";
-import double_trouble_mobile from "../public/images/v2/homepage_mobile.jpg";
 import double_trouble_desktop from "../public/images/v2/homepage_desktop.jpg";
 import { useMediaQuery } from "react-responsive";
 
@@ -32,12 +30,4 @@ function DesktopPage() {
     </>
   );
 }
-function MobilePage() {
-  return (
-    <>
-      <span className={styles.homepage_mobile_image}>
-        <ImageRaw priority alt="" src={double_trouble_mobile} layout="responsive" />
-      </span>
-    </>
-  );
-}
+

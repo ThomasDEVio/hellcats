@@ -136,13 +136,11 @@ async function mintNFT(which_collection, tokenId) {
     let full_response = await getNftMetadata(which_collection, tokenId);
     let data_response = full_response.data;
     let parsed_Metadata = JSON.parse(data_response.metadata);
-    console.log(`${data_response.name} token_id ${i} metadata received, adding to database! Internal metadata name: ${parsed_Metadata.name}`);
+    console.log(`${data_response.name} token_id ${tokenId} metadata received, adding to database! Internal metadata name: ${parsed_Metadata.name}`);
     addToDatabase(which_collection, data_response, parsed_Metadata);
   } catch (error) {
     console.log("error on syncContractEvent mintNFT");
-    console.log("from: ", from);
-    console.log("to: ", to);
-    console.log("token_id: ", token_id);
+    console.log("token_id: ", tokenId);
     console.log(error);
   }
 }

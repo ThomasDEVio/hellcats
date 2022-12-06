@@ -439,7 +439,6 @@ export default function Home() {
   }
 }
 function TeamMember(props) {
-  const Desktop = useMediaQuery({ query: "(min-width: 769.9px)" });
   const name = props.name;
   let inline_styles;
 

@@ -2,6 +2,7 @@ import { Statsbox, WhiteStatsbox } from "../components/statsbox.jsx";
 import inputNrImage from "../public/images/input_number.png";
 import Image from "next/image";
 import styles from "../styles/items.module.css";
+/* eslint-disable  */
 
 export default function AuctionMarketplaceModal(props) {
   function BidHistory(props) {

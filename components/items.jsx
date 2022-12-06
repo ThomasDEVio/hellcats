@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import { useEffect, useState, useContext, useRef, useLayoutEffect } from "react";
+import { useEffect, useState, useContext } from "react";
 import { CSSTransitionGroup } from "react-transition-group"; // ES6
 import CountdownTo from "../components/countdown.jsx";
 import styles from "../styles/items.module.css";
@@ -11,15 +11,14 @@ import MarketplaceModals from "./marketplaceModals.jsx";
 export function MarketplaceItem(props) {
   const [ShowMarketplaceModal, setShowMarketplaceModal] = useState(false);
   const [ShowCheckoutModal, setShowCheckoutModal] = useState(false);
-  const [ErrorModal, setShowErrorModal] = useState();
-  const [UserInputBidAmount, setUserInputBidAmount] = useState(undefined);
+  // const [ErrorModal, setShowErrorModal] = useState();
+  // const [UserInputBidAmount, setUserInputBidAmount] = useState(undefined);
   const [ticketAmount, setTicketAmount] = useState();
-  const [physicalItemSize, setPhysicalItemSize] = useState(undefined);
-  const [physicalItemQuantity, setPhysicalItemQuantity] = useState(1);
+  // const [physicalItemSize, setPhysicalItemSize] = useState(undefined);
+  // const [physicalItemQuantity, setPhysicalItemQuantity] = useState(1);
   const [userTotalTMT, setUserTotalTMT] = useState(0);
 
-  let WalletFromContext = useContext(WalletContext);
-  let wallet = WalletFromContext.account;
+    const wallet = useContext(WalletContext).account
 
   let item = props.item;
 
@@ -34,7 +33,6 @@ export function MarketplaceItem(props) {
 
   try {
     totalPlayers = JSON.parse(item?.extra_details);
-    totalTicketsPurchased = 0; //add amount of tickets purchased for each player inside totalplayers
     Object.keys(totalPlayers).forEach(function (key) {
       totalTicketsPurchased += totalPlayers[key].amount;
     });
@@ -63,11 +61,11 @@ export function MarketplaceItem(props) {
     };
   }, [wallet]);
 
-  useEffect(() => {
-    if (UserInputBidAmount > 0) {
-      setShowCheckoutModal(true);
-    }
-  }, [UserInputBidAmount]);
+  // useEffect(() => {
+  //   if (UserInputBidAmount > 0) {
+  //     setShowCheckoutModal(true);
+  //   }
+  // }, [UserInputBidAmount]);
 
   useEffect(() => {
     if (ticketAmount >= 1) {
@@ -75,11 +73,11 @@ export function MarketplaceItem(props) {
     }
   }, [ticketAmount]);
 
-  useEffect(() => {
-    if (physicalItemQuantity >= 1) {
-      setShowCheckoutModal(true);
-    }
-  }, [physicalItemQuantity]);
+  // useEffect(() => {
+  //   if (physicalItemQuantity >= 1) {
+  //     setShowCheckoutModal(true);
+  //   }
+  // }, [physicalItemQuantity]);
 
   let typeFrontFriendly;
   if (item.type === "auction") {
@@ -105,13 +103,6 @@ export function MarketplaceItem(props) {
     setShowCheckoutModal(false);
   }
 
-
-  // const [width, setWidth] = useState(0);
-
-  // useLayoutEffect(() => {
-  //   setWidth(ref.current.offsetWidth);
-  // }, [width,setWidth]);
-
   const { observe, width } = useDimensions();
 
 
@@ -124,7 +115,7 @@ export function MarketplaceItem(props) {
             {typeFrontFriendly} - {item.title}
           </h4>
           <span>
-            <picture style={{ display: "flex", alignItems: "center", justifyContent: "center",maxHeight: width || "unset"}}>
+            <picture ref={observe} style={{ display: "flex", alignItems: "center", justifyContent: "center",maxHeight: width || "unset"}}>
               <img ref={observe} alt="" style={{maxHeight: width || "unset" }} src={`${process.env.NEXT_PUBLIC_PREFIX}/images/marketplace${images_array[0]}`} />
             </picture>
           </span>
@@ -159,6 +150,7 @@ export function MarketplaceItem(props) {
             typeFrontFriendly={typeFrontFriendly}
             pricePerTicket={pricePerTicket}
             totalPlayersCount={totalPlayersCount}
+            totalTicketsPurchased={totalTicketsPurchased}
             props={props}
           />
         )}

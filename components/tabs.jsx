@@ -139,12 +139,12 @@ function Tabs({ router, props }) {
             backend_name="marketplace"
             user_friendly_name="MARKETPLACE"
           />
-          <TabHeadLink
+          {/* <TabHeadLink
             type="desktop"
             active={`${isTabPurchased ? "activeTab" : ""}`}
             backend_name="purchased"
             user_friendly_name="PURCHASED ITEMS"
-          />
+          /> */}
         </div>
         <div className={styles.tabBody}>
           {isTabDashboard && <DashboardTab props={props} />}
@@ -253,12 +253,12 @@ function Tabs({ router, props }) {
                 backend_name="marketplace"
                 user_friendly_name="MARKETPLACE"
               />
-              <TabHeadLink
+              {/* <TabHeadLink
                 type="mobile"
                 active={`${isTabPurchased ? "activeTab" : ""}`}
                 backend_name="purchased"
                 user_friendly_name="PURCHASED ITEMS"
-              />
+              /> */}
             </>
           )}
         </div>

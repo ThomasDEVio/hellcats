@@ -324,6 +324,7 @@
   .dashboardContainers:last-of-type > div {
     display: flex;
     flex-wrap: nowrap;
+    overflow: auto;
   }
 
   .emptyWallet {

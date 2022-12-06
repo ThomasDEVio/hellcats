@@ -3,7 +3,7 @@ import filter from "../public/images/staking/filter.png";
 import sort from "../public/images/staking/sort.png";
 import Image from "next/image";
 import styles from "../styles/tabs.module.css";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 // do the low to high/high to low resort function in the front end, no extra api call for that, for filter/text ok do api call
 

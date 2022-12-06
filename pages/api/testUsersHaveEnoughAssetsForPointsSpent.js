@@ -20,8 +20,6 @@ export default async function handle(req, res) {
 
       Object.keys(marketplaceItems).forEach(async (key) => {
         const item = marketplaceItems[key];
-        const item_title = item.title;
-        const item_currency = item.currency;
         const item_price = item.price;
 
         const raffle_data = JSON.parse(item.extra_details);

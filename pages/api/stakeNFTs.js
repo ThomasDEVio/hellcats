@@ -77,7 +77,6 @@ export default async function handle(req, res) {
         let hellhounds = await prisma.hellhounds.findMany({
           where: { owner: wallet, staked: false },
         });
-        let stakedData = [];
         Object.keys(hellcats).forEach((key) => {
           let nft_metadata_number = hellcats[key].nft_metadata_number;
           stakeIndividualNFT("hellcats", nft_metadata_number, wallet);

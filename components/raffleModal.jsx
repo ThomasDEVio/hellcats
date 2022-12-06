@@ -3,11 +3,10 @@ import { useEffect, useContext } from "react";
 import styles from "../styles/items.module.css";
 import closeImg from "../public/images/close.svg";
 import { WalletContext } from "./walletContext";
-import handleRaffleBuy from "../libs/handleRaffleBuy";
+import handleRaffleBuy from "../lib/handleRaffleBuy";
 
 export default function RaffleModal(props) {
-  let WalletFromContext = useContext(WalletContext);
-  let wallet = WalletFromContext.account;
+    const wallet = useContext(WalletContext).account
   const {
     setShowMarketplaceModal,
     setShowCheckoutModal,

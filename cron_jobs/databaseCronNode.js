@@ -22,7 +22,6 @@ function hasNumber(myString) {
 }
 
 async function addPointsToUsers() {
-  try {
     var startTime = performance.now();
     const all_users_hellcats = await prisma.$queryRaw`SELECT DISTINCT owner FROM hellcats WHERE staked="1";`;
     const all_users_hellhounds = await prisma.$queryRaw`SELECT DISTINCT owner FROM hellhounds WHERE staked="1";`;
@@ -51,14 +50,13 @@ async function addPointsToUsers() {
           },
         });
         if (user_points) {
-
           const updatedUser = await prisma.users.update({
             where: {
               wallet: user.owner,
             },
             data: {
-              current_balance:  { increment: pointsToAdd },
-              total_tmt_earned:  { increment: pointsToAdd },
+              current_balance: { increment: pointsToAdd },
+              total_tmt_earned: { increment: pointsToAdd },
             },
           });
           if (!updatedUser) {
@@ -95,11 +93,9 @@ async function addPointsToUsers() {
         const nft = all_staked_hounds[j];
         let points_cap = 333;
         let pointsToAdd = 3;
-        let unique_1of1 = "";
         if (hasNumber(nft.name) === false) {
           points_cap = points_cap * 2;
           pointsToAdd = pointsToAdd * 2;
-          unique_1of1 = "unique_1of1";
         }
         const user_points = await prisma.users.findUnique({
           where: {
@@ -112,8 +108,8 @@ async function addPointsToUsers() {
               wallet: user.owner,
             },
             data: {
-              current_balance:  { increment: pointsToAdd },
-              total_tmt_earned:  { increment: pointsToAdd },
+              current_balance: { increment: pointsToAdd },
+              total_tmt_earned: { increment: pointsToAdd },
             },
           });
           if (!updatedUser) {
@@ -135,15 +131,11 @@ async function addPointsToUsers() {
       }
     }
     var endTime = performance.now();
-    console.log(`Adding points to users done! It took ${(endTime - startTime)/1000} seconds`);
+    console.log(`Adding points to users done! It took ${(endTime - startTime) / 1000} seconds`);
     return true;
-  } catch (error) {
-    throw error;
-  }
 }
 
 async function addPointsToNFTs() {
-  try {
     var startTime = performance.now();
     const hellcats = await prisma.hellcats.findMany({ where: { staked: true } });
     const hellhounds = await prisma.hellhounds.findMany({ where: { staked: true } });
@@ -204,15 +196,11 @@ async function addPointsToNFTs() {
     }
 
     var endTime = performance.now();
-    console.log(`Adding points to NFTs done! It took ${(endTime - startTime)/1000} seconds`);
+    console.log(`Adding points to NFTs done! It took ${(endTime - startTime) / 1000} seconds`);
     return true;
-  } catch (error) {
-    throw error;
-  }
 }
 
 const startHellsSmallRefresh = async () => {
-
   let hellcats_count = await prisma.hellcats.findMany();
   let hellhounds_count = await prisma.hellhounds.findMany();
 
@@ -238,7 +226,7 @@ async function getAllMetadataFromACollectionSequentially(address, start, end) {
     try {
       let full_response = await getNftMetadata(address, i);
       let data_response = full_response.data;
-      let parsed_Metadata = JSON.parse(data_response.metadata);
+      let parsed_Metadata = JSON.parse(data_response?.metadata);
       // console.log(`${data_response.name} token_id ${i} metadata received! Internal metadata name: ${parsed_Metadata.name}`)
       addToDatabase(address, data_response, parsed_Metadata);
     } catch (error) {
@@ -284,7 +272,6 @@ async function refreshMetadataForNFT(address, tokenId, flag) {
   address === hellcats_address ? (which_collection = "Hellcats") : (which_collection = "Hellhounds");
   await sleep(200);
 
-
   try {
     let response = await Moralis.EvmApi.nft.reSyncMetadata({
       address,
@@ -317,7 +304,7 @@ async function addToDatabase(address, data_response, parsed_Metadata) {
   let which_collection;
   address === hellcats_address ? (which_collection = "hellcats") : (which_collection = "hellhounds");
   let nft_metadata_number = "0";
-  if(parsed_Metadata === null) return;
+  if (parsed_Metadata === null) return;
   try {
     if (which_collection === "hellcats") {
       nft_metadata_number = parsed_Metadata.name.split("HellCat ")[1].replace("#", "");
@@ -497,11 +484,16 @@ async function checkListedNFTs() {
   return true;
 }
 async function midnightJob() {
-  const checkListed = await checkListedNFTs();
-  if(checkListed){
-    console.log("All NFTs are unstaked, starting midnight job");
-  } else {
-    console.log("Could not unstake all NFTs, try again later");
+  try {
+    const checkListed = await checkListedNFTs();
+    if (checkListed) {
+      console.log("All NFTs are unstaked, starting midnight job");
+    } else {
+      console.log("Could not unstake all NFTs, try again later");
+    }
+  } catch (error) {
+    console.log('Error checking listed nfts')
+    console.log(error)
   }
   const addingPointsToNFTs = await addPointsToNFTs();
   const addingPointsToUsers = await addPointsToUsers();
@@ -536,7 +528,6 @@ cron.schedule("30 */4 * * *", () => {
   startHellsSmallRefresh();
 });
 
-console.log("databaseCronNode.js V11 has started!");
-
+console.log("databaseCronNode.js V12 has started! ");
 
 startHellsSmallRefresh();

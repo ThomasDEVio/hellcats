@@ -1,7 +1,6 @@
 import Image from "next/future/image";
 import { useState } from "react";
 import Link from "next/link";
-import { CSSTransitionGroup } from "react-transition-group"; // ES6
 import twitter from "../public/images/twitter.svg"; // ES6
 import medium from "../public/images/medium.svg"; // ES6
 import discord from "../public/images/discord.svg";
@@ -240,12 +239,7 @@ export function MobileMenu(props) {
         {showMenu ? null : <LogoLink />}
       </div>
 
-      {/* <CSSTransitionGroup
-                transitionName="animation"
-                transitionEnterTimeout={300}
-                transitionLeaveTimeout={300}> */}
       {showMenu ? <MobileMenu /> : null}
-      {/* </CSSTransitionGroup> */}
     </>
   );
 }

@@ -14,8 +14,8 @@ export default function WalletTab() {
   const [showStakedModal, setShowStakedModal] = useState(false);
   const router = useRouter();
 
-  let WalletFromContext = useContext(WalletContext);
-  let wallet = WalletFromContext.account;
+  const WalletFromContext = useContext(WalletContext);
+  const wallet = WalletFromContext.account;
 
   const Desktop = useMediaQuery({ query: "(min-width: 1000px)" });
   const Mobile = useMediaQuery({ query: "(max-width: 999.9px)" });
@@ -25,9 +25,10 @@ export default function WalletTab() {
       console.log("getWallet with wallet " + wallet);
       const controller = new AbortController();
       const signal = controller.signal;
+
       try {
         //fetching all NFTs from the DB
-        fetch(process.env.NEXT_PUBLIC_WHOLEPATH_FETCH + "/api/getNFTsFromDatabase?wallet=" + wallet)
+        fetch(`${process.env.NEXT_PUBLIC_WHOLEPATH_FETCH}/api/getNFTsFromDatabase?wallet=${wallet}`, { signal })
           .then((response) => response.json())
           .then((data) => {
             setFileNamesArray([]);
@@ -36,7 +37,7 @@ export default function WalletTab() {
               let hellcats = data.hellcats;
               let hellhounds = data.hellhounds;
 
-              for (var key of Object.keys(hellcats)) {
+              for (let key of Object.keys(hellcats)) {
                 let element = hellcats[key];
                 let name = element.name;
                 let id = element.nft_metadata_number;
@@ -45,7 +46,7 @@ export default function WalletTab() {
                 setFileNamesArray((prevState) => [...prevState, { image, name, staked }]);
               }
 
-              for (var key of Object.keys(hellhounds)) {
+              for (let key of Object.keys(hellhounds)) {
                 let element = hellhounds[key];
                 let name = element.name;
                 let staked = element.staked;
@@ -114,23 +115,14 @@ export default function WalletTab() {
       <div className={styles.emptyWallet}>
         <h2>This wallet does not hold any nfts!</h2>
         <h5>
-          The staking system is reserved exclusively for members of HellCats &amp; HellHounds. You can find your Cats
-          &amp; Hounds on <b>OnePlanet</b>
+          The staking system is reserved exclusively for members of HellCats &amp; HellHounds. You can find your Cats &amp; Hounds on <b>OnePlanet</b>
         </h5>
 
         <div>
-          <a
-            href="https://www.oneplanetnft.io/collections/items/0x09421f533497331e1075fdca2a16e9ce3f52312b"
-            rel="noreferrer"
-            target="_blank"
-          >
+          <a href="https://www.oneplanetnft.io/collections/items/0x09421f533497331e1075fdca2a16e9ce3f52312b" rel="noreferrer" target="_blank">
             BUY HELLCATS
           </a>
-          <a
-            href="https://www.oneplanetnft.io/collections/items/0x895a23ebb9dae1abd34eaae2e11db3ee6233071a"
-            rel="noreferrer"
-            target="_blank"
-          >
+          <a href="https://www.oneplanetnft.io/collections/items/0x895a23ebb9dae1abd34eaae2e11db3ee6233071a" rel="noreferrer" target="_blank">
             BUY HELLHOUNDS
           </a>
         </div>
@@ -147,9 +139,7 @@ export default function WalletTab() {
               {showStakedModal && <StakeModal title={"stake_all"} setShowStakedModal={setShowStakedModal} />}
             </CSSTransitionGroup>
           )}
-          {Mobile && (
-            <>{showStakedModal && <StakeModal title={"stake_all"} setShowStakedModal={setShowStakedModal} />}</>
-          )}
+          {Mobile && <>{showStakedModal && <StakeModal title={"stake_all"} setShowStakedModal={setShowStakedModal} />}</>}
 
           {Desktop && (
             <div className={styles.stakeAllDesktopContainer}>

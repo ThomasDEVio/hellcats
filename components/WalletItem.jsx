@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { CSSTransitionGroup } from "react-transition-group"; // ES6
 import styles from "../styles/items.module.css";
-import { useState, useContext, useEffect } from "react";
+import { useState, useContext } from "react";
 import { WalletContext } from "../components/walletContext";
 import { useMediaQuery } from "react-responsive";
 import UnstakeModal from "./UnstakeModal";
@@ -9,8 +9,8 @@ import StakeModal from "./StakeModal";
 import { useRouter } from "next/router";
 
 export function WalletItem(props) {
-  let WalletFromContext = useContext(WalletContext);
-  let wallet = WalletFromContext.account;
+  const WalletFromContext = useContext(WalletContext);
+  const wallet = WalletFromContext.account;
   const [showUnstakedModal, setShowUnstakedModal] = useState(false);
   const Desktop = useMediaQuery({ query: "(min-width: 1000px)" });
   const Mobile = useMediaQuery({ query: "(max-width: 999.9px)" });
@@ -46,7 +46,7 @@ export function WalletItem(props) {
           setStaked(true);
         });
     } catch (e) {
-      alert('Error staking @ File support ticket on Discord please!')
+      alert("Error staking @ File support ticket on Discord please!");
       console.log(e);
     }
   }
@@ -85,33 +85,17 @@ export function WalletItem(props) {
 
       {Desktop && (
         <CSSTransitionGroup transitionName="animation" transitionEnterTimeout={300} transitionLeaveTimeout={300}>
-          {showStakedModal && (
-            <StakeModal title={props.title} img={props.img} setShowStakedModal={setShowStakedModal} />
-          )}
+          {showStakedModal && <StakeModal title={props.title} img={props.img} setShowStakedModal={setShowStakedModal} />}
         </CSSTransitionGroup>
       )}
-      {Mobile && (
-        <>
-          {showStakedModal && (
-            <StakeModal title={props.title} img={props.img} setShowStakedModal={setShowStakedModal} />
-          )}
-        </>
-      )}
+      {Mobile && <>{showStakedModal && <StakeModal title={props.title} img={props.img} setShowStakedModal={setShowStakedModal} />}</>}
 
       {Desktop && (
         <CSSTransitionGroup transitionName="animation" transitionEnterTimeout={300} transitionLeaveTimeout={300}>
-          {showUnstakedModal && (
-            <UnstakeModal title={props.title} setStaked={setStaked} setShowUnstakedModal={setShowUnstakedModal} />
-          )}
+          {showUnstakedModal && <UnstakeModal title={props.title} setStaked={setStaked} setShowUnstakedModal={setShowUnstakedModal} />}
         </CSSTransitionGroup>
       )}
-      {Mobile && (
-        <>
-          {showUnstakedModal && (
-            <UnstakeModal title={props.title} setStaked={setStaked} setShowUnstakedModal={setShowUnstakedModal} />
-          )}
-        </>
-      )}
+      {Mobile && <>{showUnstakedModal && <UnstakeModal title={props.title} setStaked={setStaked} setShowUnstakedModal={setShowUnstakedModal} />}</>}
     </>
   );
 }

@@ -25,6 +25,7 @@ export default function MarketplaceModals(props) {
     typeFrontFriendly,
     totalTicketsPurchased,
     totalPlayersCount,
+    setUserInputBidAmount,
   } = props;
 
   function CheckoutModal(props) {

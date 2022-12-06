@@ -6,6 +6,7 @@ import BidHistory from "./bidHistory";
 import CountdownTo from "../components/countdown.jsx";
 import styles from "../styles/items.module.css";
 import closeImg from "../public/images/close.svg";
+import closeLeft_arrow from "../public/images/staking/closeLeft_arrow.png";
 
 export default function RaffleMarketplaceModal(props) {
   let item = props.props.item;

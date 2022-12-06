@@ -11,7 +11,7 @@ export const WalletContext = React.createContext({
 export const WalletContextProvider = (props) => {
   useEffect(() => {
     if(window.ethereum !== undefined && state.account !== "disconnected" && WalletFromCookie !== "disconnected" ){//&& WalletFromCookie !== "disconnected" test if disconnect works
-        ethereum
+        window.ethereum
         .request({ method: 'eth_accounts' })
         .then((accounts) => {
           let account = accounts[0].toLowerCase();

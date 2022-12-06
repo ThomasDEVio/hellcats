@@ -2,7 +2,7 @@ import "../styles/globals.css";
 import "../styles/fonts.css";
 import Head from "next/head";
 import Menu from "../components/menu.jsx";
-import React, { Component, useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { useRouter } from "next/router";
 import Script from "next/script";
 import { WalletContextProvider } from "../components/walletContext";

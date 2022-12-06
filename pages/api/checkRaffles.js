@@ -1,4 +1,3 @@
-import { id } from "ethers/lib/utils";
 import prisma from "../../components/prisma";
 
 export default async function handle(req, res) {

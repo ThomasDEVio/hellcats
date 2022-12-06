@@ -5,10 +5,8 @@ import { atomWithStorage } from "jotai/utils";
 
 const adminConnected = atomWithStorage("adminConnected", false);
 
-export async function getServerSideProps(context) {
-  BigInt.prototype.toJSON = function () {
-    return this.toString();
-  };
+export async function getServerSideProps() {
+
   const allUsers = await prisma.users.findMany();
   let data = JSON.stringify(allUsers);
   let averageTMT = await prisma.$queryRaw`SELECT AVG(current_balance) as Average FROM users`;

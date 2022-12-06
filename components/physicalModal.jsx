@@ -1,5 +1,8 @@
 import Image from "next/image";
 
+/* eslint-disable */
+
+
 export default function BuyNowModal(props) {
     //physical item
     return (

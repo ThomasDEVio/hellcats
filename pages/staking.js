@@ -6,7 +6,7 @@ function percentage(partialValue, totalValue) {
   return parseInt((100 * parseInt(partialValue)) / parseInt(totalValue));
 }
 
-export async function getServerSideProps(context) {
+export async function getServerSideProps() {
   //fetch checkRaffles
   fetch(process.env.NEXT_PUBLIC_WHOLEPATH_FETCH + "/api/checkRaffles");
   function circulatingSupply(points) {
