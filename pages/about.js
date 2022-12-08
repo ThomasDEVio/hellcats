@@ -191,10 +191,10 @@ export default function Home() {
         </div>
 
         <HorizontalTextSlider />
-        <TroubleSection />
-        <Team />
+        <TroubleSection setState={setState} />
+        <Team setState={setState} />
         <Partners />
-        <FAQ />
+        <FAQ setState={setState} />
       </div>
 
       {Mobile && <ImageRaw src={mobile_lower_image} alt="" className={styles.large_fullwidth_image} />}
@@ -216,227 +216,233 @@ export default function Home() {
     </>
   );
 
-  function TroubleSection() {
-    return (
-      <>
-        <div className={styles.trouble_section} id="about">
-          <VisibilitySensor
-            onChange={(isVisible) => {
-              isVisible && setState(2);
-            }}
-          >
-            <h2 className="subtitle">About</h2>
-          </VisibilitySensor>
+ 
+}
+function TroubleSection(props) {
+  const setState = props.setState;
+  return (
+    <>
+      <div className={styles.trouble_section} id="about">
+        <VisibilitySensor
+          onChange={(isVisible) => {
+            isVisible && setState(2);
+          }}
+        >
+          <h2 className="subtitle">About</h2>
+        </VisibilitySensor>
+        <p>
+          In making our mark in web3 and the metaverse, the Troublemakers brand is guided by three fundamental
+          principles: Community, Collaboration and Creativity
+        </p>
+      </div>
+      <TroubleSliderVision />
+    </>
+  );
+}
+
+function Team(props) {
+  const {setState} = props;
+  const Mobile = useMediaQuery({ query: "(max-width: 768.9px)" });
+  const Desktop = useMediaQuery({ query: "(min-width: 769.9px)" });
+  return (
+    <div className={styles.team_container}>
+      <VisibilitySensor
+        onChange={(isVisible) => {
+          isVisible && setState(3);
+        }}
+      >
+        <h2 id="team" className="subtitle">
+          THE TEAM
+        </h2>
+      </VisibilitySensor>
+      <p>
+        Initially conceptualized by Taylor and Dimitri, the core team behind HellCats, HellHounds and Troublemakers is
+        a multinational collective hailing from across the continents from Australia, North America and Asia.
+      </p>
+      {Mobile && <TeamCarousel />}
+      {Desktop && (
+        <div className={styles.team_grid}>
+          <section>
+            <AllTeamMembers />
+          </section>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function AllTeamMembers() {
+  return (
+    <>
+      <div>
+        <TeamMember
+          hover_src={hover_taylor}
+          src={taylor}
+          role="Co-Founder"
+          name="Taylor Arnold"
+          desc="Started HellCats as a way to make friends."
+        />
+      </div>
+      <div>
+        <TeamMember
+          hover_src={hover_dimitri}
+          src={dimitri}
+          role="Co-Founder"
+          name="Dimitri Panotis"
+          desc="Travels to unknown territories."
+        />
+      </div>
+      <div>
+        <TeamMember
+          hover_src={hover_ki77y}
+          src={ki77y}
+          role="Technical Developer"
+          name="Ki77y"
+          desc="A wizard who will insult you with Discord Bots."
+        />
+      </div>
+      {/* <div><TeamMember hover_src={hover_crotty} src={crotty} role="Product Lead" name="Simon Crotty" desc="Transforms ideas into experiences." /></div> */}
+      <div>
+        <TeamMember
+          hover_src={hover_lucas}
+          src={lucas}
+          role="Project Manager"
+          name="Lucas Salazar"
+          desc="Likes eating his tuna on a strict schedule."
+        />
+      </div>
+      <div>
+        <TeamMember
+          hover_src={hover_simon}
+          src={simon}
+          role="Head Of Partnerships"
+          name="Simon Reeves"
+          desc="The Cat in the Hat, also likes cotton balls."
+        />
+      </div>
+      <div>
+        <TeamMember
+          hover_src={hover_jake}
+          src={jake}
+          role="Art Director"
+          name="Jake Mackessy"
+          desc="Used up eight of his nine lives..."
+        />
+      </div>
+      <div>
+        <TeamMember
+          hover_src={hover_gabriel}
+          src={gabriel}
+          role="Marketing Manager"
+          name="Gabriel Foo"
+          desc="Knower of things, destroyer of stuff."
+        />
+      </div>
+      <div>
+        <TeamMember
+          hover_src={hover_thomas}
+          src={thomas}
+          role="Full Stack Developer"
+          name="ThomasDEV"
+          desc="Software wizard &amp; engineer, loves cats, cars and life!"
+        />
+      </div>
+      <div>
+        <TeamMember
+          hover_src={hover_chem}
+          src={chem}
+          role="Community Manager"
+          name="Giannis Martakos"
+          desc="Can make a meme out of anything, while talking non stop."
+        />
+      </div>
+      <div>
+        <TeamMember
+          hover_src={hover_viv}
+          src={viv}
+          role="Creative Writer"
+          name="Viv Medeiros"
+          desc="Expert at Zoning Out."
+        />
+      </div>
+      <div>
+        <TeamMember
+          hover_src={hover_pinkas}
+          src={pinkas}
+          role="UX/UI Designer"
+          name="CryptoPinkas"
+          desc="Likes milk, catnip, and delivering exceptional user experiences."
+        />
+      </div>
+      <div>
+        <TeamMember
+          hover_src={hover_alice}
+          src={alice}
+          role="Merchandise &amp; Design"
+          name="Alice Crotty"
+          desc="Bridges the brand into wearables and accessories."
+        />
+      </div>
+    </>
+  );
+}
+
+function Partners() {
+  return (
+    <div className={styles.partners_container}>
+      <div>
+        <span>
+          <h2 id="partners" className="subtitle">
+            PARTNERS
+          </h2>
           <p>
-            In making our mark in web3 and the metaverse, the Troublemakers brand is guided by three fundamental
-            principles: Community, Collaboration and Creativity
+            Collaboration is a key factor for every project&lsquo;s success. We are proud to say that we are backed by
+            the best partners who can help take our community, brand and IP to the next&nbsp;level.
           </p>
-        </div>
-        <TroubleSliderVision />
-      </>
-    );
-  }
-
-  function Team() {
-    return (
-      <div className={styles.team_container}>
-        <VisibilitySensor
-          onChange={(isVisible) => {
-            isVisible && setState(3);
-          }}
-        >
-          <h2 id="team" className="subtitle">
-            THE TEAM
-          </h2>
-        </VisibilitySensor>
-        <p>
-          Initially conceptualized by Taylor and Dimitri, the core team behind HellCats, HellHounds and Troublemakers is
-          a multinational collective hailing from across the continents from Australia, North America and Asia.
-        </p>
-        {Mobile && <TeamCarousel />}
-        {Desktop && (
-          <div className={styles.team_grid}>
-            <section>
-              <AllTeamMembers />
-            </section>
-          </div>
-        )}
-      </div>
-    );
-  }
-
-  function AllTeamMembers() {
-    return (
-      <>
+        </span>
         <div>
-          <TeamMember
-            hover_src={hover_taylor}
-            src={taylor}
-            role="Co-Founder"
-            name="Taylor Arnold"
-            desc="Started HellCats as a way to make friends."
-          />
-        </div>
-        <div>
-          <TeamMember
-            hover_src={hover_dimitri}
-            src={dimitri}
-            role="Co-Founder"
-            name="Dimitri Panotis"
-            desc="Travels to unknown territories."
-          />
-        </div>
-        <div>
-          <TeamMember
-            hover_src={hover_ki77y}
-            src={ki77y}
-            role="Technical Developer"
-            name="Ki77y"
-            desc="A wizard who will insult you with Discord Bots."
-          />
-        </div>
-        {/* <div><TeamMember hover_src={hover_crotty} src={crotty} role="Product Lead" name="Simon Crotty" desc="Transforms ideas into experiences." /></div> */}
-        <div>
-          <TeamMember
-            hover_src={hover_lucas}
-            src={lucas}
-            role="Project Manager"
-            name="Lucas Salazar"
-            desc="Likes eating his tuna on a strict schedule."
-          />
-        </div>
-        <div>
-          <TeamMember
-            hover_src={hover_simon}
-            src={simon}
-            role="Head Of Partnerships"
-            name="Simon Reeves"
-            desc="The Cat in the Hat, also likes cotton balls."
-          />
-        </div>
-        <div>
-          <TeamMember
-            hover_src={hover_jake}
-            src={jake}
-            role="Art Director"
-            name="Jake Mackessy"
-            desc="Used up eight of his nine lives..."
-          />
-        </div>
-        <div>
-          <TeamMember
-            hover_src={hover_gabriel}
-            src={gabriel}
-            role="Marketing Manager"
-            name="Gabriel Foo"
-            desc="Knower of things, destroyer of stuff."
-          />
-        </div>
-        <div>
-          <TeamMember
-            hover_src={hover_thomas}
-            src={thomas}
-            role="Full Stack Developer"
-            name="ThomasDEV"
-            desc="Software wizard &amp; engineer, loves cats, cars and life!"
-          />
-        </div>
-        <div>
-          <TeamMember
-            hover_src={hover_chem}
-            src={chem}
-            role="Community Manager"
-            name="Giannis Martakos"
-            desc="Can make a meme out of anything, while talking non stop."
-          />
-        </div>
-        <div>
-          <TeamMember
-            hover_src={hover_viv}
-            src={viv}
-            role="Creative Writer"
-            name="Viv Medeiros"
-            desc="Expert at Zoning Out."
-          />
-        </div>
-        <div>
-          <TeamMember
-            hover_src={hover_pinkas}
-            src={pinkas}
-            role="UX/UI Designer"
-            name="CryptoPinkas"
-            desc="Likes milk, catnip, and delivering exceptional user experiences."
-          />
-        </div>
-        <div>
-          <TeamMember
-            hover_src={hover_alice}
-            src={alice}
-            role="Merchandise &amp; Design"
-            name="Alice Crotty"
-            desc="Bridges the brand into wearables and accessories."
-          />
-        </div>
-      </>
-    );
-  }
-
-  function Partners() {
-    return (
-      <div className={styles.partners_container}>
-        <div>
-          <span>
-            <h2 id="partners" className="subtitle">
-              PARTNERS
-            </h2>
-            <p>
-              Collaboration is a key factor for every project&lsquo;s success. We are proud to say that we are backed by
-              the best partners who can help take our community, brand and IP to the next&nbsp;level.
-            </p>
-          </span>
-          <div>
-            <ImageRaw alt="OnePlanet" src={one_planet} />
-            <ImageRaw alt="TBA" src={partner_tba} />
-            {/* <ImageRaw alt='Polygon' src={polygon} /> */}
-          </div>
+          <ImageRaw alt="OnePlanet" src={one_planet} />
+          <ImageRaw alt="TBA" src={partner_tba} />
+          {/* <ImageRaw alt='Polygon' src={polygon} /> */}
         </div>
       </div>
-    );
-  }
+    </div>
+  );
+}
 
-  function FAQ() {
-    return (
-      <div className={styles.faq_container}>
-        <VisibilitySensor
-          onChange={(isVisible) => {
-            isVisible && setState(4);
-          }}
-        >
-          <h2 id="faq" className="subtitle">
-            FAQ
-          </h2>
-        </VisibilitySensor>
-        <p>
-          In this section you will find all the most common questions we are asked and of course the answers to them! If
-          you have additional questions, we are always on Discord and ready to answer&nbsp;everything.
-        </p>
-        <Accordion className={styles.accordion_class} allowZeroExpanded>
-          {Object.entries(FAQ_text).map(([key, value]) => (
-            <AccordionItem key={key} eventKey={key + 1}>
-              <AccordionItemHeading>
-                <AccordionItemButton>
-                  <span className="zIndexOne">{value.question}</span>
-                </AccordionItemButton>
-              </AccordionItemHeading>
-              <AccordionItemPanel className={styles.accordion_body}>
-                <span className="zIndexOne">{parse(value.answer)}</span>
-              </AccordionItemPanel>
-            </AccordionItem>
-          ))}
-        </Accordion>
-      </div>
-    );
-  }
+function FAQ(props) {
+  const setState = props.setState;
+  return (
+    <div className={styles.faq_container}>
+      <VisibilitySensor
+        onChange={(isVisible) => {
+          isVisible && setState(4);
+        }}
+      >
+        <h2 id="faq" className="subtitle">
+          FAQ
+        </h2>
+      </VisibilitySensor>
+      <p>
+        In this section you will find all the most common questions we are asked and of course the answers to them! If
+        you have additional questions, we are always on Discord and ready to answer&nbsp;everything.
+      </p>
+      <Accordion className={styles.accordion_class} allowZeroExpanded>
+        {Object.entries(FAQ_text).map(([key, value]) => (
+          <AccordionItem key={key} eventKey={key + 1}>
+            <AccordionItemHeading>
+              <AccordionItemButton>
+                <span className="zIndexOne">{value.question}</span>
+              </AccordionItemButton>
+            </AccordionItemHeading>
+            <AccordionItemPanel className={styles.accordion_body}>
+              <span className="zIndexOne">{parse(value.answer)}</span>
+            </AccordionItemPanel>
+          </AccordionItem>
+        ))}
+      </Accordion>
+    </div>
+  );
 }
 function TeamMember(props) {
   const name = props.name;

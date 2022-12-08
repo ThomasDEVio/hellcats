@@ -87,6 +87,7 @@ export default async function handle(req, res) {
         });
         return "Staked all users NFTs " + wallet;
       } catch (error) {
+        console.log("Error on staking all users NFTs "+ wallet)
         console.log(error);
         return "Error";
       }

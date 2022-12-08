@@ -1,62 +1,68 @@
-import SearchFormStaking from "./SearchFormStaking.jsx";
 import { LatestItem } from "./LatestItem.jsx";
+import SearchFormStaking from "./SearchFormStaking.jsx";
+import { WalletContext } from "./walletContext";
 import styles from "../styles/marketplace.module.css";
 import { useSearchDebounce } from "./useSearchDebounce.js";
-import { useState, useEffect, useContext } from "react";
-import { WalletContext } from "./walletContext";
-
-/* eslint-disable */
-
+import {useState, useEffect, useContext} from "react";
 
 export default function MarketplaceTab() {
   const [lowOrHighFirst, setLowOrHighFirst] = useState("high");
   const [search, setSearch] = useSearchDebounce();
   const [filterCheckboxes, setFilterCheckboxes] = useState({});
   const [marketplaceItems, setMarketplaceItems] = useState({});
-    const wallet = useContext(WalletContext).account
   const [marketplaceItemsCounter, setMarketplaceCounter] = useState([]);
+  const wallet = useContext(WalletContext).account;
 
   //on any filters/text change, do api call
   useEffect(() => {
+    if (wallet == undefined) return;
     let options = {
       searchText: search,
       filters: filterCheckboxes.filterCheckboxes,
       lowOrHighFirst: lowOrHighFirst,
+      wallet: wallet,
     };
-    const controller = new AbortController();
-    const signal = controller.signal;
-    fetch(`${process.env.NEXT_PUBLIC_PREFIX}/api/getLatestPurchases?wallet=${wallet}`, { signal })
+    fetch(process.env.NEXT_PUBLIC_WHOLEPATH_FETCH + "/api/getPurchases", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ options: options }),
+    })
       .then((response) => response.json())
       .then((data) => {
-        setMarketplaceItems(data[0]);
+        setMarketplaceItems(data.response);
       });
-  }, [search, lowOrHighFirst, filterCheckboxes, wallet]);
-
-  //map them previously to rendering not inisde the jsx
-  //find items we need to render
-  // if we have an items multiple times, we need to render it only once and count the amount of times it appears
-
+  }, [filterCheckboxes,lowOrHighFirst,search, wallet]);
+  useEffect(()=>{
+    console.log(marketplaceItemsCounter)
+    console.log(typeof marketplaceItemsCounter)
+    console.log(marketplaceItemsCounter.length)
+  },[marketplaceItemsCounter])
   useEffect(() => {
+    if (wallet == undefined) return;
     if (marketplaceItems?.length > 0) {
-      let array_of_items_and_amounts;
+      let object_of_items_and_amounts = [];
 
-      console.log('before')
-      console.log(marketplaceItems)
-      console.log('after')
-      
-      marketplaceItems.map((item, index) => {
+      marketplaceItems.map((item) => {
         let name = item.title;
-        // console.log('for each item '+item.id)
-        console.log(name+" found!")
 
-
-        // array_of_items_and_amounts += 0; //plm ceva aicea cate iteme am
+        if (object_of_items_and_amounts[name]) {
+          object_of_items_and_amounts[name].amount += 1;
+        } else {
+          object_of_items_and_amounts[name] = {
+            item: item,
+            amount: 1,
+          };
+        }
       });
-    }else{
-      console.log('no items')
+      setMarketplaceCounter(Object.entries(object_of_items_and_amounts));
+    } else {
+      console.log("no items " + wallet);
+      console.log(marketplaceItems);
     }
-  }, [marketplaceItems,marketplaceItemsCounter]);
-
+  }, [marketplaceItems, wallet]);
+  
   return (
     <div>
       <SearchFormStaking
@@ -69,15 +75,23 @@ export default function MarketplaceTab() {
       <div className={styles.marketPlaceStatsbox + " statsboxContainer statsboxContainerScrollable"}>
         {marketplaceItemsCounter?.length > 0 ? (
           marketplaceItemsCounter.map((item, index) => {
-            let final_item=item.item;
+            
+            let final_item = item[1].item;
             let name = final_item.title;
             let images_array = final_item?.image?.split(",");
-            let itemamount = marketplaceItemsCounter[name]?.amount + 1;
+            let itemamount = 1;
+            marketplaceItemsCounter.forEach(element => {
+              if(element[0] == name){
+                itemamount = element[1].amount;
+              }
+            });
 
-            return <LatestItem key={index} img={images_array[0]} title={final_item.title} subtitle={"amount: " + itemamount + " " + final_item.type} />;
+            return (
+              <LatestItem key={index} img={images_array[0]} title={final_item.title} subtitle={"amount: " + itemamount + " " + final_item.type} />
+            );
           })
         ) : (
-          <div className={styles.noItems}>No items found, please try again!</div>
+          <div className={styles.noItems}>No purchases found!</div>
         )}
       </div>
     </div>

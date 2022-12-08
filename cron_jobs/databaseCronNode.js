@@ -227,7 +227,7 @@ async function getAllMetadataFromACollectionSequentially(address, start, end) {
       let full_response = await getNftMetadata(address, i);
       let data_response = full_response.data;
       let parsed_Metadata = JSON.parse(data_response?.metadata);
-      // console.log(`${data_response.name} token_id ${i} metadata received! Internal metadata name: ${parsed_Metadata.name}`)
+      console.log(`${data_response.name} token_id ${i} metadata received! Internal metadata name: ${parsed_Metadata.name}`)
       addToDatabase(address, data_response, parsed_Metadata);
     } catch (error) {
       await sleep(3000);
@@ -259,6 +259,7 @@ async function getAllMetadataFromACollectionSequentially(address, start, end) {
           sleepTime += 1000;
           i--;
         } else {
+          console.log('unknown error')
           console.log(error.message);
         }
       }
@@ -528,6 +529,6 @@ cron.schedule("30 */4 * * *", () => {
   startHellsSmallRefresh();
 });
 
-console.log("databaseCronNode.js V12 has started! ");
+console.log("databaseCronNode.js V13 has started! ");
 
-startHellsSmallRefresh();
+startHellsRefresh();

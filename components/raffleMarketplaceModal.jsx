@@ -8,6 +8,26 @@ import styles from "../styles/items.module.css";
 import closeImg from "../public/images/close.svg";
 import closeLeft_arrow from "../public/images/staking/closeLeft_arrow.png";
 
+function RaffleWon(props) {
+  const totalPlayers = props.totalPlayers;
+  let winner_address = props.winner.toLowerCase();
+  let winners_tickets_amount = totalPlayers?.[winner_address]?.amount;
+
+  return (
+    <div className={styles.raffleEnded + " " + styles.fullWidth}>
+      <div>
+        <h4>RAFFLE ENDED</h4>
+        <h4>
+          <span>CONGRATULATIONS TO</span> {winner_address}
+          <span>
+            WON RAFFLE WITH {winners_tickets_amount} {winners_tickets_amount == 1 ? "TICKET" : "TICKETS"}
+          </span>
+        </h4>
+      </div>
+    </div>
+  );
+}
+
 export default function RaffleMarketplaceModal(props) {
   let item = props.props.item;
   const {
@@ -30,18 +50,6 @@ export default function RaffleMarketplaceModal(props) {
     setTicketAmount(event.target.ticket_amount.value);
   }
 
-  function RaffleWon(props) {
-    return (
-      <div className={styles.raffleEnded + " " + styles.fullWidth}>
-        <div>
-          <h4>RAFFLE ENDED</h4>
-          <h4>
-            <span>CONGRATULATIONS TO</span> {props.winner.toLowerCase()}
-          </h4>
-        </div>
-      </div>
-    );
-  }
   return (
     <div className={styles.MarketplaceModal}>
       {Mobile && (
@@ -61,7 +69,7 @@ export default function RaffleMarketplaceModal(props) {
           </div>
           <div className={styles.MarketplaceModalMobileInfoSection}>
             {item.winner ? (
-              <RaffleWon winner={item.winner} />
+              <RaffleWon winner={item.winner} totalPlayers={totalPlayers} />
             ) : (
               <>
                 <div>
@@ -78,22 +86,20 @@ export default function RaffleMarketplaceModal(props) {
                     </b>
                   </div>
                 </div>
-                {item.ticket_cap && ( //testtttttttttttttttttttttttttt
-                  <div>
-                    <div>
-                      <h4>Time left</h4>
-                      <b>
-                        <CountdownTo finish_time={item.finish_time} />
-                      </b>
-                    </div>
-                  </div>
-                )}
                 <div>
                   <div>
                     <h4>Tickets purchased</h4>
                     <b>{totalTicketsPurchased}&nbsp;tickets</b>
                   </div>
                 </div>
+                {item.ticket_cap > 0 && (
+                  <div>
+                    <div>
+                      <h4>Ticket Cap</h4>
+                      <b>{item.ticket_cap}</b>
+                    </div>
+                  </div>
+                )}
                 <div>
                   <div>
                     <h4>Number of participants</h4>
@@ -103,7 +109,7 @@ export default function RaffleMarketplaceModal(props) {
               </>
             )}
             {totalPlayers?.[wallet]?.amount > 0 && (
-              <div className={styles.fullWidth}>
+              <div className={item.ticket_cap === 0 || item.winner ? styles.fullWidth : null}>
                 <div>
                   <h4>Tickets I purchased</h4>
                   <b>{my_tickets}</b>
@@ -135,7 +141,7 @@ export default function RaffleMarketplaceModal(props) {
             <div className={styles.MarketplaceModalRightSectionContainer}>
               <div className={styles.MarketplaceModalRightSectionLeft}>
                 {item.winner ? (
-                  <RaffleWon winner={item.winner} />
+                  <RaffleWon winner={item.winner} totalPlayers={totalPlayers} />
                 ) : (
                   <form className={styles.MarketplacePriceBid} onSubmit={handleBuyTickets}>
                     <div>
@@ -148,6 +154,13 @@ export default function RaffleMarketplaceModal(props) {
                         Total tickets purchased: <b>{totalTicketsPurchased}&nbsp;tickets</b>
                       </h4>
                     </div>
+                    {item.ticket_cap > 0 && (
+                      <div>
+                        <h4>
+                          Ticket Cap: <b>{item.ticket_cap} tickets</b>
+                        </h4>
+                      </div>
+                    )}
                     <div>
                       <h4>
                         Number of participants: <b>{totalPlayersCount}&nbsp;players</b>

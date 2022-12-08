@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import styles from "../styles/items.module.css";
 
+/* eslint-disable react/no-unstable-nested-components  */
 export default function FulLWidthNumberForm() {
     const [count, setCount] = useState(1);
     function Child() {

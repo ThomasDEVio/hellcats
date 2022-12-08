@@ -10,41 +10,38 @@ export default async function handle(req, res) {
     // updateNFT("hellhounds", test_address_2, test_address_1, "10");
     // updateNFT("hellhounds", test_address_2, test_address_1, "1");
 
-
     // res.status(200).json({ message: "GET request received" });
     res.status(500).json({ message: "GET request not allowed" });
   } else if (req.method === "POST") {
     let body = req.body;
 
     try {
-      if (body.confirmed == true) { //will decrease speed
-        if (body?.nftTransfers?.length > 0) {
-          let nftTransfers = body.nftTransfers[0];
-          let which_collection;
+      if (body?.nftTransfers?.length > 0) {
+        let nftTransfers = body.nftTransfers[0];
+        let which_collection;
 
-          if (nftTransfers.contract === "0x895a23EBB9dAE1ABd34eAAE2e11DB3eE6233071A".toLowerCase()) {
-            //hellhounds
-            which_collection = "hellhounds";
-          } else if (nftTransfers.contract === "0x09421f533497331e1075fdca2a16E9cE3f52312B".toLowerCase()) {
-            //helcats
-            which_collection = "hellcats";
-          }
-
-          if (nftTransfers.from === "0x0000000000000000000000000000000000000000") {
-            mintNFT(which_collection, nftTransfers.to, nftTransfers.tokenId);
-            return res.status(200).json({ success: "Success" });
-          } else {
-            updateNFT(which_collection, nftTransfers.from, nftTransfers.to, nftTransfers.tokenId);
-            return res.status(200).json({ success: "Success" });
-          }
-        } else if (body?.nftApprovals?.length > 0) {
-          console.log(body?.nftApprovals);
-          console.log(body.nftApprovals?.ERC721);
-          console.log(body.nftApprovals?.ERC1155);
-          console.log(body.nftApprovals?.ERC721[0]);
-          console.log(body.nftApprovals?.ERC1155[0]);
-          // console.log(body)
+        if (nftTransfers.contract === "0x895a23EBB9dAE1ABd34eAAE2e11DB3eE6233071A".toLowerCase()) {
+          //hellhounds
+          which_collection = "hellhounds";
+        } else if (nftTransfers.contract === "0x09421f533497331e1075fdca2a16E9cE3f52312B".toLowerCase()) {
+          //helcats
+          which_collection = "hellcats";
         }
+
+        if (nftTransfers.from === "0x0000000000000000000000000000000000000000") {
+          mintNFT(which_collection, nftTransfers.to, nftTransfers.tokenId);
+          return res.status(200).json({ success: "Success" });
+        } else {
+          updateNFT(which_collection, nftTransfers.from, nftTransfers.to, nftTransfers.tokenId, body.confirmed);
+          return res.status(200).json({ success: "Success" });
+        }
+      } else if (body?.nftApprovals?.length > 0) {
+        console.log(body?.nftApprovals);
+        console.log(body.nftApprovals?.ERC721);
+        console.log(body.nftApprovals?.ERC1155);
+        console.log(body.nftApprovals?.ERC721[0]);
+        console.log(body.nftApprovals?.ERC1155[0]);
+        // console.log(body)
       }
 
       return res.status(200).json({ success: "Success" });
@@ -59,17 +56,27 @@ function sleep(ms) {
   });
 }
 
-async function updateNFT(which_collection, from, to, token_id) {
+async function updateNFT(which_collection, from, to, token_id, confirmed) {
   from = from.toLowerCase();
   to = to.toLowerCase();
   let nft;
   try {
-    const nftBasedOnTokenAndOwner = await prisma[which_collection].findMany({
-      where: {
-        token_id: parseInt(token_id),
-        owner: from,
-      },
-    });
+    let nftBasedOnTokenAndOwner;
+
+    if (confirmed == true) {
+      nftBasedOnTokenAndOwner = await prisma[which_collection].findMany({
+        where: {
+          token_id: parseInt(token_id),
+        },
+      });
+    } else {
+      nftBasedOnTokenAndOwner = await prisma[which_collection].findMany({
+        where: {
+          token_id: parseInt(token_id),
+          owner: from,
+        },
+      });
+    }
     if (nftBasedOnTokenAndOwner[0]) {
       nft = nftBasedOnTokenAndOwner[0];
     } else {

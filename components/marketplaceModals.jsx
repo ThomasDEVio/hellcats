@@ -9,6 +9,22 @@ import PhysicalMarketplaceModal from "./physicalMarketplaceModal";
 import RaffleMarketplaceModal from "./raffleMarketplaceModal";
 
 export default function MarketplaceModals(props) {
+  const { ShowCheckoutModal } = props;
+
+  return (
+    <>
+      <div className={styles.stakeModal + " " + styles.marketplaceModal}>
+        {ShowCheckoutModal ? (
+          <CheckoutModal props={props} /> //poate animatie aci
+        ) : (
+          <MarketplaceItemOnClick props={props} />
+        )}
+      </div>
+    </>
+  );
+}
+
+function CheckoutModal(props) {
   const {
     setShowMarketplaceModal,
     setShowCheckoutModal,
@@ -18,7 +34,34 @@ export default function MarketplaceModals(props) {
     ticketAmount,
     setTicketAmount,
     userTotalTMTAfterPurchase,
-    ShowCheckoutModal,
+  } = props.props;
+  if (props.props.item.type == "auction") {
+    return <AuctionModal props={props.props} setShowCheckoutModal={setShowCheckoutModal} />;
+  }
+  if (props.props.item.type == "buy_now") {
+    return <PhysicalModal props={props.props} />;
+  }
+  if (props.props.item.type == "raffle") {
+    return (
+      <RaffleModal
+        props={props.props}
+        item={item}
+        userTotalTMT={userTotalTMT}
+        pricePerTicket={pricePerTicket}
+        ticketAmount={ticketAmount}
+        userTotalTMTAfterPurchase={userTotalTMTAfterPurchase}
+        setShowMarketplaceModal={setShowMarketplaceModal}
+        setShowCheckoutModal={setShowCheckoutModal}
+        setTicketAmount={setTicketAmount}
+      />
+    );
+  }
+}
+function MarketplaceItemOnClick(props) {
+  const {
+    setShowMarketplaceModal,
+    pricePerTicket,
+    setTicketAmount,
     totalPlayers,
     wallet,
     images_array,
@@ -26,66 +69,27 @@ export default function MarketplaceModals(props) {
     totalTicketsPurchased,
     totalPlayersCount,
     setUserInputBidAmount,
-  } = props;
-
-  function CheckoutModal(props) {
-    if (props.props.item.type == "auction") {
-      return <AuctionModal props={props.props} setShowCheckoutModal={setShowCheckoutModal} />;
-    }
-    if (props.props.item.type == "buy_now") {
-      return <PhysicalModal props={props.props} />;
-    }
-    if (props.props.item.type == "raffle") {
-      return (
-        <RaffleModal
-          props={props.props}
-          item={item}
-          userTotalTMT={userTotalTMT}
-          pricePerTicket={pricePerTicket}
-          ticketAmount={ticketAmount}
-          userTotalTMTAfterPurchase={userTotalTMTAfterPurchase}
-          setShowMarketplaceModal={setShowMarketplaceModal}
-          setShowCheckoutModal={setShowCheckoutModal}
-          setTicketAmount={setTicketAmount}
-        />
-      );
-    }
+  } = props.props;
+  if (props.props.item.type == "auction") {
+    return <AuctionMarketplaceModal props={props.props} setUserInputBidAmount={setUserInputBidAmount} />;
   }
-  function MarketplaceItemOnClick(props) {
-    if (props.props.item.type == "auction") {
-      return <AuctionMarketplaceModal props={props.props} setUserInputBidAmount={setUserInputBidAmount} />;
-    }
-    if (props.props.item.type == "buy_now") {
-      return <PhysicalMarketplaceModal props={props.props} />;
-    }
-    if (props.props.item.type == "raffle") {
-      return (
-        <RaffleMarketplaceModal
-          props={props.props}
-          typeFrontFriendly={typeFrontFriendly}
-          totalPlayers={totalPlayers}
-          wallet={wallet}
-          pricePerTicket={pricePerTicket}
-          totalTicketsPurchased={totalTicketsPurchased}
-          setTicketAmount={setTicketAmount}
-          totalPlayersCount={totalPlayersCount}
-          images_array={images_array}
-          setShowMarketplaceModal={setShowMarketplaceModal}
-        />
-      );
-    }
+  if (props.props.item.type == "buy_now") {
+    return <PhysicalMarketplaceModal props={props.props} />;
   }
-
-  return (
-    <>
-      <div className={styles.stakeModal + " " + styles.marketplaceModal}>
-        {ShowCheckoutModal ? (
-          <CheckoutModal props={props.props} /> //poate animatie aci
-        ) : (
-          <MarketplaceItemOnClick props={props.props} />
-        )}
-      </div>
-    </>
-    /*eslint-enable */
-  );
+  if (props.props.item.type == "raffle") {
+    return (
+      <RaffleMarketplaceModal
+        props={props.props}
+        typeFrontFriendly={typeFrontFriendly}
+        totalPlayers={totalPlayers}
+        wallet={wallet}
+        pricePerTicket={pricePerTicket}
+        totalTicketsPurchased={totalTicketsPurchased}
+        setTicketAmount={setTicketAmount}
+        totalPlayersCount={totalPlayersCount}
+        images_array={images_array}
+        setShowMarketplaceModal={setShowMarketplaceModal}
+      />
+    );
+  }
 }

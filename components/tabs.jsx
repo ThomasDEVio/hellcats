@@ -9,7 +9,7 @@ import WalletTab from "./walletTab.jsx";
 import StakedTab from "./stakedTab.jsx";
 import MarketplaceTab from "./marketplaceTab.jsx";
 import PurchasedTab from "./purchasedTab.jsx";
-
+/* eslint-disable react/no-unstable-nested-components  */
 function Tabs({ router, props }) {
   const Desktop = useMediaQuery({ query: "(min-width: 1000px)" });
   const Mobile = useMediaQuery({ query: "(max-width: 999.9px)" });
@@ -139,12 +139,12 @@ function Tabs({ router, props }) {
             backend_name="marketplace"
             user_friendly_name="MARKETPLACE"
           />
-          {/* <TabHeadLink
+          <TabHeadLink
             type="desktop"
             active={`${isTabPurchased ? "activeTab" : ""}`}
             backend_name="purchased"
             user_friendly_name="PURCHASED ITEMS"
-          /> */}
+          />
         </div>
         <div className={styles.tabBody}>
           {isTabDashboard && <DashboardTab props={props} />}
@@ -253,12 +253,12 @@ function Tabs({ router, props }) {
                 backend_name="marketplace"
                 user_friendly_name="MARKETPLACE"
               />
-              {/* <TabHeadLink
+              <TabHeadLink
                 type="mobile"
                 active={`${isTabPurchased ? "activeTab" : ""}`}
                 backend_name="purchased"
                 user_friendly_name="PURCHASED ITEMS"
-              /> */}
+              />
             </>
           )}
         </div>

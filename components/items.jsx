@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
 import { useEffect, useState, useContext } from "react";
 import { CSSTransitionGroup } from "react-transition-group"; // ES6
 import CountdownTo from "../components/countdown.jsx";

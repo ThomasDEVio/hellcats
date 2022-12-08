@@ -5,6 +5,30 @@ import { LatestItem } from "./LatestItem";
 import { WalletContext } from "./walletContext";
 import { useMediaQuery } from "react-responsive";
 
+
+function RecentPurchases(props) {
+  const latestPurchases = props.latestPurchases;
+  return (
+    <div className="statsboxContainer">
+      {latestPurchases.map((element, index) => {
+        if (element?.title) {
+          let img_name = element?.image.split(",")[0];
+          let ticket_or_tickets = element?.amount > 1 ? "tickets" : "ticket";
+          let subtitle = element.amount + " " + element?.type + " "+ticket_or_tickets;
+          return <LatestItem key={index} img={img_name} title={element.title} subtitle={subtitle} />;
+        }
+      })}
+    </div>
+  );
+}
+function NoRecentPurchases() {
+  return (
+    <div className={styles.noRecentPurchases}>
+      <p>No items to display. Wallet not connected or no purchases.</p>
+    </div>
+  );
+}
+
 export default function DashboardTab(props) {
     const wallet = useContext(WalletContext).account
 
@@ -72,27 +96,6 @@ export default function DashboardTab(props) {
     }
   }, [wallet]);
 
-  function RecentPurchases() {
-    return (
-      <div className="statsboxContainer">
-        {latestPurchases.map((element, index) => {
-          if (element?.title) {
-            let img_name = element?.image.split(",")[0];
-            let ticket_or_tickets = element?.amount > 1 ? "tickets" : "ticket";
-            let subtitle = element.amount + " " + element?.type + " "+ticket_or_tickets;
-            return <LatestItem key={index} img={img_name} title={element.title} subtitle={subtitle} />;
-          }
-        })}
-      </div>
-    );
-  }
-  function NoRecentPurchases() {
-    return (
-      <div className={styles.noRecentPurchases}>
-        <p>No items to display. Wallet not connected or no purchases.</p>
-      </div>
-    );
-  }
   let TMTEarnedDaily = personalStats?.userData?.TMTEarnedDaily === undefined ? "0" : personalStats?.userData?.TMTEarnedDaily;
   let TMTbalance = personalStats?.userData?.TMTbalance === undefined ? "0" : personalStats?.userData?.TMTbalance;
   let totalTMTSpent = personalStats?.userData?.totalTMTSpent === undefined ? "0" : personalStats?.userData?.totalTMTSpent;
@@ -128,7 +131,7 @@ export default function DashboardTab(props) {
       </div>
       <div className={styles.dashboardContainers + " " + styles.latestPurchasesContainer}>
         <h5>LATEST PURCHASED ITEMS</h5>
-        {hasLatestPurchase ? <RecentPurchases /> : <NoRecentPurchases />}
+        {hasLatestPurchase ? <RecentPurchases latestPurchases={latestPurchases}/> : <NoRecentPurchases />}
       </div>
     </div>
   );

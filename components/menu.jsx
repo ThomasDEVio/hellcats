@@ -35,60 +35,24 @@ export function DesktopMenu(props) {
       <div>
         <Link href="/">
           <span className="logo_link_container">
-            <Image
-              priority
-              src={
-                process.env.NEXT_PUBLIC_PREFIX + "/images/v2/hellcats_logo.png"
-              }
-              alt="Hell Cats Logo"
-              width={144}
-              height={62}
-            />
+            <Image priority src={process.env.NEXT_PUBLIC_PREFIX + "/images/v2/hellcats_logo.png"} alt="Hell Cats Logo" width={144} height={62} />
           </span>
         </Link>
       </div>
       <div>
-
         <Link href="/about">
-          <a
-            className={`${
-              router.pathname === "/about" ? "activeMenu" : "notActiveMenu"
-            }`}
-          >
-            ABOUT
-          </a>
+          <a className={`${router.pathname === "/about" ? "activeMenu" : "notActiveMenu"}`}>ABOUT</a>
         </Link>
         <Link href="/staking">
-          <a
-            className={`${
-              router.pathname === "/staking" ? "activeMenu" : "notActiveMenu"
-            }`}
-          >
-            STAKING
-          </a>
+          <a className={`${router.pathname === "/staking" ? "activeMenu" : "notActiveMenu"}`}>STAKING</a>
         </Link>
-        <a
-          className="social_links"
-          target="_blank"
-          rel="noreferrer"
-          href="https://twitter.com/HellCatsNFT"
-        >
+        <a className="social_links" target="_blank" rel="noreferrer" href="https://twitter.com/HellCatsNFT">
           <Image priority alt="Twitter" src={twitter} />
         </a>
-        <a
-          className="social_links"
-          target="_blank"
-          rel="noreferrer"
-          href="https://discord.gg/Gn2K6e2C5b"
-        >
+        <a className="social_links" target="_blank" rel="noreferrer" href="https://discord.gg/Gn2K6e2C5b">
           <Image priority alt="Discord" src={discord} />
         </a>
-        <a
-          className="social_links"
-          target="_blank"
-          rel="noreferrer"
-          href="https://hellcatsnft.medium.com/"
-        >
+        <a className="social_links" target="_blank" rel="noreferrer" href="https://hellcatsnft.medium.com/">
           <Image priority alt="Medium" src={medium} />
         </a>
 
@@ -97,86 +61,11 @@ export function DesktopMenu(props) {
     </div>
   );
 }
+
 export function MobileMenu(props) {
   const [showMenu, setShowMenu] = useState(false);
   const router = useRouter();
   const home = props.home;
-
-  function MobileMenu() {
-    return (
-      <div className="mobile_menu_overlay">
-        <ConnectButton />
-
-        <ul>
-          <li onClick={() => toggleMobileMenu()}>
-            <Link href="/">
-              <h2 className={`${router.pathname === "/" ? "activeMenu" : ""}`}>
-                HOME
-              </h2>
-            </Link>
-          </li>
-          <li onClick={() => toggleMobileMenu()}>
-            <Link href="/about">
-              <h2
-                className={`${
-                  router.pathname === "/about" ? "activeMenu" : ""
-                }`}
-              >
-                ABOUT
-              </h2>
-            </Link>
-          </li>
-          <li onClick={() => toggleMobileMenu()}>
-            <Link href="/staking">
-              <h2
-                className={`${
-                  router.pathname === "/staking" ? "activeMenu" : ""
-                }`}
-              >
-                STAKING
-              </h2>
-            </Link>
-          </li>
-        </ul>
-
-        <div className="mobile_social_menu">
-          <a
-            target="_blank"
-            rel="noreferrer"
-            href="https://twitter.com/HellCatsNFT"
-          >
-            <Image
-              priority
-              width={27}
-              height={22}
-              alt="Twitter"
-              src={twitter}
-            />
-          </a>
-          <a
-            target="_blank"
-            rel="noreferrer"
-            href="https://hellcatsnft.medium.com/"
-          >
-            <Image priority width={27} height={14} alt="Medium" src={medium} />
-          </a>
-          <a
-            target="_blank"
-            rel="noreferrer"
-            href="https://discord.gg/Gn2K6e2C5b"
-          >
-            <Image
-              priority
-              width={27}
-              height={19}
-              alt="Discord"
-              src={discord}
-            />
-          </a>
-        </div>
-      </div>
-    );
-  }
 
   function toggleMobileMenu() {
     if (showMenu) {
@@ -185,61 +74,75 @@ export function MobileMenu(props) {
       setShowMenu(true);
     }
   }
-  function LogoLink() {
-    return (
-      <Link href="/">
-        {home ? (
-          <Image
-            priority
-            src={logo_mobile_homepage}
-            alt="Hell Cats Logo"
-            width={100}
-            height={34}
-          />
-        ) : (
-          <Image
-            priority
-            src={logo_mobile}
-            alt="Hell Cats Logo"
-            width={100}
-            height={34}
-          />
-        )}
-      </Link>
-    );
-  }
-  function Hamburger() {
-    return home ? (
-      <Image
-        priority
-        src={hamburger_homepage}
-        alt="Open Menu"
-        width={26}
-        height={26}
-      />
-    ) : (
-      <Image priority src={hamburger} alt="Open Menu" width={26} height={26} />
-    );
-  }
+
   return (
     <>
-      <div
-        className={`mobile_menu_container container ${
-          showMenu ? "mobileMenuOverlayOpened" : ""
-        } ${home ? "home_menu" : ""}`}
-      >
-        <button onClick={() => toggleMobileMenu()}>
-          {showMenu ? (
-            <Image src={close} alt="Close" width={28} height={28} />
-          ) : (
-            <Hamburger />
-          )}
-        </button>
+      <div className={`mobile_menu_container container ${showMenu ? "mobileMenuOverlayOpened" : ""} ${home ? "home_menu" : ""}`}>
+        <button onClick={() => toggleMobileMenu()}>{showMenu ? <Image src={close} alt="Close" width={28} height={28} /> : <Hamburger />}</button>
 
         {showMenu ? null : <LogoLink />}
       </div>
 
-      {showMenu ? <MobileMenu /> : null}
+      {showMenu ? <MobileMenuChild router={router} toggleMobileMenu={toggleMobileMenu} /> : null}
     </>
+  );
+}
+
+function MobileMenuChild(props) {
+  const { router,toggleMobileMenu } = props;
+  return (
+    <div className="mobile_menu_overlay">
+      <ConnectButton />
+
+      <ul>
+        <li onClick={() => toggleMobileMenu()}>
+          <Link href="/">
+            <h2 className={`${router.pathname === "/" ? "activeMenu" : ""}`}>HOME</h2>
+          </Link>
+        </li>
+        <li onClick={() => toggleMobileMenu()}>
+          <Link href="/about">
+            <h2 className={`${router.pathname === "/about" ? "activeMenu" : ""}`}>ABOUT</h2>
+          </Link>
+        </li>
+        <li onClick={() => toggleMobileMenu()}>
+          <Link href="/staking">
+            <h2 className={`${router.pathname === "/staking" ? "activeMenu" : ""}`}>STAKING</h2>
+          </Link>
+        </li>
+      </ul>
+
+      <div className="mobile_social_menu">
+        <a target="_blank" rel="noreferrer" href="https://twitter.com/HellCatsNFT">
+          <Image priority width={27} height={22} alt="Twitter" src={twitter} />
+        </a>
+        <a target="_blank" rel="noreferrer" href="https://hellcatsnft.medium.com/">
+          <Image priority width={27} height={14} alt="Medium" src={medium} />
+        </a>
+        <a target="_blank" rel="noreferrer" href="https://discord.gg/Gn2K6e2C5b">
+          <Image priority width={27} height={19} alt="Discord" src={discord} />
+        </a>
+      </div>
+    </div>
+  );
+}
+function LogoLink(props) {
+  const home = props.home;
+  return (
+    <Link href="/">
+      {home ? (
+        <Image priority src={logo_mobile_homepage} alt="Hell Cats Logo" width={100} height={34} />
+      ) : (
+        <Image priority src={logo_mobile} alt="Hell Cats Logo" width={100} height={34} />
+      )}
+    </Link>
+  );
+}
+function Hamburger(props) {
+  const home = props.home;
+  return home ? (
+    <Image priority src={hamburger_homepage} alt="Open Menu" width={26} height={26} />
+  ) : (
+    <Image priority src={hamburger} alt="Open Menu" width={26} height={26} />
   );
 }

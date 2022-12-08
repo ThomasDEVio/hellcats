@@ -40,7 +40,7 @@ async function handleBuyTicketsForUser(wallet, amount, title) {
   let pointsToSpend = amount * (await previousValue.price);
 
   if (previousValue.ticket_cap) {
-    let user_current_tickets = parseInt(previousData[wallet]?.amount);
+    let user_current_tickets = parseInt(previousData[wallet]?.amount) || 0;
     if (previousValue.ticket_cap < user_current_tickets + parseInt(amount)) {
       if (previousValue.ticket_cap == user_current_tickets) {
         return { status: "warning", message: "Amount too large, ticket cap reached, you can't buy anymore!" };

@@ -1,8 +1,16 @@
 import { useMediaQuery } from "react-responsive";
 import styles from "../styles/items.module.css";
 
+function ParticipantsList(props) {
+  return (
+    <div>
+      <span>{props.address}</span>
+      <span>{props.tickets}</span>
+    </div>
+  );
+}
 export default function BidHistory(props) {
-  const { totalPlayers,wallet } = props;
+  const { totalPlayers, wallet } = props;
   const Desktop = useMediaQuery({ query: "(min-width: 769px)" });
 
   let arrayPlayers = Object.entries(totalPlayers);
@@ -11,14 +19,6 @@ export default function BidHistory(props) {
   });
   const slicedSortedArr = sortedArr.slice(0, 10);
   const my_tickets = totalPlayers?.[wallet]?.amount;
-  function ParticipantsList(props) {
-    return (
-      <div>
-        <span>{props.address}</span>
-        <span>{props.tickets}</span>
-      </div>
-    );
-  }
   return (
     <>
       {Desktop && totalPlayers?.[wallet]?.amount > 0 && (
