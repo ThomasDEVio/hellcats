@@ -174,7 +174,7 @@ export default function RaffleMarketplaceModal(props) {
                         </b>
                       </h4>
                     </div>
-                    <FullWidthNumberForm />
+                    <FullWidthNumberForm ticket_cap={item.ticket_cap} autoFocus/>
 
                     <button className="red_button">PURCHASE</button>
                   </form>
@@ -202,7 +202,7 @@ export default function RaffleMarketplaceModal(props) {
 
             <h5>Number of tickets</h5>
             <form className={styles.MarketplacePriceBid} onSubmit={handleBuyTickets}>
-              <FullWidthNumberForm />
+              <FullWidthNumberForm ticket_cap={item.ticket_cap}/>
               <button className="red_button">PURCHASE</button>
             </form>
           </>

@@ -1,10 +1,19 @@
 import Image from "next/image";
+// import { useContext } from "react";
+import styles from "../styles/items.module.css";
+import closeImg from "../public/images/close.svg";
+// import { WalletContext } from "./walletContext";
+import handleRaffleBuy from "../lib/handleRaffleBuy";
 
-/* eslint-disable */
 
-
-export default function BuyNowModal(props) {
-    //physical item
+export default function MerchModal(props) {
+  // const wallet = useContext(WalletContext).account
+  const {
+    setShowCheckoutModal,
+    userTotalTMT,
+    UserInputBidAmount
+  } = props;
+    //merch item
     return (
       <div className={styles.checkoutModal}>
         <h2>Checkout</h2>

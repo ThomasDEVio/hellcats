@@ -11,13 +11,13 @@ export function MarketplaceItem(props) {
   const [ShowMarketplaceModal, setShowMarketplaceModal] = useState(false);
   const [ShowCheckoutModal, setShowCheckoutModal] = useState(false);
   // const [ErrorModal, setShowErrorModal] = useState();
-  // const [UserInputBidAmount, setUserInputBidAmount] = useState(undefined);
+  const [UserInputBidAmount, setUserInputBidAmount] = useState(undefined);
   const [ticketAmount, setTicketAmount] = useState();
-  // const [physicalItemSize, setPhysicalItemSize] = useState(undefined);
-  // const [physicalItemQuantity, setPhysicalItemQuantity] = useState(1);
+  const [merchItemSize, setPhysicalItemSize] = useState(undefined);
+  const [merchItemQuantity, setPhysicalItemQuantity] = useState(1);
   const [userTotalTMT, setUserTotalTMT] = useState(0);
 
-    const wallet = useContext(WalletContext).account
+  const wallet = useContext(WalletContext).account;
 
   let item = props.item;
 
@@ -60,11 +60,11 @@ export function MarketplaceItem(props) {
     };
   }, [wallet]);
 
-  // useEffect(() => {
-  //   if (UserInputBidAmount > 0) {
-  //     setShowCheckoutModal(true);
-  //   }
-  // }, [UserInputBidAmount]);
+  useEffect(() => {
+    if (UserInputBidAmount > 0) {
+      setShowCheckoutModal(true);
+    }
+  }, [UserInputBidAmount]);
 
   useEffect(() => {
     if (ticketAmount >= 1) {
@@ -72,22 +72,29 @@ export function MarketplaceItem(props) {
     }
   }, [ticketAmount]);
 
-  // useEffect(() => {
-  //   if (physicalItemQuantity >= 1) {
-  //     setShowCheckoutModal(true);
-  //   }
-  // }, [physicalItemQuantity]);
+  useEffect(() => {
+    if (merchItemQuantity >= 1) {
+      setShowCheckoutModal(true);
+    }
+  }, [merchItemQuantity]);
 
-  let typeFrontFriendly;
+  let typeFrontFriendly,itemsAvailable = 0;
+
   if (item.type === "auction") {
     typeFrontFriendly = "Auction";
   }
-  if (item.type === "buy_now") {
-    typeFrontFriendly = "BUY NOW";
+  if (item.type === "merch") {
+    typeFrontFriendly = "MERCH";
+    let itemsAvailableJson = JSON.parse(item.extra_details);
+    Object.keys(itemsAvailableJson).forEach(function (key) {
+      itemsAvailable += itemsAvailableJson[key].amount;
+    });
   }
   if (item.type === "raffle") {
     typeFrontFriendly = "RAFFLE";
   }
+
+
 
   function marketplaceItemCTA() {
     if (wallet?.length < 42 || !wallet) {
@@ -103,8 +110,6 @@ export function MarketplaceItem(props) {
   }
 
   const { observe, width } = useDimensions();
-
-
   return (
     /*eslint-disable @next/next/no-img-element */
     <>
@@ -114,21 +119,40 @@ export function MarketplaceItem(props) {
             {typeFrontFriendly} - {item.title}
           </h4>
           <span>
-            <picture ref={observe} style={{ display: "flex", alignItems: "center", justifyContent: "center",maxHeight: width || "unset"}}>
-              <img ref={observe} alt="" style={{maxHeight: width || "unset" }} src={`${process.env.NEXT_PUBLIC_PREFIX}/images/marketplace${images_array[0]}`} />
+            <picture ref={observe} style={{ display: "flex", alignItems: "center", justifyContent: "center", maxHeight: width || "unset" }}>
+              <img
+                ref={observe}
+                alt=""
+                style={{ maxHeight: width || "unset" }}
+                src={`${process.env.NEXT_PUBLIC_PREFIX}/images/marketplace${images_array[0]}`}
+              />
             </picture>
           </span>
-          <h5>
-            Ticket price: <b>{pricePerTicket}&nbsp;$TMT </b>
-          </h5>
-          <h5>
-            Number of participants: <b>{totalPlayersCount}</b>
-          </h5>
-          <h5>
-            Time left: <b>{item.winner ? "0" : <CountdownTo finish_time={item.finish_time} />}</b>
-          </h5>
+          {item.type == "raffle" && (
+            <>
+              <h5>
+                Ticket price: <b>{pricePerTicket}&nbsp;$TMT </b>
+              </h5>
+              <h5>
+                Number of participants: <b>{totalPlayersCount}</b>
+              </h5>
+              <h5>
+                Time left: <b>{item.winner ? "0" : <CountdownTo finish_time={item.finish_time} />}</b>
+              </h5>
+            </>
+          )}
+          {(item.type == "auction" || item.type == "merch") && (
+            <>
+              <h5>
+                Price: <b>{item.price}&nbsp;$TMT </b>
+              </h5>
+              <h5>
+                Available: <b>{itemsAvailable}&nbsp;items </b>
+              </h5>
+            </>
+          )}
           {item.type === "auction" && <button onClick={() => marketplaceItemCTA(item.title)}>BID</button>}
-          {item.type === "buy_now" && <button onClick={() => marketplaceItemCTA(item.title)}>BUY NOW</button>}
+          {item.type === "merch" && <button onClick={() => marketplaceItemCTA(item.title)}>BUY NOW</button>}
           {item.type === "raffle" && <button onClick={() => marketplaceItemCTA(item.title)}>{item.winner ? "VIEW" : "PURCHASE"}</button>}
         </div>
       </div>
@@ -150,6 +174,11 @@ export function MarketplaceItem(props) {
             pricePerTicket={pricePerTicket}
             totalPlayersCount={totalPlayersCount}
             totalTicketsPurchased={totalTicketsPurchased}
+            UserInputBidAmount={UserInputBidAmount}
+            setUserInputBidAmount={setUserInputBidAmount}
+            setPhysicalItemQuantity={setPhysicalItemQuantity}
+            setPhysicalItemSize={setPhysicalItemSize}
+            merchItemSize={merchItemSize}
             props={props}
           />
         )}

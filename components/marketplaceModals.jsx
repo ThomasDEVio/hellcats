@@ -1,11 +1,11 @@
 import styles from "../styles/items.module.css";
 
 import AuctionModal from "./auctionModal";
-import PhysicalModal from "./physicalModal";
+import MerchModal from "./merchModal";
 import RaffleModal from "./raffleModal";
 
 import AuctionMarketplaceModal from "./auctionMarketplaceModal";
-import PhysicalMarketplaceModal from "./physicalMarketplaceModal";
+import MerchMarketplaceModal from "./merchMarketplaceModal";
 import RaffleMarketplaceModal from "./raffleMarketplaceModal";
 
 export default function MarketplaceModals(props) {
@@ -34,12 +34,24 @@ function CheckoutModal(props) {
     ticketAmount,
     setTicketAmount,
     userTotalTMTAfterPurchase,
+    UserInputBidAmount,
+    merchItemSize,
+    setPhysicalItemSize,
   } = props.props;
   if (props.props.item.type == "auction") {
     return <AuctionModal props={props.props} setShowCheckoutModal={setShowCheckoutModal} />;
   }
-  if (props.props.item.type == "buy_now") {
-    return <PhysicalModal props={props.props} />;
+  if (props.props.item.type == "merch") {
+    return (
+      <MerchModal
+        props={props.props}
+        setShowCheckoutModal={setShowCheckoutModal}
+        userTotalTMT={userTotalTMT}
+        UserInputBidAmount={UserInputBidAmount}
+        merchItemSize={merchItemSize}
+        setPhysicalItemSize={setPhysicalItemSize}
+      />
+    );
   }
   if (props.props.item.type == "raffle") {
     return (
@@ -69,12 +81,26 @@ function MarketplaceItemOnClick(props) {
     totalTicketsPurchased,
     totalPlayersCount,
     setUserInputBidAmount,
+    merchItemSize,
+    setPhysicalItemSize,
+    setPhysicalItemQuantity
   } = props.props;
   if (props.props.item.type == "auction") {
     return <AuctionMarketplaceModal props={props.props} setUserInputBidAmount={setUserInputBidAmount} />;
   }
-  if (props.props.item.type == "buy_now") {
-    return <PhysicalMarketplaceModal props={props.props} />;
+  if (props.props.item.type == "merch") {
+    return (
+      <MerchMarketplaceModal
+        props={props.props}
+        typeFrontFriendly={typeFrontFriendly}
+        images_array={images_array}
+        wallet={wallet}
+        setShowMarketplaceModal={setShowMarketplaceModal}
+        merchItemSize={merchItemSize}
+        setPhysicalItemSize={setPhysicalItemSize}
+        setPhysicalItemQuantity={setPhysicalItemQuantity}
+      />
+    );
   }
   if (props.props.item.type == "raffle") {
     return (

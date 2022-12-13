@@ -216,9 +216,6 @@ p {
   color: #fff !important;
   text-shadow: 0px 0px 9px black;
 }
-.desktop_menu > div > a:first-of-type {
-  color: #2c363f;
-}
 .logo_link_container {
   cursor: pointer;
   display: block;
@@ -632,7 +629,7 @@ body,
   }
 }
 
-@media screen and (max-width: 768.9px) {
+@media (max-width: 768.9px) {
   .home_menu {
     position: absolute;
     z-index: 999;

@@ -8,14 +8,14 @@ import { useState } from "react";
 // do the low to high/high to low resort function in the front end, no extra api call for that, for filter/text ok do api call
 
 function FilterContainer(props) {
-  let filtersArray = ["Raffle"]; //when adding new items here test search function
+  let filtersArray = ["Raffle","Merch"]; //when adding new items here test search function
   const filterCheckboxes = props.filterCheckboxes;
   return (
     <form onChange={() => filtersChanged(event, props)}>
       {filtersArray.map((filter) => {
         return (
           <label key={filter}>
-            <input type="checkbox" value={filter} defaultChecked={filterCheckboxes.filterCheckboxes?.[filter]} />
+            <input type="checkbox" value={filter.replace(" ","_")} defaultChecked={filterCheckboxes.filterCheckboxes?.[filter.replace(" ","_")]} />
             <span></span>
             {filter}
           </label>

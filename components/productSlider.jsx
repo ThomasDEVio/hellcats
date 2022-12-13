@@ -24,7 +24,7 @@ function ProductsSliderArrow(props) {
     dotsClass: "product-dots",
     infinite: true,
     speed: 700,
-    autoplaySpeed: 3000,
+    autoplaySpeed: 7000,
     nextArrow: <ProductsSliderArrow direction={"right"} />,
     prevArrow: <ProductsSliderArrow direction={"left"} />,
   };

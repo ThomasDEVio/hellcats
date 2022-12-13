@@ -749,7 +749,7 @@ export class TroubleSliderVision extends Component {
           </div>
           <div>
             <EachVision number="02" title="PHYSICAL" src={vision_two}>
-              Beyond the digital realm of the metaverse, the Troublemakers aim to transcend into the physical world. For
+              Beyond the digital realm of the metaverse, the Troublemakers aim to transcend into the merch world. For
               those who’ve spent too much time in the metaverse, we refer to this meatspace as ‘IRL’.
               <br />
               With creativity and collaboration, we want to connect our community and its brand with the real world
