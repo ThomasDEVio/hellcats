@@ -12,9 +12,15 @@ function RecentPurchases(props) {
     <div className="statsboxContainer">
       {latestPurchases.map((element, index) => {
         if (element?.title) {
+          let userFriendlyItemName;
           let img_name = element?.image.split(",")[0];
-          let ticket_or_tickets = element?.amount > 1 ? "tickets" : "ticket";
-          let subtitle = element.amount + " " + element?.type + " "+ticket_or_tickets;
+          if(element?.type === "raffle"){
+            userFriendlyItemName = element?.amount > 1 ? "tickets" : "ticket";
+          }
+          if(element?.type === "merch"){
+            userFriendlyItemName = element?.amount > 1 ? "items" : "item";
+          }
+          let subtitle = element.amount + " " + element?.type + " "+userFriendlyItemName;
           return <LatestItem key={index} img={img_name} title={element.title} subtitle={subtitle} />;
         }
       })}

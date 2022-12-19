@@ -5,6 +5,7 @@ export default async function handle(req, res) {
     //get all from marketplace
     let products = await prisma.marketplace.findMany({
       where: {
+        type: "raffle",
         winner: "",
       },
       orderBy: [

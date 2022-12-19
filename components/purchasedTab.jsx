@@ -3,10 +3,10 @@ import SearchFormStaking from "./SearchFormStaking.jsx";
 import { WalletContext } from "./walletContext";
 import styles from "../styles/marketplace.module.css";
 import { useSearchDebounce } from "./useSearchDebounce.js";
-import {useState, useEffect, useContext} from "react";
+import { useState, useEffect, useContext } from "react";
 
 export default function MarketplaceTab() {
-  const [lowOrHighFirst, setLowOrHighFirst] = useState("high");
+  const [lowOrHighFirst, setLowOrHighFirst] = useState("newest");
   const [search, setSearch] = useSearchDebounce();
   const [filterCheckboxes, setFilterCheckboxes] = useState({});
   const [marketplaceItems, setMarketplaceItems] = useState({});
@@ -33,12 +33,14 @@ export default function MarketplaceTab() {
       .then((data) => {
         setMarketplaceItems(data.response);
       });
-  }, [filterCheckboxes,lowOrHighFirst,search, wallet]);
-  useEffect(()=>{
-    console.log(marketplaceItemsCounter)
-    console.log(typeof marketplaceItemsCounter)
-    console.log(marketplaceItemsCounter.length)
-  },[marketplaceItemsCounter])
+  }, [filterCheckboxes, lowOrHighFirst, search, wallet]);
+
+  // useEffect(()=>{
+  //   console.log(marketplaceItemsCounter)
+  //   console.log(typeof marketplaceItemsCounter)
+  //   console.log(marketplaceItemsCounter.length)
+  // },[marketplaceItemsCounter])
+
   useEffect(() => {
     if (wallet == undefined) return;
     if (marketplaceItems?.length > 0) {
@@ -62,7 +64,7 @@ export default function MarketplaceTab() {
       console.log(marketplaceItems);
     }
   }, [marketplaceItems, wallet]);
-  
+
   return (
     <div>
       <SearchFormStaking
@@ -75,19 +77,25 @@ export default function MarketplaceTab() {
       <div className={styles.marketPlaceStatsbox + " statsboxContainer statsboxContainerScrollable"}>
         {marketplaceItemsCounter?.length > 0 ? (
           marketplaceItemsCounter.map((item, index) => {
-            
             let final_item = item[1].item;
             let name = final_item.title;
             let images_array = final_item?.image?.split(",");
             let itemamount = 1;
-            marketplaceItemsCounter.forEach(element => {
-              if(element[0] == name){
+            marketplaceItemsCounter.forEach((element) => {
+              if (element[0] == name) {
                 itemamount = element[1].amount;
               }
             });
-
+            let userFriendlyItemName;
+            if(final_item?.type === "raffle"){
+              userFriendlyItemName = itemamount > 1 ? "tickets" : "ticket";
+            }
+            if(final_item?.type === "merch"){
+              userFriendlyItemName = itemamount > 1 ? "items" : "item";
+            }
+            let subtitle = "amount: " + itemamount + " " + final_item.type + " "+userFriendlyItemName;
             return (
-              <LatestItem key={index} img={images_array[0]} title={final_item.title} subtitle={"amount: " + itemamount + " " + final_item.type} />
+              <LatestItem key={index} img={images_array[0]} title={final_item.title} subtitle={subtitle} />
             );
           })
         ) : (

@@ -13,11 +13,17 @@ export function MarketplaceItem(props) {
   // const [ErrorModal, setShowErrorModal] = useState();
   const [UserInputBidAmount, setUserInputBidAmount] = useState(undefined);
   const [ticketAmount, setTicketAmount] = useState();
-  const [merchItemSize, setPhysicalItemSize] = useState(undefined);
-  const [merchItemQuantity, setPhysicalItemQuantity] = useState(1);
+  const [merchItemSize, setMerchItemSize] = useState(undefined);
+  const [merchItemQuantity, setMerchItemQuantity] = useState(1);
   const [userTotalTMT, setUserTotalTMT] = useState(0);
+  const [wallet, setWallet] = useState();
+  const walletTemp = useContext(WalletContext).account;
 
-  const wallet = useContext(WalletContext).account;
+  useEffect(() => {
+    if (walletTemp) {
+      setWallet(walletTemp);
+    }
+  }, [walletTemp]);
 
   let item = props.item;
 
@@ -47,7 +53,7 @@ export function MarketplaceItem(props) {
       const getPersonalStats = async () => {
         const response = await fetch(`${process.env.NEXT_PUBLIC_PREFIX}/api/getPersonalStats?wallet=${wallet}&onlyBalance=true`, { signal });
         const data = await response.json();
-        if (data > 0) {
+        if (data >= 0) {
           setUserTotalTMT(data);
         }
       };
@@ -78,14 +84,23 @@ export function MarketplaceItem(props) {
     }
   }, [merchItemQuantity]);
 
-  let typeFrontFriendly,itemsAvailable = 0;
+  let typeFrontFriendly,
+    itemsAvailable = 0;
 
   if (item.type === "auction") {
     typeFrontFriendly = "Auction";
   }
   if (item.type === "merch") {
     typeFrontFriendly = "MERCH";
-    let itemsAvailableJson = JSON.parse(item.extra_details);
+    let itemsAvailableJson;
+    try {
+      itemsAvailableJson = JSON.parse(item.extra_details);
+    } catch (error) {
+      console.log(item.title);
+      console.log(item.extra_details)
+      console.log(error)
+      return;
+    }
     Object.keys(itemsAvailableJson).forEach(function (key) {
       itemsAvailable += itemsAvailableJson[key].amount;
     });
@@ -93,8 +108,6 @@ export function MarketplaceItem(props) {
   if (item.type === "raffle") {
     typeFrontFriendly = "RAFFLE";
   }
-
-
 
   function marketplaceItemCTA() {
     if (wallet?.length < 42 || !wallet) {
@@ -176,8 +189,9 @@ export function MarketplaceItem(props) {
             totalTicketsPurchased={totalTicketsPurchased}
             UserInputBidAmount={UserInputBidAmount}
             setUserInputBidAmount={setUserInputBidAmount}
-            setPhysicalItemQuantity={setPhysicalItemQuantity}
-            setPhysicalItemSize={setPhysicalItemSize}
+            setMerchItemQuantity={setMerchItemQuantity}
+            merchItemQuantity={merchItemQuantity}
+            setMerchItemSize={setMerchItemSize}
             merchItemSize={merchItemSize}
             props={props}
           />

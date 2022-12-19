@@ -143,7 +143,7 @@ h4.latestItemTitle {
   display: flex;
   justify-content: space-between;
   margin-bottom: 10px;
-  max-height: 90vh;
+  max-height: 100vh;
   overflow-y: auto;
   max-width: 95vw;
 }
@@ -249,6 +249,7 @@ h4.latestItemTitle {
   text-align: left;
   margin-top: 0;
   margin-bottom: 3%;
+  white-space: pre-line;
 }
 
 .raffleEnded > div {
@@ -318,7 +319,7 @@ h4.latestItemTitle {
   text-align: center;
   position: relative;
   padding: 0 25px 30px;
-  max-height: 100vh;
+  max-height: 90vh;
   overflow-y: auto;
 }
 .checkoutModal > .stakeCloseBtn {
@@ -369,6 +370,7 @@ h4.latestItemTitle {
   border-color: #c6061e;
   -webkit-appearance: none;
   appearance: none;
+  border-radius: 2px;
 }
 .sizeAndQuantity select option {
   padding: 10px;
@@ -376,7 +378,7 @@ h4.latestItemTitle {
 .sizeAndQuantity select + div {
   width: 30%;
   margin-left: 10px;
-  height: 100%;
+  /* height: 100%; */
 }
 .sizeAndQuantity .halfWidthNumber {
   padding: 0 10px;
@@ -409,12 +411,12 @@ h4.latestItemTitle {
   padding: 0;
 }
 
-.MarketplaceFiftyFifty .MarketplaceModalRightSectionLeft{
+.MarketplaceFiftyFifty .MarketplaceModalRightSectionLeft {
   width: 100%;
 }
-.fullWidthNumber button:first-of-type{
+.fullWidthNumber button:first-of-type {
   position: relative;
-  top: -4px;
+  top: -2px;
 }
 .fullWidthNumber input {
   appearance: none;
@@ -426,6 +428,134 @@ h4.latestItemTitle {
   -webkit-appearance: none;
   appearance: none;
   margin: 0;
+}
+
+.shippingModal {
+  position: relative;
+  background-color: #eae6e2;
+  padding: 30px;
+  max-width: 100%;
+  overflow: auto;
+  max-height: 100vh;
+}
+.shippingModal > button {
+  top: 15px;
+  right: 10px;
+}
+.shippingModal h4 {
+  font-style: normal;
+  font-size: 16px !important;
+  line-height: 23px;
+  color: #2c363f;
+}
+.shippingModal h2 {
+  text-align: center;
+  color: #c6061e;
+  margin-top: 0;
+}
+.shippingModal .shippingModalOuterContainer {
+  display: flex;
+  align-items: stretch;
+}
+
+.shippingModal .shippingModalOuterContainer h5 {
+  margin-top: 20px;
+  padding: 5px;
+}
+.shippingModal .shippingModalOuterContainer > div {
+  width: 50%;
+}
+.shippingModal .shippingModalOuterContainer > div:last-of-type {
+  padding: 0;
+  box-shadow: 0px 0px 3px 1px rgba(0, 0, 0, 0.25);
+  border-radius: 5px;
+  margin-left: 50px;
+  display: flex;
+  align-items: center;
+  background-color: #fff;
+  box-shadow: 0px 0px 5px 1px rgb(0 0 0 / 25%);
+}
+.shippingModal .shippingModalOuterContainer > div:last-of-type div {
+  border: none;
+  width: 100%;
+  box-shadow: none;
+  background-color: transparent;
+}
+
+.shippingModal .shippingModalOuterContainer > div:last-of-type div span:last-of-type {
+  margin-bottom: 0;
+}
+
+.shippingModal .shippingModalOuterContainer div > h3 {
+  color: #c6061e;
+  margin-top: 0;
+  font-size: 1rem;
+}
+.shippingModal .shippingModalOuterContainer form {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  /* height: 100%; */
+  margin-left: -5px;
+}
+.shippingModal .shippingModalOuterContainer form select {
+  width: 100%;
+  padding: 5px 5px 5px 0;
+  border: none;
+  background-color: #fff;
+  margin-top: 5px;
+  appearance: none;
+}
+.shippingModal .shippingModalOuterContainer form > div {
+  display: flex;
+}
+.shippingModal .shippingModalOuterContainer form > div > div {
+  padding: 5px;
+}
+.shippingModal .shippingModalOuterContainer form > div > div > div {
+  padding: 8px 15px;
+  display: flex;
+  flex-direction: column;
+}
+.shippingModal .shippingModalOuterContainer form .oneInputContainer > div {
+  width: 100%;
+}
+.shippingModal .shippingModalOuterContainer form .dualInputContainer > div {
+  width: 50%;
+}
+.shippingModal .shippingModalOuterContainer form .trioInputContainer > div {
+  width: 33.33%;
+}
+.shippingModal .shippingModalOuterContainer form .inputContainer {
+  background-color: #fff;
+  border: 1px solid #ffffff;
+  mix-blend-mode: normal;
+  box-shadow: 0px 0px 3px 1px rgba(0, 0, 0, 0.25);
+  border-radius: 5px;
+  overflow: hidden;
+  border-radius: 5px;
+}
+.shippingModal .shippingModalOuterContainer form .inputContainer input {
+  max-width: 100%;
+  color: #2c363f;
+  border: none;
+  padding: 5px 5px 5px 0;
+  background-color: #fff!important;
+}
+
+.shippingModal .shippingModalOuterContainer form .inputContainer input:focus {
+  outline: none;
+}
+.shippingModal .shippingModalOuterContainer form .inputContainer input:-webkit-autofill,
+.shippingModal .shippingModalOuterContainer form .inputContainer input:-webkit-autofill:hover, 
+.shippingModal .shippingModalOuterContainer form .inputContainer input:-webkit-autofill:focus, 
+.shippingModal .shippingModalOuterContainer form .inputContainer input:-webkit-autofill:active{
+    -webkit-box-shadow: 0 0 0 30px white inset !important;
+}
+.shippingModal .shippingModalOuterContainer form .inputContainer label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-bottom: 0;
 }
 
 /* Firefox */
@@ -483,6 +613,9 @@ input.fullWidthNumber[type="number"] {
   }
 }
 @media (max-width: 1440px) {
+  .shippingModalOuterContainer{
+    zoom: 0.9;
+  }
   .MarketplaceModalRight {
     zoom: 0.8;
   }
@@ -496,6 +629,9 @@ input.fullWidthNumber[type="number"] {
   .latestItemContainer {
     max-width: 33%;
   }
+  .shippingModalOuterContainer{
+    zoom: 0.8;
+  }
   .MarketplaceModalRight {
     zoom: 0.7;
   }
@@ -503,6 +639,9 @@ input.fullWidthNumber[type="number"] {
 @media (max-width: 1111px) {
   .latestItemContainer {
     max-width: 50%;
+  }
+  .shippingModalOuterContainer{
+    zoom: 0.75;
   }
   .MarketplaceModalRight {
     zoom: 0.65;
@@ -516,8 +655,29 @@ input.fullWidthNumber[type="number"] {
   .MarketplaceModalRight {
     zoom: 0.5;
   }
+  .stakeModal .MarketplaceModalRight {
+    zoom: 0.7;
+  }
 }
 @media (max-width: 768.9px) {
+  .shippingModal h2 {
+    color: #2c363f;
+  }
+
+  .shippingModal .shippingModalOuterContainer h5 {
+    margin-bottom: 15px;
+    margin-top: 10px;
+  }
+  .shippingModal h3 {
+    text-align: center;
+  }
+  .shippingModal .shippingModalOuterContainer {
+    flex-direction: column;
+  }
+  .shippingModal .shippingModalOuterContainer > div {
+    width: 100%;
+    margin: auto !important;
+  }
   .walletItem,
   .stakedItem {
     max-width: 50%;
@@ -540,6 +700,23 @@ input.fullWidthNumber[type="number"] {
 }
 
 @media (max-width: 500px) {
+  .shippingModal {
+    height: 100vh;
+    overflow: auto;
+    position: fixed;
+    width: 100vw;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    padding-top: 250px;
+    z-index: 999;
+  }
+  .shippingModal .shippingModalOuterContainer form > div {
+    flex-direction: column;
+  }
+  .shippingModal .shippingModalOuterContainer form > div > div {
+    width: 100% !important;
+  }
   .walletItem button,
   .stakedItem button {
     font-size: 0.6rem;
@@ -589,13 +766,15 @@ input.fullWidthNumber[type="number"] {
     background-color: #fff;
     padding-top: 50px;
     max-width: 100%;
-    max-height: 100vh;
+    height: 100vh;
+    padding-bottom: 50px;
+    overflow: auto;
   }
   .MarketplaceModal input {
     max-width: 30px;
     width: 30px;
   }
-  .sizeAndQuantity button{
+  .sizeAndQuantity button {
     width: 25px;
     display: inline-block;
     min-width: 20px;
@@ -670,6 +849,7 @@ input.fullWidthNumber[type="number"] {
   .stakingModalDescription p {
     text-align: left;
     margin-top: 0;
+    white-space: pre-wrap;
   }
   .stakingModalDescription h5 {
     text-transform: uppercase;

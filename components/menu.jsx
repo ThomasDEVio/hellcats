@@ -15,7 +15,7 @@ import close from "../public/images/close.svg";
 
 export default function Menu(props) {
   const Mobile = useMediaQuery({ query: "(max-width: 768.9px)" });
-  const Desktop = useMediaQuery({ query: "(min-width: 769.9px)" });
+  const Desktop = useMediaQuery({ query: "(min-width: 769px)" });
   const home = props.home;
 
   return (
@@ -78,18 +78,26 @@ export function MobileMenu(props) {
   return (
     <>
       <div className={`mobile_menu_container container ${showMenu ? "mobileMenuOverlayOpened" : ""} ${home ? "home_menu" : ""}`}>
-        <button onClick={() => toggleMobileMenu()}>{showMenu ? <Image src={close} alt="Close" width={28} height={28} /> : <Hamburger />}</button>
+        <button onClick={() => toggleMobileMenu()}>
+          {showMenu ? <Image src={close} alt="Close" width={28} height={28} /> : <Hamburger home={home} />}
+        </button>
 
-        {showMenu ? null : <LogoLink />}
+        {showMenu ? null : <LogoLink home={home} />}
       </div>
 
-      {showMenu ? <MobileMenuChild router={router} toggleMobileMenu={toggleMobileMenu} /> : null}
+      {showMenu ? (
+        <MobileMenuChild props={props} router={router} toggleMobileMenu={toggleMobileMenu} />
+      ) : (
+        <div style={{ display: "none" }}>
+          <ConnectButton />
+        </div>
+      )}
     </>
   );
 }
 
 function MobileMenuChild(props) {
-  const { router,toggleMobileMenu } = props;
+  const { router, toggleMobileMenu } = props;
   return (
     <div className="mobile_menu_overlay">
       <ConnectButton />
@@ -131,9 +139,14 @@ function LogoLink(props) {
   return (
     <Link href="/">
       {home ? (
-        <Image priority src={logo_mobile_homepage} alt="Hell Cats Logo" width={100} height={34} />
+        <>
+          {" "}
+          <Image priority src={logo_mobile_homepage} alt="Hell Cats Logo" width={100} height={34} />
+        </>
       ) : (
-        <Image priority src={logo_mobile} alt="Hell Cats Logo" width={100} height={34} />
+        <>
+          <Image priority src={logo_mobile} alt="Hell Cats Logo" width={100} height={34} />
+        </>
       )}
     </Link>
   );

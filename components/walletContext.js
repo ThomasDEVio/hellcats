@@ -10,9 +10,10 @@ export const WalletContext = React.createContext({
 
 export const WalletContextProvider = (props) => {
   useEffect(() => {
-    if(window.ethereum !== undefined && state.account !== "disconnected" && WalletFromCookie !== "disconnected" ){//&& WalletFromCookie !== "disconnected" test if disconnect works
-        window.ethereum
-        .request({ method: 'eth_accounts' })
+    if (window.ethereum !== undefined && state.account !== "disconnected" && WalletFromCookie !== "disconnected") {
+      //&& WalletFromCookie !== "disconnected" test if disconnect works
+      window.ethereum
+        .request({ method: "eth_accounts" })
         .then((accounts) => {
           let account = accounts[0].toLowerCase();
           let accountSavedInCookie = getCookie(account);
@@ -23,22 +24,23 @@ export const WalletContextProvider = (props) => {
             .then((res) => res.json())
             .then(async (result) => {
               if (result.verified === account) {
-                setState({...state, account: account})
+                setState({ ...state, account: account });
               } else {
                 console.log("Accounts do not match, deleting cookie & trying again " + account + " " + result.verified);
                 deleteCookie(account);
                 return;
               }
             });
-          })
+        })
         .catch((error) => {
-            console.error(
+          console.error(
             `Error fetching accounts: ${error.message}.
             Code: ${error.code}. Data: ${error.data}`
-            );
+          );
         });
     }
-}, [setState,state]);
+
+  }, [setState, state]);
   const setAccount = (account) => {
     setState({ ...state, account: account });
   };
@@ -53,10 +55,10 @@ export const WalletContextProvider = (props) => {
   useEffect(() => {
     if (state.account) {
       console.log("this is the new account: " + state.account);
-      setCookie('wallet', state.account);
+      setCookie("wallet", state.account);
     }
-    if(state.account === "disconnected"){
-      setCookie("wallet", 'disconnected');
+    if (state.account === "disconnected") {
+      setCookie("wallet", "disconnected");
     }
   }, [state]);
 

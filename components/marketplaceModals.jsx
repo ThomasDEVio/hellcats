@@ -34,9 +34,9 @@ function CheckoutModal(props) {
     ticketAmount,
     setTicketAmount,
     userTotalTMTAfterPurchase,
-    UserInputBidAmount,
+    // UserInputBidAmount,
+    merchItemQuantity,
     merchItemSize,
-    setPhysicalItemSize,
   } = props.props;
   if (props.props.item.type == "auction") {
     return <AuctionModal props={props.props} setShowCheckoutModal={setShowCheckoutModal} />;
@@ -47,9 +47,8 @@ function CheckoutModal(props) {
         props={props.props}
         setShowCheckoutModal={setShowCheckoutModal}
         userTotalTMT={userTotalTMT}
-        UserInputBidAmount={UserInputBidAmount}
+        merchItemQuantity={merchItemQuantity}
         merchItemSize={merchItemSize}
-        setPhysicalItemSize={setPhysicalItemSize}
       />
     );
   }
@@ -82,8 +81,10 @@ function MarketplaceItemOnClick(props) {
     totalPlayersCount,
     setUserInputBidAmount,
     merchItemSize,
-    setPhysicalItemSize,
-    setPhysicalItemQuantity
+    setMerchItemSize,
+    setShowCheckoutModal,
+    merchItemQuantity,
+    setMerchItemQuantity
   } = props.props;
   if (props.props.item.type == "auction") {
     return <AuctionMarketplaceModal props={props.props} setUserInputBidAmount={setUserInputBidAmount} />;
@@ -97,8 +98,10 @@ function MarketplaceItemOnClick(props) {
         wallet={wallet}
         setShowMarketplaceModal={setShowMarketplaceModal}
         merchItemSize={merchItemSize}
-        setPhysicalItemSize={setPhysicalItemSize}
-        setPhysicalItemQuantity={setPhysicalItemQuantity}
+        merchItemQuantity={merchItemQuantity}
+        setMerchItemSize={setMerchItemSize}
+        setMerchItemQuantity={setMerchItemQuantity}
+        setShowCheckoutModal={setShowCheckoutModal}
       />
     );
   }
