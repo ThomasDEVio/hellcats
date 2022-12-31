@@ -47,7 +47,7 @@ export default function RaffleMarketplaceModal(props) {
 
   function handleBuyTickets(event) {
     event.preventDefault();
-    setTicketAmount(event.target.ticket_amount.value);
+    setTicketAmount(event.target.item_amount.value);
   }
 
   return (

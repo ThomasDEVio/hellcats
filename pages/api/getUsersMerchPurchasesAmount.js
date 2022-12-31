@@ -3,7 +3,6 @@ import prisma from "../../components/prisma";
 export default async function handle(req, res) {
   if (req.method === "POST") {
     const { wallet } = req.body;
-    console.log( req.body)
     const merchPurchased = await prisma.purchases.findMany({
       where: {
         owner: wallet,

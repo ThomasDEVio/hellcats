@@ -42,7 +42,7 @@ export default function FulLWidthNumberForm(props) {
             type="number"
             autoFocus={autoFocus}
             onChange={(e) => setCount(parseInt(e.target.value))}
-            name="ticket_amount"
+            name="item_amount"
             min="1"
             max={ticket_cap}
             defaultValue={count}
@@ -53,7 +53,7 @@ export default function FulLWidthNumberForm(props) {
             type="number"
             autoFocus={autoFocus}
             onChange={(e) => setCount(parseInt(e.target.value))}
-            name="ticket_amount"
+            name="item_amount"
             min="1"
             defaultValue={count}
             required

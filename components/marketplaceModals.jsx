@@ -34,7 +34,6 @@ function CheckoutModal(props) {
     ticketAmount,
     setTicketAmount,
     userTotalTMTAfterPurchase,
-    // UserInputBidAmount,
     merchItemQuantity,
     merchItemSize,
   } = props.props;

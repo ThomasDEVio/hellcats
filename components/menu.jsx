@@ -1,9 +1,10 @@
 import Image from "next/future/image";
 import { useState } from "react";
 import Link from "next/link";
-import twitter from "../public/images/twitter.svg"; // ES6
-import medium from "../public/images/medium.svg"; // ES6
+import twitter from "../public/images/twitter.svg";
 import discord from "../public/images/discord.svg";
+import medium from "../public/images/medium.svg";
+import cart from "../public/images/cart.svg";
 import { useMediaQuery } from "react-responsive";
 import { useRouter } from "next/router";
 import ConnectButton from "/components/connect_button.js";
@@ -12,16 +13,22 @@ import hamburger_homepage from "../public/images/v2/hamburger_homepage.png";
 import logo_mobile_homepage from "../public/images/v2/logo_mobile_homepage.png";
 import logo_mobile from "../public/images/v2/logo_mobile.png";
 import close from "../public/images/close.svg";
+import CartOverlay from "./CartOverlay.jsx";
+import { CSSTransitionGroup } from "react-transition-group";
 
 export default function Menu(props) {
   const Mobile = useMediaQuery({ query: "(max-width: 768.9px)" });
   const Desktop = useMediaQuery({ query: "(min-width: 769px)" });
   const home = props.home;
+  const [cartVisible, setCartVisible] = useState(false);
 
   return (
     <>
-      {Mobile && <MobileMenu home={home} />}
-      {Desktop && <DesktopMenu home={home} />}
+      {Mobile && <MobileMenu home={home} setCartVisible={setCartVisible} />}
+      {Desktop && <DesktopMenu home={home} setCartVisible={setCartVisible} />}
+      <CSSTransitionGroup transitionName="animationRight" transitionEnterTimeout={300} transitionLeaveTimeout={300}>
+        {cartVisible && <CartOverlay setCartVisible={setCartVisible} />}
+      </CSSTransitionGroup>
     </>
   );
 }
@@ -29,6 +36,7 @@ export default function Menu(props) {
 export function DesktopMenu(props) {
   const router = useRouter();
   const home = props.home;
+  const { setCartVisible } = props;
 
   return (
     <div className={home ? "desktop_menu home_menu" : "desktop_menu"}>
@@ -55,6 +63,7 @@ export function DesktopMenu(props) {
         <a className="social_links" target="_blank" rel="noreferrer" href="https://hellcatsnft.medium.com/">
           <Image priority alt="Medium" src={medium} />
         </a>
+        <CartButton setCartVisible={setCartVisible} />
 
         <ConnectButton />
       </div>
@@ -114,6 +123,11 @@ function MobileMenuChild(props) {
           </Link>
         </li>
         <li onClick={() => toggleMobileMenu()}>
+          <Link href="/cart">
+            <h2 className={`${router.pathname === "/cart" ? "activeMenu" : ""}`}>CART</h2>
+          </Link>
+        </li>
+        <li onClick={() => toggleMobileMenu()}>
           <Link href="/staking">
             <h2 className={`${router.pathname === "/staking" ? "activeMenu" : ""}`}>STAKING</h2>
           </Link>
@@ -157,5 +171,22 @@ function Hamburger(props) {
     <Image priority src={hamburger_homepage} alt="Open Menu" width={26} height={26} />
   ) : (
     <Image priority src={hamburger} alt="Open Menu" width={26} height={26} />
+  );
+}
+function CartButton(props) {
+  const { setCartVisible, text } = props;
+  return (
+    <a
+      className={text ? "cart_link_text" : "cart_link_icon"}
+      target="_blank"
+      rel="noreferrer"
+      href="#"
+      onClick={(e) => {
+        e.preventDefault();
+        setCartVisible((prevCheck) => !prevCheck);
+      }}
+    >
+      {text ? <span>{text}</span> : <Image priority alt="Cart" src={cart} />}
+    </a>
   );
 }

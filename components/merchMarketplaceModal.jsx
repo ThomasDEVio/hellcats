@@ -8,6 +8,12 @@ import { useMediaQuery } from "react-responsive";
 import closeLeft_arrow from "../public/images/staking/closeLeft_arrow.png";
 import SelectSize  from "./SelectSize";
 
+
+import { useDispatch } from 'react-redux';
+import { addToCart } from '../redux/slices/cartSlice';
+
+
+
 export default function MerchMarketplaceModal(props) {
   const [totalSupplyPhysicalItem, settotalSupplyPhysicalItem] = useState(0);
   const { setShowMarketplaceModal, merchItemSize, setMerchItemSize, images_array, setMerchItemQuantity,setShowCheckoutModal } = props;
@@ -16,17 +22,33 @@ export default function MerchMarketplaceModal(props) {
   const Mobile = useMediaQuery({ query: "(max-width: 768.9px)" });
   let formattedDescription = item.description;
   let itemsLeftUserCanBuy = item.ticket_cap//get this dynamically from api based on how many they have bought
+ 
+ 
+  const dispatch = useDispatch();
 
+  
   function handlePhysicalItemBuy(event) {
+    //////////////////////////////////////////////////////////////
+    let product = {test:'test'}
+    let options = {options:'options'}
+    dispatch(addToCart({product,options}))
+
+
     event.preventDefault();
-    let itemQuantity = event.target.ticket_amount.value;
+    let itemQuantity = event.target.item_amount.value;
     let parsed_Details = JSON.parse(item.extra_details);
     if(itemQuantity > parsed_Details[merchItemSize].amount){
       alert('Not enough items left in stock, please adjust!')
       return
     }
-    setMerchItemQuantity(itemQuantity);
-    setShowCheckoutModal(true)
+    console.log('item_amount', event.target.item_amount.value)
+    console.log('size', event.target.item_size.value)
+    console.log(item)
+
+
+    setShowMarketplaceModal(false);
+    // setMerchItemQuantity(itemQuantity);
+    // setShowCheckoutModal(false)
   }
 
   useEffect(() => {

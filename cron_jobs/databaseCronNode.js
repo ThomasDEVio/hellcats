@@ -227,7 +227,7 @@ async function getAllMetadataFromACollectionSequentially(address, start, end) {
       let full_response = await getNftMetadata(address, i);
       let data_response = full_response.data;
       let parsed_Metadata = JSON.parse(data_response?.metadata);
-      console.log(`${data_response.name} token_id ${i} metadata received! Internal metadata name: ${parsed_Metadata.name}`)
+      // console.log(`${data_response.name} token_id ${i} metadata received! Internal metadata name: ${parsed_Metadata.name}`)
       addToDatabase(address, data_response, parsed_Metadata);
     } catch (error) {
       await sleep(3000);
@@ -370,7 +370,7 @@ async function updateNFTinDatabase(which_collection, data_response, parsed_Metad
             data: { current_balance: { decrement: nft.points } },
           });
           if (decrementUser) {
-            console.log("decremented user balance from: ", from, " by: ", nft.points, " points for NFT: ", nft.token_id);
+            console.log("updateNFT decremented user balance from: ", from, " by: ", nft.points, " points for NFT: ", nft.token_id);
           } else {
             console.log("error decrementing user balance");
           }
@@ -434,7 +434,7 @@ async function checkListedNFTs() {
         });
 
         if (decrementUser) {
-          console.log("decremented user balance from: ", nft[0].owner, " by: ", nft[0].points);
+          console.log("checkListed decremented user balance for",nft[0].name," from: ", nft[0].owner, " by: ", nft[0].points);
         } else {
           console.log("error decrementing user balance");
         }
@@ -443,7 +443,7 @@ async function checkListedNFTs() {
       }
       let update = await prisma[which_collection].update({
         where: { token_id: nft[0].token_id },
-        data: { staked: false, date_staked: "" }, // points: 0
+        data: { staked: false, date_staked: "",points: 0 },
       });
 
       if (update) {
@@ -529,6 +529,6 @@ cron.schedule("30 */4 * * *", () => {
   startHellsSmallRefresh();
 });
 
-console.log("databaseCronNode.js V13 has started! ");
+console.log("databaseCronNode.js V2022 has started! ");
 
 startHellsRefresh();

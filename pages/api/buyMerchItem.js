@@ -53,7 +53,7 @@ async function handleBuyMerchForUser(wallet, userFormData, props, transactionHas
     ssl: true,
   });
 
-  if (props.props?.wallet !== wallet) {
+  if (props.props?.wallet.toLowerCase() !== wallet.toLowerCase()) {
     return { purchase_status: "error", response: "Wallets don't match!" };
   }
   if (status === "confirmed") {
@@ -95,9 +95,14 @@ async function handleBuyMerchForUser(wallet, userFormData, props, transactionHas
   const merchPurchased = await prisma.purchases.findMany({
     where: {
       owner: wallet,
+      type: "merch",
     },
   });
-  const merchPurchasedCount = merchPurchased.length;
+  //foreach purchase found, add their amounts to merchPurchasedCount
+  let merchPurchasedCount = 0;
+  merchPurchased.forEach((purchase) => {
+    merchPurchasedCount += parseInt(purchase.amount);
+  });
   if (merchPurchasedCount + amount > howManyItemsCanUserBuy) {
     console.log("Refund user because he has already bought " + howManyItemsCanUserBuy + " items!", wallet, merchPurchasedCount, amount);
     return {
@@ -192,11 +197,11 @@ async function handleBuyMerchForUser(wallet, userFormData, props, transactionHas
     message_text += "Zip code: " + userFormData.zip_code + "\r\n";
     message_text += "Region: " + userFormData.region + "\r\n";
     message_text += "Transaction hash, please check: https://polygonscan.com/tx/" + transactionHash + "\r\n";
-
+    let receiverEmail = process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development" ? process.env.development_orders_email : process.env.production_orders_email;
     try {
       await client.sendAsync({
         from: process.env.mail,
-        to: process.env.orders_email,
+        to: receiverEmail,
         subject: "New order - HellCats Merch store",
         text: message_text,
       });

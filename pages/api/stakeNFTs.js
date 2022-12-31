@@ -49,9 +49,15 @@ export default async function handle(req, res) {
   }
 
   async function stakeIndividualNFT(which_collection, nft_metadata_number, wallet) {
-    let nft = await prisma[which_collection].findMany({
-      where: { nft_metadata_number },
-    });
+    let nft;
+    try {
+      nft = await prisma[which_collection].findMany({
+        where: { nft_metadata_number },
+      });
+    } catch (error) {
+      console.log('Error on staking NFTS ',which_collection, nft_metadata_number, wallet)
+      console.log(error)
+    }
     if (nft[0]?.staked == true) {
       return "Already Staked";
     } else {

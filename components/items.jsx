@@ -18,6 +18,7 @@ export function MarketplaceItem(props) {
   const [userTotalTMT, setUserTotalTMT] = useState(0);
   const [wallet, setWallet] = useState();
   const walletTemp = useContext(WalletContext).account;
+  const { observe, width } = useDimensions();
 
   useEffect(() => {
     if (walletTemp) {
@@ -65,24 +66,25 @@ export function MarketplaceItem(props) {
       controller.abort();
     };
   }, [wallet]);
-
-  useEffect(() => {
-    if (UserInputBidAmount > 0) {
-      setShowCheckoutModal(true);
-    }
-  }, [UserInputBidAmount]);
+  
+  //auction not set yet
+  // useEffect(() => {
+  //   if (UserInputBidAmount > 0) {
+  //     setShowCheckoutModal(true);
+  //   }
+  // }, [UserInputBidAmount]);
 
   useEffect(() => {
     if (ticketAmount >= 1) {
       setShowCheckoutModal(true);
     }
   }, [ticketAmount]);
-
-  useEffect(() => {
-    if (merchItemQuantity >= 1) {
-      setShowCheckoutModal(true);
-    }
-  }, [merchItemQuantity]);
+//hiding this since checkout will be on another page finally
+  // useEffect(() => {
+  //   if (merchItemQuantity >= 1) {
+  //     setShowCheckoutModal(true);
+  //   }
+  // }, [merchItemQuantity]);
 
   let typeFrontFriendly,
     itemsAvailable = 0;
@@ -122,7 +124,6 @@ export function MarketplaceItem(props) {
     setShowCheckoutModal(false);
   }
 
-  const { observe, width } = useDimensions();
   return (
     /*eslint-disable @next/next/no-img-element */
     <>
