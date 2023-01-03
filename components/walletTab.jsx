@@ -4,8 +4,9 @@ import { WalletItem } from "./WalletItem";
 import styles from "../styles/tabs.module.css";
 import { useMediaQuery } from "react-responsive";
 import StakeModal from "./StakeModal";
-import { CSSTransitionGroup } from "react-transition-group"; // ES6
+import { CSSTransitionGroup } from "react-transition-group"; 
 import { useRouter } from "next/router";
+import { Notify } from "notiflix/build/notiflix-notify-aio";
 
 export default function WalletTab() {
   const [showWallets, setShowWallets] = useState(false);
@@ -33,7 +34,6 @@ export default function WalletTab() {
           .then((data) => {
             setFileNamesArray([]);
             if (data?.hellcats?.length > 0 || data?.hellhounds?.length > 0) {
-              // &&
               let hellcats = data.hellcats;
               let hellhounds = data.hellhounds;
 
@@ -57,7 +57,6 @@ export default function WalletTab() {
 
               setShowWallets(true);
             } else {
-              // console.log('empty wallet')
               setShowWallets("false");
               setIsWalletEmpty("true");
             }
@@ -105,7 +104,7 @@ export default function WalletTab() {
           }, 1000);
         });
     } catch (error) {
-      alert("Error staking all @ File support ticket on Discord please!");
+      Notify.failue("Error staking all @ File support ticket on Discord please!")
       console.log(error);
     }
   }

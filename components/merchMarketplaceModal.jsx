@@ -10,6 +10,9 @@ import SelectSize from "./SelectSize";
 
 import { useDispatch } from "react-redux";
 import { addToCart } from "../redux/slices/cartSlice";
+import { useRouter } from "next/router";
+
+import { Notify } from 'notiflix/build/notiflix-notify-aio';
 
 export default function MerchMarketplaceModal(props) {
   const [totalSupplyPhysicalItem, settotalSupplyPhysicalItem] = useState(0);
@@ -18,20 +21,20 @@ export default function MerchMarketplaceModal(props) {
   const Desktop = useMediaQuery({ query: "(min-width: 769px)" });
   const Mobile = useMediaQuery({ query: "(max-width: 768.9px)" });
   let formattedDescription = item.description;
-  let itemsLeftUserCanBuy = item.ticket_cap; //get this dynamically from api based on how many they have bought
+  let itemMaxAmountCap = item.ticket_cap;
 
   const dispatch = useDispatch();
+  const router = useRouter();
 
-  function handlePhysicalItemBuy(event) {
+  function handleAddToCart(event) {
     event.preventDefault();
     let itemQuantity = parseInt(event.target.item_amount.value);
     let parsed_Details = JSON.parse(item.extra_details);
     if (itemQuantity > parsed_Details[merchItemSize].amount) {
-      alert("Not enough items left in stock, please adjust!");
+      Notify.failure('Not enough items left in stock, please adjust!');
       return;
     }
 
-    //////////////////////////////////////////////////////////////
     let product = {
       item: item,
       itemQuantity: itemQuantity,
@@ -41,9 +44,11 @@ export default function MerchMarketplaceModal(props) {
     };
     dispatch(addToCart({ product,options }));
 
-    setShowMarketplaceModal(false);
-    // setMerchItemQuantity(itemQuantity);
-    // setShowCheckoutModal(false)
+    if(Desktop){
+      setShowMarketplaceModal(false);
+    }else{
+      Notify.success('Added to cart successfully!');
+    }
   }
 
   useEffect(() => {
@@ -106,7 +111,7 @@ export default function MerchMarketplaceModal(props) {
             </div>
             <div className={styles.MarketplaceModalRightSectionContainer}>
               <div className={styles.MarketplaceModalRightSectionLeft}>
-                <form className={styles.MarketplacePriceBid} onSubmit={handlePhysicalItemBuy}>
+                <form className={styles.MarketplacePriceBid} onSubmit={handleAddToCart}>
                   <div>
                     <h4>
                       Price: <b>{item.price}&nbsp;$TMT</b>
@@ -119,7 +124,7 @@ export default function MerchMarketplaceModal(props) {
                   </div>
                   <div className={styles.sizeAndQuantity}>
                     <SelectSize item={item} setMerchItemSize={setMerchItemSize} merchItemSize={merchItemSize} />
-                    <FullWidthNumberForm ticket_cap={itemsLeftUserCanBuy} />
+                    <FullWidthNumberForm ticket_cap={itemMaxAmountCap} />
                   </div>
 
                   <button className="red_button">ADD TO CART</button>
@@ -140,13 +145,14 @@ export default function MerchMarketplaceModal(props) {
               <p>{formattedDescription}</p>
             </div>
 
-            <form className={styles.MarketplacePriceBid} onSubmit={handlePhysicalItemBuy}>
+            <form className={styles.MarketplacePriceBid} onSubmit={handleAddToCart}>
               <div className={styles.sizeAndQuantity}>
                 <SelectSize item={item} setMerchItemSize={setMerchItemSize} merchItemSize={merchItemSize} />
 
-                <FullWidthNumberForm ticket_cap={itemsLeftUserCanBuy} />
+                <FullWidthNumberForm ticket_cap={itemMaxAmountCap} />
               </div>
               <button className="red_button">ADD TO CART</button>
+              <button className="red_button" onClick={(e)=>{e.preventDefault() ; router.push("/cart")}}>GO TO CART</button>
             </form>
           </>
         )}

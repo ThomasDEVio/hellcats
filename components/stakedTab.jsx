@@ -4,7 +4,7 @@ import { WalletContext } from "./walletContext";
 import styles from "../styles/tabs.module.css";
 import { useMediaQuery } from "react-responsive";
 import { UnstakeAll } from "./UnstakeModal";
-import { CSSTransitionGroup } from "react-transition-group"; // ES6
+import { CSSTransitionGroup } from "react-transition-group"; 
 
 export default function StakedTab() {
   const [stakedData, setStakedData] = useState([]);

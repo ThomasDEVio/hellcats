@@ -19,8 +19,6 @@ export default async function handle(req, res) {
       return res.status(200).json({ response: "Error, please contact support on discord. Error #2" });
     }
   } else if (req.method === "GET") {
-    // const { wallet, amount, title } = req.query;
-    // const reply = await handleBuyTicketsForUser(wallet, amount, title);
     let reply = 'Not allowed';
     res.status(201).send(reply);
   }

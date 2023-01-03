@@ -13,7 +13,6 @@ export default async function handle(req, res) {
       const verified = ethers.utils
         .verifyMessage(process.env.NEXT_PUBLIC_SIGN_MESSAGE, signedMessage)
         .toLocaleLowerCase();
-      // console.log(verified);
 
       if (wallet !== verified) {
         console.log("Wallets don't match");

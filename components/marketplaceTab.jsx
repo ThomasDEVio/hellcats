@@ -11,8 +11,8 @@ export default function MarketplaceTab() {
   const [filterCheckboxes, setFilterCheckboxes] = useState({});
   const [marketplaceItems, setMarketplaceItems] = useState({});
     const wallet = useContext(WalletContext).account
-  //on any filters/text change, do api call
-  useEffect(() => {
+
+    useEffect(() => {
     let options = {
       searchText: search,
       filters: filterCheckboxes.filterCheckboxes,

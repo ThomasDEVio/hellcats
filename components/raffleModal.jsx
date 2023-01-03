@@ -4,6 +4,7 @@ import styles from "../styles/items.module.css";
 import closeImg from "../public/images/close.svg";
 import { WalletContext } from "./walletContext";
 import handleRaffleBuy from "../lib/handleRaffleBuy";
+import { Notify } from 'notiflix/build/notiflix-notify-aio';
 
 export default function RaffleModal(props) {
     const wallet = useContext(WalletContext).account
@@ -22,13 +23,13 @@ export default function RaffleModal(props) {
       setShowMarketplaceModal(false);
       setShowCheckoutModal(false);
       setTicketAmount();
-      alert("Please connect your wallet first!");
+      Notify.warning("Please connect your wallet first!");
       return;
     }
     if (userTotalTMTAfterPurchase < 0) {
       setTicketAmount();
       setShowCheckoutModal(false);
-      alert("You don't have enough $TMT for this purchase! You have "+userTotalTMTAfterPurchase+" $TMT left");
+      Notify.warning("You don't have enough $TMT for this purchase! You have "+userTotalTMTAfterPurchase+" $TMT left");
       return;
     }
   }, [setShowCheckoutModal, setShowMarketplaceModal, userTotalTMTAfterPurchase, wallet, setTicketAmount]);

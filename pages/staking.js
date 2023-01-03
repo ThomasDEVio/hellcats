@@ -10,8 +10,6 @@ export async function getServerSideProps() {
   //fetch checkRaffles
   fetch(process.env.NEXT_PUBLIC_WHOLEPATH_FETCH + "/api/checkRaffles");
   function circulatingSupply(points) {
-    // divide points into thousands and show like 13.2k
-
     if (points > 1000000) {
       return (points / 1000000).toFixed(1) + "M";
     } else if (points > 1000) {

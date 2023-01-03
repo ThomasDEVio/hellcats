@@ -2,7 +2,6 @@ import WalletConnectProvider from "@walletconnect/web3-provider";
 import { useContext, useState, useCallback, useEffect } from "react";
 import { WalletContext } from "../components/walletContext";
 import { setCookie, getCookie, deleteCookie } from "cookies-next";
-// import styles from "../styles/signModal.module.css";
 import styles from "../styles/items.module.css";
 import Image from "next/image";
 import closeImg from "../public/images/close.svg";
@@ -127,7 +126,6 @@ export default function WalletConnect() {
         .then(async (result) => {
           setShowMobileSignModal(false);
           if (result.verified === account) {
-            // console.log('account verified')
             wallet.setAccount(account);
           } else {
             console.log("Accounts do not match , deleting cookie & trying again " + account + " " + result.verified);

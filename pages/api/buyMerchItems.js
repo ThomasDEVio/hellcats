@@ -49,57 +49,23 @@ async function handleBuyMerchForUser(wallet, userFormData, cart, transactionHash
     timeout: 10000,
   });
 
-  if (status === "confirmed") {
-    let updateOrder;
-    cart.map(async (item) => {
-      let amount = item.product.itemQuantity;
-      let size = item.options.itemSize;
-      try {
-        //mark order as completed
-        updateOrder = await prisma.purchases.updateMany({
-          where: {
-            type: "merch",
-            owner: wallet,
-            purchases_extra_details: JSON.stringify({
-              status: status,
-              transactionHash: transactionHash,
-              size: size,
-              amount: amount,
-              userFormData: JSON.stringify(userFormData),
-            }),
-          },
-          data: {
-            purchases_extra_details: JSON.stringify({
-              status: "confirmed",
-              transactionHash: transactionHash,
-              cart: cart,
-              userFormData: JSON.stringify(userFormData),
-            }),
-          },
-        });
-      } catch (error) {
-        console.log('Error on "mark order as completed" on buymerchitems.js !!')
-        console.log(error);
-      }
-    });
-
-    if (updateOrder) {
-      return { purchase_status: "order_completed" };
-    }
-  }
-
   //check if merchPurchaseCount + amount is over howManyItemsCanUserBuy
   const merchPurchased = await prisma.purchases.findMany({
     where: {
-      owner: wallet,
+      owner: wallet.toLowerCase(),
       type: "merch",
     },
   });
   //foreach purchase found, add their amounts to merchPurchasedCount
   let merchPurchasedCount = 0;
+  
   merchPurchased.forEach((purchase) => {
-    merchPurchasedCount += parseInt(purchase.amount);
+    if(purchase.type == "merch"){
+      merchPurchasedCount += parseInt(purchase.amount);
+    }
   });
+
+
   if (merchPurchasedCount + amount > howManyItemsCanUserBuy) {
     console.log("Refund user because he has already bought " + howManyItemsCanUserBuy + " items!", wallet, merchPurchasedCount, amount);
     return {
@@ -120,8 +86,6 @@ async function handleBuyMerchForUser(wallet, userFormData, cart, transactionHash
     console.log("\r\n"+JSON.stringify(userFormData)+"\r\n")
     console.log("\r\n"+JSON.stringify(cart)+"\r\n")
 
-  }else{
-    console.log("placingOrderResponse.purchase_status == success");
   }
 
   var endTime = performance.now();
@@ -137,11 +101,11 @@ async function handleBuyMerchForUser(wallet, userFormData, cart, transactionHash
   message_text += "Street Address: " + userFormData.street_address + "\r\n";
   message_text += "Zip code: " + userFormData.zip_code + "\r\n";
   message_text += "Region: " + userFormData.region + "\r\n";
-  message_text += "Wallet: " + wallet + "\r\n";
-  message_text += "Transaction hash, please check: https://polygonscan.com/tx/" + transactionHash + "\r\n";
+  message_text += "Wallet: " + wallet + "\r\n \r\n";
   cart.map(
     (item) => (message_text += "Item: " + item.product.item.title + " - " + item.product.itemQuantity + "x - " + item.options.itemSize + "\r\n")
   );
+  message_text += "Transaction hash, please check USDC amount: https://polygonscan.com/tx/" + transactionHash + "\r\n";
   let receiverEmail =
     process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development" ? process.env.development_orders_email : process.env.production_orders_email;
   try {

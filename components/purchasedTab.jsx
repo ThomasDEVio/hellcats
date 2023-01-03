@@ -13,7 +13,6 @@ export default function MarketplaceTab() {
   const [marketplaceItemsCounter, setMarketplaceCounter] = useState([]);
   const wallet = useContext(WalletContext).account;
 
-  //on any filters/text change, do api call
   useEffect(() => {
     if (wallet == undefined) return;
     let options = {
@@ -34,12 +33,6 @@ export default function MarketplaceTab() {
         setMarketplaceItems(data.response);
       });
   }, [filterCheckboxes, lowOrHighFirst, search, wallet]);
-
-  // useEffect(()=>{
-  //   console.log(marketplaceItemsCounter)
-  //   console.log(typeof marketplaceItemsCounter)
-  //   console.log(marketplaceItemsCounter.length)
-  // },[marketplaceItemsCounter])
 
   useEffect(() => {
     if (wallet == undefined) return;

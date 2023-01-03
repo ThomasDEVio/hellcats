@@ -1,18 +1,34 @@
 import Image from "next/image";
 import styles from "../styles/items.module.css";
 import closeImg from "../public/images/close.svg";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import handleMerchBuy from "../lib/handleMerchBuy";
+import { useDispatch } from "react-redux";
+import { deleteCart } from "../redux/slices/cartSlice";
+import { Notify } from "notiflix/build/notiflix-notify-aio";
 
 export default function MerchModal(props) {
-  // const wallet = useContext(WalletContext).account
+  const dispatch = useDispatch();
   const { setShowCheckoutModal, userTotalTMT, cart, wallet } = props;
+  const [shippingTaxesCost, setShippingTaxesCost] = useState();
   const totalItemsPrice = cart.reduce((accumulator, item) => accumulator + item.product.itemQuantity * item.product.item.price, 0);
 
   const SubmitButton = useRef(null);
 
   function handleClick() {
     SubmitButton.current.click();
+  }
+  function handleSelectChange(e) {
+    const country = e.target.value;
+    let usdcAmount = 55;
+    if (country === "asia") {
+      usdcAmount = 55;
+    } else if (country === "europe") {
+      usdcAmount = 40;
+    } else if (country === "america") {
+      usdcAmount = 20;
+    }
+    setShippingTaxesCost(usdcAmount);
   }
   async function handleFormSubmit(e) {
     e.preventDefault();
@@ -30,19 +46,20 @@ export default function MerchModal(props) {
       region: form.region.value,
     };
     if (userFormData.region === "default") {
-      alert("Please select a region");
+      Notify.warning("Please select a region");
       return;
     }
     const handleMerchBuyResponse = await handleMerchBuy(userFormData, cart, wallet);
     if (handleMerchBuyResponse) {
-      alert('Your order has been placed! Thank you for your support!')
-      alert(handleMerchBuyResponse)
-    }else{
-      alert('altceva')
-      alert(handleMerchBuyResponse)
+      Notify.success("Your order has been placed! Thank you for your support!");
+      dispatch(deleteCart());
+      await new Promise((resolve) => setTimeout(resolve, 3000)); 
+      window.location.href = process.env.NEXT_PUBLIC_PREFIX;
+    } else {
+      Notify.failure("Order failed! If you have paid, please contact us on Discord! Thank you for your support!");
+      Notify.failure(handleMerchBuyResponse);
     }
   }
-  //merch item
   return (
     <div className={styles.shippingModal}>
       <h2>Checkout</h2>
@@ -62,7 +79,7 @@ export default function MerchModal(props) {
             <div className={styles.oneInputContainer}>
               <div>
                 <div className={styles.inputContainer}>
-                  <label htmlFor="email">Email</label>
+                  <label htmlFor="email">Email *</label>
                   <input autoFocus type="email" required id="email" name="email" placeholder="hellcats@gmail.com" />
                 </div>
               </div>
@@ -121,13 +138,13 @@ export default function MerchModal(props) {
                 <div className={styles.inputContainer}>
                   <label>Region</label>
                   <div>
-                    <select name="region" id="region" required>
+                    <select name="region" id="region" required onChange={handleSelectChange}>
                       <option hidden value="default">
                         Select region for shipping & taxes
                       </option>
-                      <option value="asia">Asia</option>
-                      <option value="america">America</option>
-                      <option value="europe">Europe</option>
+                      <option value="asia">Asia - 55 USDC</option>
+                      <option value="america">America - 20 USDC</option>
+                      <option value="europe">Europe - 40 USDC</option>
                     </select>
                   </div>
                 </div>
@@ -136,24 +153,49 @@ export default function MerchModal(props) {
             <h5>Note: All shipping details are confidential and are not shared.</h5>
           </form>
         </div>
-        <div className={styles.checkoutModal}>
-          <div>
-            <span>
-              <h4>Your total $TMT</h4>
+        <div className={styles.yourOrderContainer}>
+          <h3>YOUR ORDER</h3>
+          <div className={styles.yourOrderInnerContainer}>
+            <div>
+              <h4>Product</h4>
+              <h4>Subtotal</h4>
+            </div>
+            <div className={styles.itemsVerticalContainer}>
+              {cart.map((item) => {
+                let itemTitle = item.product.item.title;
+                let itemPrice = item.product.item.price;
+                let itemQuantity = item.product.itemQuantity;
+                let itemSize = item.options.itemSize;
+                return (
+                  <div key={item.id}>
+                    <h4>
+                      {itemTitle} {itemSize} x {itemQuantity}
+                    </h4>
+                    <h4>{itemPrice * itemQuantity} $TMT</h4>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div>
+              <h4>Shipping & Taxes Cost</h4>
+              <h4>{shippingTaxesCost ? shippingTaxesCost+" USDC" : "TBD"}</h4>
+            </div>
+
+            <div className={styles.redSubDiv}>
+              <h4>$TMT available</h4>
               <h4>{userTotalTMT} $TMT</h4>
-            </span>
-            <span>
-              <h4>Cart price:</h4>
+            </div>
+            <div className={styles.redSubDiv}>
+              <h4>Total purchase cost</h4>
               <h4>{totalItemsPrice} $TMT</h4>
-            </span>
-            <hr />
+            </div>
+            <div className={styles.redSubDiv}>
+              <h4>$TMT left after purchase:</h4>
+              <h4>{userTotalTMT - totalItemsPrice} $TMT</h4>
+            </div>
             {userTotalTMT >= totalItemsPrice ? (
               <>
-                <span>
-                  <h4>$TMT left after purchase:</h4>
-                  <h4>{userTotalTMT - totalItemsPrice} $TMT</h4>
-                </span>
-
                 <button
                   className={styles.stakeButtons + " red_button"}
                   onClick={() => {

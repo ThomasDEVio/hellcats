@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import { CSSTransitionGroup } from "react-transition-group"; // ES6
+import { CSSTransitionGroup } from "react-transition-group"; 
 import styles from "../styles/items.module.css";
 import { useState, useContext } from "react";
 import { WalletContext } from "../components/walletContext";
@@ -7,6 +7,7 @@ import { useMediaQuery } from "react-responsive";
 import UnstakeModal from "./UnstakeModal";
 import StakeModal from "./StakeModal";
 import { useRouter } from "next/router";
+import { Notify } from "notiflix/build/notiflix-notify-aio";
 
 export function WalletItem(props) {
   const WalletFromContext = useContext(WalletContext);
@@ -46,7 +47,7 @@ export function WalletItem(props) {
           setStaked(true);
         });
     } catch (e) {
-      alert("Error staking @ File support ticket on Discord please!");
+      Notify.failure("Error staking @ File support ticket on Discord please!");
       console.log(e);
     }
   }

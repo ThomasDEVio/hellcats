@@ -65,5 +65,5 @@ export default function FulLWidthNumberForm(props) {
       </div>
     );
   }
-  return <Child key="test" ticket_cap={ticket_cap} />;
+  return <Child ticket_cap={ticket_cap} />;
 }

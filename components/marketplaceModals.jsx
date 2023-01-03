@@ -15,7 +15,7 @@ export default function MarketplaceModals(props) {
     <>
       <div className={styles.stakeModal + " " + styles.marketplaceModal}>
         {ShowCheckoutModal ? (
-          <CheckoutModal props={props} /> //poate animatie aci
+          <CheckoutModal props={props} /> 
         ) : (
           <MarketplaceItemOnClick props={props} />
         )}

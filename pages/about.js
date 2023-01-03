@@ -19,7 +19,6 @@ import parse from "html-react-parser";
 import taylor from "../public/images/v2/team_members/taylor.jpg";
 import dimitri from "../public/images/v2/team_members/dimitri.jpg";
 import ki77y from "../public/images/v2/team_members/ki77y.jpg";
-// import crotty from '../public/images/v2/team_members/crotts.jpg'
 import lucas from "../public/images/v2/team_members/Lucas.jpg";
 import simon from "../public/images/v2/team_members/Simon.jpg";
 import jake from "../public/images/v2/team_members/Jake.jpg";
@@ -32,7 +31,6 @@ import alice from "../public/images/v2/team_members/Alice.jpg";
 import hover_taylor from "../public/images/v2/team_members/team_members_hover/taylor.jpg";
 import hover_dimitri from "../public/images/v2/team_members/team_members_hover/dimitri.jpg";
 import hover_ki77y from "../public/images/v2/team_members/team_members_hover/ki77y.jpg";
-// import hover_crotty from '../public/images/v2/team_members/team_members_hover/crotts.jpg'
 import hover_lucas from "../public/images/v2/team_members/team_members_hover/Lucas.jpg";
 import hover_simon from "../public/images/v2/team_members/team_members_hover/Simon.jpg";
 import hover_jake from "../public/images/v2/team_members/team_members_hover/Jake.jpg";
@@ -52,8 +50,8 @@ import vision_two from "../public/images/v2/vision_2.png";
 import vision_three from "../public/images/v2/vision_3.png";
 
 import one_planet from "../public/images/v2/one_planet.png";
-// import polygon from '../public/images/v2/polygon.png'
-import partner_tba from "../public/images/v2/partner_tba.svg";
+import polygon from '../public/images/v2/polygon.png'
+// import partner_tba from "../public/images/v2/partner_tba.svg";
 import mobile_lower_image from "../public/images/v2/mobile_lower_image.jpg";
 import image_desktop from "../public/images/v2/about_desktop.jpg";
 
@@ -402,8 +400,8 @@ function Partners() {
         </span>
         <div>
           <ImageRaw alt="OnePlanet" src={one_planet} />
-          <ImageRaw alt="TBA" src={partner_tba} />
-          {/* <ImageRaw alt='Polygon' src={polygon} /> */}
+          {/* <ImageRaw alt="TBA" src={partner_tba} /> */}
+          <ImageRaw alt='Polygon' src={polygon} />
         </div>
       </div>
     </div>
@@ -537,17 +535,6 @@ const settings = {
   infinite: true,
   speed: 700,
   autoplaySpeed: slider_interval,
-  // responsive: [
-
-  //     {
-  //         breakpoint: 700,
-  //         settings: {
-  //             slidesToShow: 1,
-  //             slidesToScroll: 1,
-
-  //         }
-  //     }
-  // ]
 };
 export class TeamCarousel extends Component {
   render() {

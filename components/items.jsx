@@ -5,6 +5,7 @@ import styles from "../styles/items.module.css";
 import { WalletContext } from "./walletContext";
 import useDimensions from "react-cool-dimensions";
 import MarketplaceModals from "./marketplaceModals.jsx";
+import { Notify } from 'notiflix/build/notiflix-notify-aio';
 
 export function MarketplaceItem(props) {
   const [ShowMarketplaceModal, setShowMarketplaceModal] = useState(false);
@@ -77,12 +78,6 @@ export function MarketplaceItem(props) {
       setShowCheckoutModal(true);
     }
   }, [ticketAmount]);
-//hiding this since checkout will be on another page finally
-  // useEffect(() => {
-  //   if (merchItemQuantity >= 1) {
-  //     setShowCheckoutModal(true);
-  //   }
-  // }, [merchItemQuantity]);
 
   let typeFrontFriendly,
     itemsAvailable = 0;
@@ -114,7 +109,7 @@ export function MarketplaceItem(props) {
       setShowMarketplaceModal(false);
       setShowCheckoutModal(false);
       setTicketAmount();
-      alert("Please connect your wallet first!");
+      Notify.warning("Please connect your wallet first!");
       return;
     }
 

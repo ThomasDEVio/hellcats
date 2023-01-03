@@ -67,7 +67,7 @@ export default function DashboardTab(props) {
           } else {
             setHasLatestPurchase(false);
             setLatestPurchases([]);
-          } //wallet doesn't have purchases
+          } 
         };
         getLatestPurchases();
       } catch (error) {

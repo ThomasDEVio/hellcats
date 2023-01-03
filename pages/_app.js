@@ -6,7 +6,7 @@ import React, { useState, useEffect } from "react";
 import { useRouter } from "next/router";
 import Script from "next/script";
 import { WalletContextProvider } from "../components/walletContext";
-import { Provider } from "react-redux"; // Importing Provider
+import { Provider } from "react-redux";  
 import { store } from '../redux/store';
 
 export function ClientOnly({ children, ...delegated }) {
@@ -22,7 +22,6 @@ export function ClientOnly({ children, ...delegated }) {
 
 function MyApp({ Component, pageProps }) {
   const router = useRouter();
-  //maybe trigger on every access, to check raffle endings
   return (
     <Provider store={store}>
       <ClientOnly>

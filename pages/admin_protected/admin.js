@@ -2,6 +2,7 @@ import prisma from "../../components/prisma";
 import parse from "html-react-parser";
 import { useAtom } from "jotai";
 import { atomWithStorage } from "jotai/utils";
+import { Notify } from "notiflix/build/notiflix-notify-aio";
 
 const adminConnected = atomWithStorage("adminConnected", false);
 
@@ -14,7 +15,7 @@ export async function getServerSideProps() {
     await prisma.$queryRaw`SELECT AVG(d.current_balance) as Median FROM(SELECT @rowindex:=@rowindex + 1 AS rowindex, users.current_balance AS current_balance FROM users ORDER BY users.current_balance) AS d WHERE d.rowindex IN (FLOOR(@rowindex / 2), CEIL(@rowindex / 2))`;
 
   return {
-    props: { allUsers: data, averageTMT: parseInt(averageTMT[0].Average), medianTMT: parseInt(medianTMT[0].Median) }, // will be passed to the page component as props
+    props: { allUsers: data, averageTMT: parseInt(averageTMT[0].Average), medianTMT: parseInt(medianTMT[0].Median) },
   };
 }
 function ChangePoints() {
@@ -38,12 +39,12 @@ function ChangePoints() {
       const response = await fetch(endpoint, options);
       const result = await response.json();
       if (result.response == "failed" || result.response == "error") {
-        alert("Failed to modify, maybe wrong wallet address");
+        Notify.warning("Failed to modify, maybe wrong wallet address");
       } else {
         window.location.reload();
       }
     } catch (error) {
-      alert("Error updating points");
+      Notify.warning("Error updating points");
       console.log(error);
     }
   }
@@ -91,13 +92,13 @@ function AddPoints() {
           const response = await fetch(endpoint, options);
           const result = await response.json();
           if (result.response == "failed" || result.response == "error") {
-            alert("Failed to modify, maybe wrong wallet address");
+            Notify.warning("Failed to modify, maybe wrong wallet address");
           } else {
             window.location.reload();
           }
         });
     } catch (error) {
-      alert("Error updating points");
+      Notify.warning("Error updating points");
       console.log(error);
     }
   }
@@ -147,7 +148,7 @@ function NotConnectedAdmin(props) {
     if (event.target.ca8719dbca8719db2122.value == "3c4ca8719db4d423t") {
       ca871f9dbca8719db2112(true);
     } else {
-      alert("wrong password!");
+      Notify.warning("wrong password!");
     }
   }
   return (

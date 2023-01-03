@@ -7,12 +7,12 @@ import { useState, useEffect, useContext } from "react";
 import stylesModal from "../styles/items.module.css";
 import lock from "../public/images/lock.png";
 import { WalletContext } from "./walletContext";
+import { Notify } from "notiflix/build/notiflix-notify-aio";
 
 export default function CartItems(props) {
   const cart = useSelector((state) => state.cart);
 
   let itemTypeToReturn = props.itemTypeToReturn;
-  //return multiple items here
   return (
     <>
       {Object.keys(cart).map((key) => {
@@ -74,21 +74,8 @@ function CartItemForCartPageDesktop(props) {
       <td>
         <h5>{item?.price + " " + item?.currency}</h5>
       </td>
-      <td>
-        {itemQuantity}
-        {/* <select name="quantity" id="quantity">
-          <option value="1">{itemQuantity}</option>
-          <option value="2">2</option>
-        </select> */}
-      </td>
-      <td>
-        {/*" if it doesnt have size, dont show this column"*/}
-        {/* <select name="size" id="size">
-          <option value="1">{itemSize}</option>
-          <option value="2">2</option>
-        </select> */}
-        {itemSize}
-      </td>
+      <td>{itemQuantity}</td>
+      <td>{itemSize}</td>
       <td>
         <h5>{totalItemPrice} TMT</h5>
       </td>
@@ -125,19 +112,11 @@ function CartItemForCartPageMobile(props) {
           <div className="selectsOuterContainer">
             <div className="selectsContainer">
               <h5>Quantity</h5>
-              {/* <select name="quantity" id="quantity">
-                <option value="1">1</option>
-                <option value="2">2</option>
-              </select> */}
               {itemQuantity}
             </div>
             <div className="selectsContainer">
               <h5>Size</h5>
               {itemSize}
-              {/* <select name="size" id="size">
-                <option value="1">M</option>
-                <option value="2">2</option>
-              </select> */}
             </div>
             <h5>{itemPrice} TMT</h5>
           </div>
@@ -234,16 +213,21 @@ export function CheckoutCartButton() {
         let merchQuantity = parseInt(merchItemQuantity);
         if (response.response >= howManyItemsCanUserBuy || response.response + merchQuantity > howManyItemsCanUserBuy) {
           if (response.response == howManyItemsCanUserBuy) {
-            alert(`You have already bought ${response.response} items, you can't buy anymore!`);
+            Notify.warning(`You have already bought ${response.response} items, you can't buy anymore!`);
           } else if (response.response + merchQuantity > howManyItemsCanUserBuy) {
             if (response.response == 0) {
-              alert(`Too many items in cart, you can only buy ${howManyItemsCanUserBuy} , please modify amount!`);
+              Notify.warning(`Too many items in cart, you can only buy ${howManyItemsCanUserBuy} , please modify amount!`);
             } else {
-              alert(
-                `You have already bought ${response.response} items, you can only buy ${
-                  howManyItemsCanUserBuy - response.response
-                } more, please modify amount!`
-              );
+              let howManyItemsCanUserStillBuy = howManyItemsCanUserBuy - response.response;
+              if (howManyItemsCanUserStillBuy > 0) {
+                Notify.warning(
+                  `You have already bought ${response.response} items, you can only buy ${
+                    howManyItemsCanUserBuy - response.response
+                  } more, please modify amount!`
+                );
+              } else {
+                Notify.warning(`You have already bought ${response.response} items, you can't buy anymore!`);
+              }
             }
           }
         } else {

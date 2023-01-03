@@ -4,6 +4,7 @@ import styles from "../styles/items.module.css";
 import { WalletContext } from "../components/walletContext";
 import { useContext } from "react";
 import router from "next/router";
+import { Notify } from "notiflix";
 
 export function UnstakeAll(props){
     let WalletFromContext = useContext(WalletContext);
@@ -85,7 +86,7 @@ export default function UnstakeModal(props){
                 
             });
         } catch (error) {
-            alert("Error on unstake @ File support ticket on Discord please!");
+            Notify.failure("Error on unstake @ File support ticket on Discord please!");
             console.log(error);
         }
     }
