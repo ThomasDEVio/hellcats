@@ -6,11 +6,9 @@ import { WalletContext } from "./walletContext";
 import useDimensions from "react-cool-dimensions";
 import MarketplaceModals from "./marketplaceModals.jsx";
 
-// MOVE FROM VARIABLES, STATE DECLARATIONS CLOSER TO COMPONENTS
 export function MarketplaceItem(props) {
   const [ShowMarketplaceModal, setShowMarketplaceModal] = useState(false);
   const [ShowCheckoutModal, setShowCheckoutModal] = useState(false);
-  // const [ErrorModal, setShowErrorModal] = useState();
   const [UserInputBidAmount, setUserInputBidAmount] = useState(undefined);
   const [ticketAmount, setTicketAmount] = useState();
   const [merchItemSize, setMerchItemSize] = useState(undefined);

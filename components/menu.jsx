@@ -154,7 +154,6 @@ function LogoLink(props) {
     <Link href="/">
       {home ? (
         <>
-          {" "}
           <Image priority src={logo_mobile_homepage} alt="Hell Cats Logo" width={100} height={34} />
         </>
       ) : (

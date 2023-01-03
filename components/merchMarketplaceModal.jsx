@@ -6,45 +6,40 @@ import { ProductSlider } from "./productSlider";
 import FullWidthNumberForm from "./fullWidthNumberForm.jsx";
 import { useMediaQuery } from "react-responsive";
 import closeLeft_arrow from "../public/images/staking/closeLeft_arrow.png";
-import SelectSize  from "./SelectSize";
+import SelectSize from "./SelectSize";
 
-
-import { useDispatch } from 'react-redux';
-import { addToCart } from '../redux/slices/cartSlice';
-
-
+import { useDispatch } from "react-redux";
+import { addToCart } from "../redux/slices/cartSlice";
 
 export default function MerchMarketplaceModal(props) {
   const [totalSupplyPhysicalItem, settotalSupplyPhysicalItem] = useState(0);
-  const { setShowMarketplaceModal, merchItemSize, setMerchItemSize, images_array, setMerchItemQuantity,setShowCheckoutModal } = props;
+  const { setShowMarketplaceModal, merchItemSize, setMerchItemSize, images_array } = props;
   const { item } = props.props;
   const Desktop = useMediaQuery({ query: "(min-width: 769px)" });
   const Mobile = useMediaQuery({ query: "(max-width: 768.9px)" });
   let formattedDescription = item.description;
-  let itemsLeftUserCanBuy = item.ticket_cap//get this dynamically from api based on how many they have bought
- 
- 
+  let itemsLeftUserCanBuy = item.ticket_cap; //get this dynamically from api based on how many they have bought
+
   const dispatch = useDispatch();
 
-  
   function handlePhysicalItemBuy(event) {
-    //////////////////////////////////////////////////////////////
-    let product = {test:'test'}
-    let options = {options:'options'}
-    dispatch(addToCart({product,options}))
-
-
     event.preventDefault();
-    let itemQuantity = event.target.item_amount.value;
+    let itemQuantity = parseInt(event.target.item_amount.value);
     let parsed_Details = JSON.parse(item.extra_details);
-    if(itemQuantity > parsed_Details[merchItemSize].amount){
-      alert('Not enough items left in stock, please adjust!')
-      return
+    if (itemQuantity > parsed_Details[merchItemSize].amount) {
+      alert("Not enough items left in stock, please adjust!");
+      return;
     }
-    console.log('item_amount', event.target.item_amount.value)
-    console.log('size', event.target.item_size.value)
-    console.log(item)
 
+    //////////////////////////////////////////////////////////////
+    let product = {
+      item: item,
+      itemQuantity: itemQuantity,
+    };
+    let options = {
+      itemSize: merchItemSize,
+    };
+    dispatch(addToCart({ product,options }));
 
     setShowMarketplaceModal(false);
     // setMerchItemQuantity(itemQuantity);
@@ -127,7 +122,7 @@ export default function MerchMarketplaceModal(props) {
                     <FullWidthNumberForm ticket_cap={itemsLeftUserCanBuy} />
                   </div>
 
-                  <button className="red_button">BUY NOW</button>
+                  <button className="red_button">ADD TO CART</button>
                 </form>
                 <div className={styles.stakingModalDescription}>
                   <h5>Description</h5>
@@ -142,16 +137,16 @@ export default function MerchMarketplaceModal(props) {
           <>
             <div className={styles.stakingModalDescription}>
               <h5>Description</h5>
-                  <p>{formattedDescription}</p>
+              <p>{formattedDescription}</p>
             </div>
 
             <form className={styles.MarketplacePriceBid} onSubmit={handlePhysicalItemBuy}>
               <div className={styles.sizeAndQuantity}>
                 <SelectSize item={item} setMerchItemSize={setMerchItemSize} merchItemSize={merchItemSize} />
 
-                <FullWidthNumberForm  ticket_cap={itemsLeftUserCanBuy} />
+                <FullWidthNumberForm ticket_cap={itemsLeftUserCanBuy} />
               </div>
-              <button className="red_button">BUY NOW</button>
+              <button className="red_button">ADD TO CART</button>
             </form>
           </>
         )}

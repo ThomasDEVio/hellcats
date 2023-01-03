@@ -56,7 +56,7 @@ async function handleBuyTicketsForUser(wallet, amount, title) {
   let spendPointsResponse = await spendPoints(wallet, pointsToSpend);
 
   if (spendPointsResponse.response === true) {
-    console.log("decremented user balance from: ", wallet, " by: ", amount * previousValue.price + " for buying raffle ticket");
+    console.log("decremented user balance from: ", wallet, " by: ", amount * previousValue.price + " for buying raffle ticket "+title);
     let addExtraUser = {
       ...previousData,
       [wallet]: {
@@ -85,7 +85,7 @@ async function handleBuyTicketsForUser(wallet, amount, title) {
       });
     } else {
       console.log("FATAL ERROR -- Spent points for user but failed to update raffle ticket count!");
-      console.log("ERROR REVERT THIS: decremented user balance from: ", wallet, " by: ", amount * previousValue.price + " for buying raffle ticket");
+      console.log("ERROR REVERT THIS: decremented user balance from: ", wallet, " by: ", amount * previousValue.price + " for buying raffle ticket "+title);
       console.log("Not adding to purchases table!");
     }
     var endTime = performance.now();

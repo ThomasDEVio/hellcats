@@ -249,6 +249,11 @@ p {
 .activeMenu {
   pointer-events: none;
 }
+.notActiveMenu,
+.activeMenu {
+  padding-bottom: 10px!important;
+  margin-bottom: -10px!important;
+}
 .desktop_menu .activeMenu::before,
 .desktop_menu .notActiveMenu:hover::before {
   width: 100% !important;
@@ -456,6 +461,12 @@ html {
 .red_button:hover {
   background-color: #fff;
   color: #c6061e;
+}
+.white_button span:first-of-type,
+.red_button span:first-of-type{
+  position: relative;
+  margin-right: 10px;
+  bottom: -1px;
 }
 .red_button + button {
   background-color: #fff;
@@ -875,6 +886,9 @@ button:not(:disabled) {
 
 .cartItemContainerForCartpageDesktop .cartItemRight p {
   text-align: left;
+  max-height: 70px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .cartInnerContainer .cartHeader > button img {
   max-width: 70%;
@@ -899,7 +913,7 @@ button:not(:disabled) {
 .cartItemContainer {
   display: flex;
   justify-content: space-between;
-  padding: 11px 0;
+  padding: 11px 15px;
   border-bottom: 1px solid #d8d4d0;
 }
 .cartItemContainerForCartpageMobile{
@@ -912,6 +926,7 @@ button:not(:disabled) {
 .cartItem {
   display: flex;
   align-items: center;
+  width: 100%;
 }
 
 .cartItemContainerForCartpageMobile .cartItem h5 {
@@ -977,21 +992,20 @@ h5 {
   font-size: 0.8rem!important;
   line-height: 0.9rem!important;
   font-family: 'AkiraExpanded';
-  
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
-.cartFooter button img{
-  position: relative;
-  top: -2px;
-  vertical-align: middle;
-  right: 5px;
+.cartFooter button span{
+  margin: 0 5px;
 }
-.cartFooter div {
+.cartFooter > div:first-of-type {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 10px 0;
 }
-.cartFooter div h5 {
+.cartFooter > div:first-of-type h5 {
   font-size: 1rem;
   color: #c6061e;
   margin: 0;

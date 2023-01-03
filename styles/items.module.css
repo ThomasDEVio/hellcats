@@ -12,8 +12,8 @@
   border: 1px solid transparent;
   transition: 0.3s linear;
   position: relative;
-
-  height: 100%; /*test*/
+  padding-bottom: 35px!important;
+  height: 100%;
 }
 .latestItemContainer div > span {
   text-align: center;
@@ -60,7 +60,6 @@ h4.latestItemTitle {
   border-radius: 7px;
   text-align: center;
   display: block;
-  width: 100%;
   color: #fff;
   text-transform: uppercase;
   font-size: 0.74rem;
@@ -69,6 +68,11 @@ h4.latestItemTitle {
   padding: 7px;
   margin-top: 7px;
   transition: 0.3s linear;
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  margin: auto;
+  bottom: 10px;
   font-family: AkiraExpanded;
 }
 
@@ -909,6 +913,7 @@ input.fullWidthNumber[type="number"] {
     width: 50% !important;
     max-height: 100vh;
     text-align: center;
+    overflow: hidden;
   }
   .MarketplaceFiftyFifty .MarketplaceModalRight {
     width: 50% !important;

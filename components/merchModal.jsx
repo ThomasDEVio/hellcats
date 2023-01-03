@@ -6,15 +6,15 @@ import handleMerchBuy from "../lib/handleMerchBuy";
 
 export default function MerchModal(props) {
   // const wallet = useContext(WalletContext).account
-  const { setShowCheckoutModal, userTotalTMT } = props;
-  const { item } = props.props;
-  let itemPrice = item.price;
+  const { setShowCheckoutModal, userTotalTMT, cart, wallet } = props;
+  const totalItemsPrice = cart.reduce((accumulator, item) => accumulator + item.product.itemQuantity * item.product.item.price, 0);
+
   const SubmitButton = useRef(null);
 
   function handleClick() {
     SubmitButton.current.click();
   }
-  function handleFormSubmit(e) {
+  async function handleFormSubmit(e) {
     e.preventDefault();
     const form = e.target;
 
@@ -33,7 +33,14 @@ export default function MerchModal(props) {
       alert("Please select a region");
       return;
     }
-    handleMerchBuy(userFormData, props)
+    const handleMerchBuyResponse = await handleMerchBuy(userFormData, cart, wallet);
+    if (handleMerchBuyResponse) {
+      alert('Your order has been placed! Thank you for your support!')
+      alert(handleMerchBuyResponse)
+    }else{
+      alert('altceva')
+      alert(handleMerchBuyResponse)
+    }
   }
   //merch item
   return (
@@ -136,15 +143,15 @@ export default function MerchModal(props) {
               <h4>{userTotalTMT} $TMT</h4>
             </span>
             <span>
-              <h4>Product price:</h4>
-              <h4>{itemPrice} $TMT</h4>
+              <h4>Cart price:</h4>
+              <h4>{totalItemsPrice} $TMT</h4>
             </span>
             <hr />
-            {userTotalTMT >= itemPrice ? (
+            {userTotalTMT >= totalItemsPrice ? (
               <>
                 <span>
                   <h4>$TMT left after purchase:</h4>
-                  <h4>{userTotalTMT - itemPrice} $TMT</h4>
+                  <h4>{userTotalTMT - totalItemsPrice} $TMT</h4>
                 </span>
 
                 <button

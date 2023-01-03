@@ -4,14 +4,13 @@ import cartIcon from "../public/images/cart.svg";
 import CartItems from "./CartItems";
 import { CheckoutCartButton } from "./CartItems";
 import Link from "next/link";
+import { useSelector } from "react-redux";
 
-function viewCart(e) {
-  e.preventDefault();
-  console.log("view cart page");
-}
 
 export default function Cart(props) {
-  let totalCartPrice = "550 TMT";
+  const cart = useSelector((state) => state.cart);
+  const totalPriceOfItems = cart.reduce((accumulator, item) => accumulator + item.product.itemQuantity * item.product.item.price, 0);
+
   return (
     <div className="cartContainer">
       <div className="cartInnerContainer">
@@ -29,11 +28,12 @@ export default function Cart(props) {
       <div className="cartFooter">
         <div>
           <h5>Subtotal</h5>
-          <h5>{totalCartPrice}</h5>
+          <h5>{totalPriceOfItems} TMT</h5>
         </div>
         <Link href="/cart">
           <button className="white_button redImageToWhiteHover" onClick={() => props?.setCartVisible((prevState) => !prevState)}>
-            <Image width={18} height={13} alt="Checkout" src={cartIcon} /> View CART
+            <span><Image width={18} height={13} alt="Checkout" src={cartIcon} /></span>
+            <span>VIEW CART</span>
           </button>
         </Link>
         <CheckoutCartButton />

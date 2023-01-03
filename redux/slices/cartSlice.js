@@ -1,56 +1,38 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-
 const initialState = {
-  cart: []
-}
+  cart: [],
+};
 
 const cart = createSlice({
-  name: 'cart',
+  name: "cart",
   initialState,
   reducers: {
     addToCart: (state, action) => {
-
-      const itemExists = state.cart.find((item) => item.product.id === action.payload.product.id && JSON.stringify(item.options) === JSON.stringify(action.payload.options) );
+      console.log(action.payload)
+      const itemExists = state.cart.find(
+        (item) => item.product?.item.id === action.payload.product.item.id && JSON.stringify(item.options) === JSON.stringify(action.payload.options)
+      );
       if (itemExists) {
-        itemExists.quantity++;
+        itemExists.product.itemQuantity = itemExists.product.itemQuantity + action.payload.product.itemQuantity;
       } else {
-        state.cart.push({ ...action.payload, quantity: 1 });
-      }
-    },
-    incrementQuantity: (state, action) => {
-      const item = state.cart.find((item) => item.product.id === action.payload.product.id && JSON.stringify(item.options) === JSON.stringify(action.payload.options) );
-      item.quantity++;
-    },
-    decrementQuantity: (state, action) => {
-      const item = state.cart.find((item) => item.product.id === action.payload.product.id && JSON.stringify(item.options) === JSON.stringify(action.payload.options) );
-      if (item.quantity === 1) {
-        const index = state.cart.findIndex((item) => item.product.id === action.payload.product.id && JSON.stringify(item.options) === JSON.stringify(action.payload.options));
-        state.cart.splice(index, 1);
-      } else {
-        item.quantity--;
+        state.cart.push({ ...action.payload });
       }
     },
     removeFromCart: (state, action) => {
-      const index = state.cart.findIndex((item) => item.product.id === action.payload.product.id && JSON.stringify(item.options) === JSON.stringify(action.payload.options));
+      console.log(action.payload)
+      const index = state.cart.findIndex(
+        (item) => item.product.id === action.payload.product.id && 
+        JSON.stringify(item.options) === JSON.stringify(action.payload.options) &&
+        JSON.stringify(item) === JSON.stringify(action.payload)
+      );
       state.cart.splice(index, 1);
     },
-    deleteCart: (state, action) => {
+    deleteCart: (state) => {
       state.cart = [];
     },
-  }
-})
-export const {
-  addToCart,
-  incrementQuantity,
-  decrementQuantity,
-  removeFromCart,
-  deleteCart,
-} = cart.actions;
+  },
+});
+export const { addToCart, removeFromCart, deleteCart } = cart.actions;
 
-export default cart.reducer
-
-
-
-
-
+export default cart.reducer;

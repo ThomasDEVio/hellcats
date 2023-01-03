@@ -28,7 +28,7 @@ export default function RaffleModal(props) {
     if (userTotalTMTAfterPurchase < 0) {
       setTicketAmount();
       setShowCheckoutModal(false);
-      alert("You don't have enough $TMT for this purchase!");
+      alert("You don't have enough $TMT for this purchase! You have "+userTotalTMTAfterPurchase+" $TMT left");
       return;
     }
   }, [setShowCheckoutModal, setShowMarketplaceModal, userTotalTMTAfterPurchase, wallet, setTicketAmount]);

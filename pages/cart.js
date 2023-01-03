@@ -3,12 +3,11 @@ import { useMediaQuery } from "react-responsive";
 import CartItems, { CheckoutCartButton } from "../components/CartItems";
 import cartIcon from "../public/images/cart.svg";
 import Image from "next/image";
-import { useSelector, useDispatch } from "react-redux";
-import { incrementQuantity, decrementQuantity, removeFromCart, deleteCart } from "../redux/slices/cartSlice";
+import { useSelector } from "react-redux";
 
 export default function CartPage() {
-  const Mobile = useMediaQuery({ query: "(max-width: 768.9px)" });
-  const Desktop = useMediaQuery({ query: "(min-width: 769.9px)" });
+  const Mobile = useMediaQuery({ query: "(max-width: 998.9px)" });
+  const Desktop = useMediaQuery({ query: "(min-width: 999px)" });
 
   return (
     <div className={styles.Cart_container}>
@@ -20,12 +19,8 @@ export default function CartPage() {
 
 function CartDesktop() {
   const cart = useSelector((state) => state.cart);
-  const dispatch = useDispatch();
-
-  const getTotalPrice = () => {
-    return cart.reduce((accumulator, item) => accumulator + item.quantity * item.product.price, 0);
-  };
-  console.log(cart);
+  const totalItemsCount = cart.reduce((accumulator, item) => accumulator + item.product.itemQuantity, 0);
+  const totalPriceOfItems = cart.reduce((accumulator, item) => accumulator + item.product.itemQuantity * item.product.item.price, 0);
 
   return (
     <div className={styles.CartDesktopContainer}>
@@ -50,6 +45,10 @@ function CartDesktop() {
                 <CartItems itemTypeToReturn="cartItemDesktop" />
               </tbody>
             </table>
+            <div className={styles.belowTable}>
+                <div>{totalItemsCount} Items</div>
+                <div>{totalPriceOfItems} TMT</div>
+            </div>
           </div>
         </div>
         <div>
@@ -80,10 +79,11 @@ function CartMobile() {
   );
 }
 
-function CartFooter(props) {
-  let itemsCount = 0;
-  let totalCost = "550 TMT";
-  return (
+function CartFooter() {
+    const cart = useSelector((state) => state.cart);
+    const totalItemsCount = cart.reduce((accumulator, item) => accumulator + item.product.itemQuantity, 0);
+    const totalPriceOfItems = cart.reduce((accumulator, item) => accumulator + item.product.itemQuantity * item.product.item.price, 0);
+    return (
     <div className={styles.CartFooter}>
       <div className={styles.CartFooterRow}>
         <div>
@@ -98,10 +98,10 @@ function CartFooter(props) {
 
       <div className={styles.CartFooterRow + " " + styles.redRow}>
         <div>
-          <h5>2 Items</h5>
+          <h5>{totalItemsCount} Items</h5>
         </div>
         <div>
-          <h5>550 TMT</h5>
+          <h5>{totalPriceOfItems} TMT</h5>
         </div>
       </div>
 

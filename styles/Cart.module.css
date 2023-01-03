@@ -53,6 +53,7 @@
 }
 .CartDesktopInnerContainer > div:first-child {
   width: stretch;
+  padding-right: 30px;
 }
 .CartDesktopInnerContainer table {
   font-family: Arial, Helvetica, sans-serif;
@@ -60,32 +61,39 @@
   width: 100%;
   padding: 15px 0;
 }
-.CartDesktopInnerContainer table thead tr{
-    text-transform: capitalize;
+.CartDesktopInnerContainer table thead tr {
+  text-transform: capitalize;
 }
+
 .CartDesktopInnerContainer table tbody tr {
   position: relative;
   background-color: #fff;
-}
-.CartDesktopInnerContainer table tbody tr td{
-    border-top:15px solid #eae6e2;
-}
-.CartDesktopInnerContainer table tbody tr {
   border-color: #fff;
+}
+.CartDesktopInnerContainer table tbody tr td {
+  border-top: 15px solid #eae6e2;
 }
 .CartDesktopInnerContainer table th {
   text-align: left;
   font-size: 14px;
   color: #c6061e;
 }
-.CartDesktopInnerContainer table td{
-    border: none;
-    min-width: 100px;
+.CartDesktopInnerContainer table td {
+  border: none;
+  min-width: 70px;
+}
+
+.CartDesktopInnerContainer table td:not(:first-of-type) * {
+  text-transform: uppercase;
+}
+.CartDesktopInnerContainer table td:first-of-type {
+  min-width: 300px;
 }
 .CartDesktopInnerContainer table button {
   position: absolute;
-  top: 18px;
-  right: 18px;
+  top: 25px;
+  right: 9px;
+  padding: 0;
 }
 .CartDesktopContainer h1 {
   font-size: 50px;
@@ -100,9 +108,14 @@
   margin: 20px auto;
 }
 
-.CartDesktopInnerContainer > div{
-    padding: 15px;
+.CartDesktopContainer {
+  padding: 2%;
 }
+.CartDesktopContainer > h3 {
+  color: #c6061e;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
 .CartDesktopInnerContainer > div > div {
   background: #eae6e2;
   box-shadow: 0px 0px 3px 1px rgba(0, 0, 0, 0.25);
@@ -110,12 +123,24 @@
   padding: 20px;
   min-width: 300px;
 }
-.CartDesktopInnerContainer h2{
-    font-size: 1.2rem;
-    color: #c6061e;
-    margin:auto;
+.CartDesktopInnerContainer > div > div > h2 {
+  font-size: 1.2rem;
+  color: #c6061e;
+  margin: auto;
+}
+.belowTable {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px auto;
+  background-color: #fff;
+  padding: 15px 25px;
+  box-shadow: 0px 0px 2px 1px rgba(0, 0, 0, 0.11);
+  border-radius: 5px;
 }
 
-.CartDesktopContainer h1{
-
+@media (max-width: 999px) and (min-width: 769px) {
+  .CartMobileContainer {
+    padding-top: 70px;
+  }
 }
