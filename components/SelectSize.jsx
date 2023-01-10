@@ -23,12 +23,12 @@ export default function SelectSize(props) {
     <select
       required
       name="item_size"
-      value={merchItemSize}
+      value={merchItemSize || "size"}
       onChange={(e) => {
         setMerchItemSize(e.target.value);
       }}
     >
-      <option value="" selected disabled hidden>
+      <option value="size"  disabled hidden>
         size
       </option>
       {Object.keys(parsed_Details).map((key) => {

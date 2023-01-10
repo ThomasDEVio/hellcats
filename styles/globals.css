@@ -12,6 +12,17 @@ button {
 input {
   font-family: Arial, Helvetica, sans-serif;
 }
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+  appearance: textfield!important;
+}
 a {
   color: inherit;
   text-decoration: none;
@@ -185,7 +196,7 @@ p {
 .mobile_social_menu a img {
   vertical-align: middle;
 }
-.mobile_social_menu a.cart_link_icon{
+.mobile_social_menu a.cart_link_icon {
   background-color: #fff;
 }
 
@@ -251,8 +262,8 @@ p {
 }
 .notActiveMenu,
 .activeMenu {
-  padding-bottom: 10px!important;
-  margin-bottom: -10px!important;
+  padding-bottom: 10px !important;
+  margin-bottom: -10px !important;
 }
 .desktop_menu .activeMenu::before,
 .desktop_menu .notActiveMenu:hover::before {
@@ -448,14 +459,14 @@ html {
   transition: 0.15s linear;
 }
 
-.white_button:hover{
+.white_button:hover {
   background-color: #c6061e;
   color: #fff;
 }
-.redImageToWhiteHover:hover img{
+.redImageToWhiteHover:hover img {
   filter: brightness(0) saturate(100%) invert(100%) sepia(100%) saturate(0%) hue-rotate(117deg) brightness(103%) contrast(102%);
 }
-.whiteImageToRedHover:hover img{
+.whiteImageToRedHover:hover img {
   filter: brightness(0) saturate(100%) invert(15%) sepia(53%) saturate(5217%) hue-rotate(341deg) brightness(97%) contrast(113%);
 }
 .red_button:hover {
@@ -463,7 +474,7 @@ html {
   color: #c6061e;
 }
 .white_button span:first-of-type,
-.red_button span:first-of-type{
+.red_button span:first-of-type {
   position: relative;
   margin-right: 10px;
   bottom: -1px;
@@ -916,7 +927,7 @@ button:not(:disabled) {
   padding: 11px 15px;
   border-bottom: 1px solid #d8d4d0;
 }
-.cartItemContainerForCartpageMobile{
+.cartItemContainerForCartpageMobile {
   background-color: #fff;
   padding: 5px;
   position: relative;
@@ -933,28 +944,28 @@ button:not(:disabled) {
   white-space: nowrap;
 }
 
-.cartItemContainerForCartpageMobile button{
+.cartItemContainerForCartpageMobile button {
   position: absolute;
   top: 11px;
   right: 11px;
   zoom: 0.7;
 }
-.selectsOuterContainer{
+.selectsOuterContainer {
   margin-top: 10px;
 }
-.selectsOuterContainer > *{
+.selectsOuterContainer > * {
   padding-right: 15px;
 }
 .selectsOuterContainer,
-.selectsContainer{
+.selectsContainer {
   display: flex;
   align-items: center;
 }
-.cartItemContainerForCartpageMobile .selectsContainer h5{
+.cartItemContainerForCartpageMobile .selectsContainer h5 {
   color: #999693;
   padding-right: 5px;
 }
-.cartItemContainerForCartpageMobile .selectsContainer select{
+.cartItemContainerForCartpageMobile .selectsContainer select {
   color: #c6061e;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 1rem;
@@ -988,15 +999,15 @@ h5 {
 .cartFooter {
   border-top: 1px solid #d8d4d0;
 }
-.cartFooter button{
-  font-size: 0.8rem!important;
-  line-height: 0.9rem!important;
-  font-family: 'AkiraExpanded';
+.cartFooter button {
+  font-size: 0.8rem !important;
+  line-height: 0.9rem !important;
+  font-family: "AkiraExpanded";
   display: flex;
   justify-content: center;
   align-items: center;
 }
-.cartFooter button span{
+.cartFooter button span {
   margin: 0 5px;
 }
 .cartFooter > div:first-of-type {
@@ -1010,7 +1021,6 @@ h5 {
   color: #c6061e;
   margin: 0;
 }
-
 
 /*animations*/
 

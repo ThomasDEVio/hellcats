@@ -15,8 +15,18 @@ export default async function handle(req, res) {
         where: {
           owner: req.query.wallet,
         },
+        select: {
+          id: true,
+          type: true,
+          title: true,
+          amount: true,
+          image: true,
+          date: true,
+          price: true,
+          currency: true,
+          owner: true,
+        },
       });
-   
 
       var endTime = performance.now();
       let totalTime = endTime - startTime;
@@ -24,7 +34,6 @@ export default async function handle(req, res) {
         console.log(`ServerSideProp for getLatestPurchases took ${totalTime} milliseconds ${req.query.wallet}`);
       }
 
-    
       return res.status(200).json([latest_purchases]);
     } catch (error) {
       console.log(error);

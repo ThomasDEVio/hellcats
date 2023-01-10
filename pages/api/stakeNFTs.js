@@ -15,11 +15,11 @@ export default async function handle(req, res) {
         .toLocaleLowerCase();
 
       if (wallet !== verified) {
-        console.log("Wallets don't match");
+        console.log("Wallets don't match on stakeNFTs.js");
         console.log(wallet);
         console.log(verified);
         deleteCookie(wallet, { req, res });
-        return res.status(200).json("Error");
+        return res.status(500).json("Error");
       }
 
       if (wallet.length == 42) {
@@ -30,11 +30,11 @@ export default async function handle(req, res) {
           return res.status(200).json(data);
         }
       } else {
-        return res.status(200).json("Error");
+        return res.status(500).json("Error");
       }
     } catch (error) {
       console.log(error);
-      return res.status(200).json("Error");
+      return res.status(500).json("Error");
     }
   }
 

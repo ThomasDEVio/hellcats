@@ -24,15 +24,15 @@ export default function CartItems(props) {
 
 function CartItem(props) {
   const { itemTypeToReturn, cartItemObject } = props;
-
+  let key = cartItemObject?.product?.item?.id;
   if (itemTypeToReturn === "cartItemOverlay") {
-    return <CartItemForOverlay cartItemObject={cartItemObject} />;
+    return <CartItemForOverlay key={key} cartItemObject={cartItemObject} />;
   }
   if (itemTypeToReturn === "cartItemDesktop") {
-    return <CartItemForCartPageDesktop cartItemObject={cartItemObject} />;
+    return <CartItemForCartPageDesktop key={key} cartItemObject={cartItemObject} />;
   }
   if (itemTypeToReturn === "cartItemMobile") {
-    return <CartItemForCartPageMobile cartItemObject={cartItemObject} />;
+    return <CartItemForCartPageMobile key={key} cartItemObject={cartItemObject} />;
   }
 }
 

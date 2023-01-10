@@ -1,11 +1,11 @@
 import { useEffect, useState, useContext } from "react";
 import { CSSTransitionGroup } from "react-transition-group"; // ES6
-import CountdownTo from "../components/countdown.jsx";
+import CountdownTo from "./countdown.jsx";
 import styles from "../styles/items.module.css";
 import { WalletContext } from "./walletContext";
 import useDimensions from "react-cool-dimensions";
 import MarketplaceModals from "./marketplaceModals.jsx";
-import { Notify } from 'notiflix/build/notiflix-notify-aio';
+import { Notify } from "notiflix/build/notiflix-notify-aio";
 
 export function MarketplaceItem(props) {
   const [ShowMarketplaceModal, setShowMarketplaceModal] = useState(false);
@@ -19,14 +19,18 @@ export function MarketplaceItem(props) {
   const walletTemp = useContext(WalletContext).account;
   const { observe, width } = useDimensions();
 
+  let item = props.item;
+  let userTotalTMTFromProps = props.userTotalTMT;
   useEffect(() => {
     if (walletTemp) {
       setWallet(walletTemp);
     }
-  }, [walletTemp]);
 
-  let item = props.item;
-
+    if (userTotalTMTFromProps) {
+      setUserTotalTMT(userTotalTMTFromProps);
+    } 
+    
+  }, [walletTemp, userTotalTMTFromProps, wallet]);
   let totalPlayers,
     totalPlayersCount,
     totalTicketsPurchased = 0;
@@ -46,26 +50,6 @@ export function MarketplaceItem(props) {
   }
   totalPlayersCount = Object.keys(totalPlayers).length;
 
-  useEffect(() => {
-    const controller = new AbortController();
-    const signal = controller.signal;
-    try {
-      const getPersonalStats = async () => {
-        const response = await fetch(`${process.env.NEXT_PUBLIC_PREFIX}/api/getPersonalStats?wallet=${wallet}&onlyBalance=true`, { signal });
-        const data = await response.json();
-        if (data >= 0) {
-          setUserTotalTMT(data);
-        }
-      };
-      getPersonalStats();
-    } catch (error) {
-      console.log(error);
-    }
-    return () => {
-      controller.abort();
-    };
-  }, [wallet]);
-  
   //auction not set yet
   // useEffect(() => {
   //   if (UserInputBidAmount > 0) {
@@ -92,8 +76,8 @@ export function MarketplaceItem(props) {
       itemsAvailableJson = JSON.parse(item.extra_details);
     } catch (error) {
       console.log(item.title);
-      console.log(item.extra_details)
-      console.log(error)
+      console.log(item.extra_details);
+      console.log(error);
       return;
     }
     Object.keys(itemsAvailableJson).forEach(function (key) {

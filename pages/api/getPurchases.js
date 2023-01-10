@@ -30,6 +30,17 @@ export default async function handle(req, res) {
             { type: { contains: options.searchText } },
           ],
         },
+        select: {
+          id: true,
+          type: true,
+          title: true,
+          amount: true,
+          image: true,
+          date: true,
+          price: true,
+          currency: true,
+          owner: true,
+        },
       });
     } else {
       products = await prisma.purchases.findMany({
@@ -48,6 +59,17 @@ export default async function handle(req, res) {
             },
             { type: { contains: options.searchText } },
           ],
+        },
+        select: {
+          id: true,
+          type: true,
+          title: true,
+          amount: true,
+          image: true,
+          date: true,
+          price: true,
+          currency: true,
+          owner: true,
         },
       });
     }

@@ -10,9 +10,12 @@ export default function MarketplaceTab() {
   const [search, setSearch] = useSearchDebounce();
   const [filterCheckboxes, setFilterCheckboxes] = useState({});
   const [marketplaceItems, setMarketplaceItems] = useState({});
-    const wallet = useContext(WalletContext).account
+  const [userTotalTMT, setUserTotalTMT] = useState(undefined);
 
-    useEffect(() => {
+  const wallet = useContext(WalletContext).account;
+
+  useEffect(() => {
+    if(!wallet) return;
     let options = {
       searchText: search,
       filters: filterCheckboxes.filterCheckboxes,
@@ -30,6 +33,20 @@ export default function MarketplaceTab() {
       .then((data) => {
         setMarketplaceItems(data);
       });
+
+    const controller = new AbortController();
+    const signal = controller.signal;
+    const getPersonalStats = async () => {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_PREFIX}/api/getPersonalStats?wallet=${wallet}&onlyBalance=true`, { signal });
+      const data = await response.json();
+      if (data >= 0) {
+        setUserTotalTMT(data);
+      }
+      return () => {
+        controller.abort();
+      };
+    };
+    getPersonalStats();
   }, [search, lowOrHighFirst, filterCheckboxes, wallet]);
   return (
     <div>
@@ -43,7 +60,7 @@ export default function MarketplaceTab() {
       <div className={styles.marketPlaceStatsbox + " statsboxContainer statsboxContainerScrollable"}>
         {marketplaceItems?.response?.length > 0 ? (
           marketplaceItems.response.map((item, index) => {
-            return <MarketplaceItem key={index} item={item} />;
+            return <MarketplaceItem key={index} userTotalTMT={userTotalTMT} item={item} />;
           })
         ) : (
           <div className={styles.noItems}>No items found, please try again!</div>

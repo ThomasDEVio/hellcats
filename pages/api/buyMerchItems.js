@@ -1,6 +1,8 @@
 import prisma from "../../components/prisma";
 import spendPoints from "../../lib/spendPoints";
 import { SMTPClient } from "emailjs";
+import { ethers } from "ethers";
+import { getCookie, deleteCookie } from "cookies-next";
 
 const howManyItemsCanUserBuy = process.env.NEXT_PUBLIC_HOW_MANY_ITEMS_USER_CAN_BUY;
 export default async function handle(req, res) {
@@ -14,6 +16,19 @@ export default async function handle(req, res) {
       } else if (status === "confirmed") {
         transactionHash = transaction.transactionHash;
         wallet = transaction.from;
+      }
+
+      let signedMessage = getCookie(wallet, { req, res });
+      const verified = ethers.utils
+        .verifyMessage(process.env.NEXT_PUBLIC_SIGN_MESSAGE, signedMessage)
+        .toLocaleLowerCase();
+
+      if (wallet !== verified) {
+        console.log("Wallets don't match on buymerchitems.js");
+        console.log(wallet);
+        console.log(verified);
+        deleteCookie(wallet, { req, res });
+        return res.status(500).json("Error");
       }
       const reply = await handleBuyMerchForUser(wallet.toLowerCase(), userFormData, cart, transactionHash, status);
 

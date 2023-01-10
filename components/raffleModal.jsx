@@ -5,9 +5,17 @@ import closeImg from "../public/images/close.svg";
 import { WalletContext } from "./walletContext";
 import handleRaffleBuy from "../lib/handleRaffleBuy";
 import { Notify } from 'notiflix/build/notiflix-notify-aio';
+import { useRef } from "react";
 
 export default function RaffleModal(props) {
     const wallet = useContext(WalletContext).account
+    const buyButton = useRef(null);
+
+    function triggerRaffleBuy() {
+      buyButton.current.disabled = true;
+      handleRaffleBuy(item, "raffle", wallet, ticketAmount);
+    }
+
   const {
     setShowMarketplaceModal,
     setShowCheckoutModal,
@@ -68,9 +76,8 @@ export default function RaffleModal(props) {
 
         <button
           className={styles.stakeButtons + " red_button"}
-          onClick={() => {
-            handleRaffleBuy(item, "raffle", wallet, ticketAmount);
-          }}
+          onClick={triggerRaffleBuy}
+          ref={buyButton}
         >
           PAY WITH $TMT
         </button>

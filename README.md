@@ -3,19 +3,15 @@
 Hellcats Website is built with NextJS, based on React.
 
 ## to do 
-BEFORE LAUNCH RECHECK STOCKS & CHANGE DEV TO PROD IN .env
 ios blue buttons
-
-
-So to clarify, it wasn't working on metamask but inside a mobile native 
-Inside metamask it worked once
-Then stopped, if i reboot the app it works again for the first purchase
-On native mobile, works everytime except signs my wallet out after a purchase
-
-## future concerns
+- walletconnect v2 - make sure users are on polygon network
+- nextjs v13
+- react query 
 - stop signing users out
---transfer nfts from system wallet
 --fix .json() error on marketplace for users with no nfts
+
+##future concerns
+--transfer nfts from system wallet
 -- what if databaseCron & moralis API both deduct points for a NFT transfer? fix this, perhaps create a table where this is tracked & we check if points have been deducted recently for that specific nft
 - add 1.5M supply limit (can be delayed till total TMT is 1m or smth)
 

@@ -12,11 +12,11 @@ export default async function handle(req, res) {
           return res.status(200).json(data);
         }
       } else {
-        return res.status(200).json("Error");
+        return res.status(500).json("Error");
       }
     } catch (error) {
       console.log(error);
-      return res.status(200).json("Error");
+      return res.status(500).json("Error");
     }
   } else if (req.method === "POST") {
     res.status(201).send("POST");

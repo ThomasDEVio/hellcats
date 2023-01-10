@@ -74,6 +74,7 @@ h4.latestItemTitle {
   margin: auto;
   bottom: 10px;
   font-family: AkiraExpanded;
+  width: stretch;
 }
 
 .latestItemContainer > div:hover {
