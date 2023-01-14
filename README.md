@@ -4,6 +4,7 @@ Hellcats Website is built with NextJS, based on React.
 
 ## to do 
 #urgent
+--ANIMATIONS!
 -merge tables into single one with NFTs collection column
 -convert system to single table
 

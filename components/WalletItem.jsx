@@ -86,14 +86,14 @@ export function WalletItem(props) {
 
       {Desktop && (
         <CSSTransition classNames="animation" timeout={{ enter: 500, exit: 300 }}>
-          <> {showStakedModal && <StakeModal title={props.title} img={props.img} setShowStakedModal={setShowStakedModal} />}</>{" "}
+          <> {showStakedModal && <StakeModal title={props.title} img={props.img} setShowStakedModal={setShowStakedModal} />}</>
         </CSSTransition>
       )}
       {Mobile && <>{showStakedModal && <StakeModal title={props.title} img={props.img} setShowStakedModal={setShowStakedModal} />}</>}
 
       {Desktop && (
         <CSSTransition classNames="animation" timeout={{ enter: 500, exit: 300 }}>
-          <>{showUnstakedModal && <UnstakeModal title={props.title} setStaked={setStaked} setShowUnstakedModal={setShowUnstakedModal} />}</>{" "}
+          <>{showUnstakedModal && <UnstakeModal title={props.title} setStaked={setStaked} setShowUnstakedModal={setShowUnstakedModal} />}</>
         </CSSTransition>
       )}
       {Mobile && <>{showUnstakedModal && <UnstakeModal title={props.title} setStaked={setStaked} setShowUnstakedModal={setShowUnstakedModal} />}</>}

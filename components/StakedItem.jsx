@@ -21,7 +21,7 @@ export function StakedItem(props) {
             <img alt="" src={`${process.env.NEXT_PUBLIC_PREFIX}/images/${props.img}`} />
           </picture>
           <h5>
-            Days staked:{" "}
+            Days staked:
             <b>
               {props.totalDaysInStaking} {props.totalDaysInStaking == 1 ? <>day</> : <>days</>}
             </b>

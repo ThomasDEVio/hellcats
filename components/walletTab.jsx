@@ -116,7 +116,7 @@ export default function WalletTab() {
         <>
           {Desktop && (
             <CSSTransition classNames="animation" timeout={{ enter: 500, exit: 300 }}>
-              <> {showStakedModal && <StakeModal title={"stake_all"} setShowStakedModal={setShowStakedModal} />}</>{" "}
+              <> {showStakedModal && <StakeModal title={"stake_all"} setShowStakedModal={setShowStakedModal} />}</>
             </CSSTransition>
           )}
           {Mobile && <>{showStakedModal && <StakeModal title={"stake_all"} setShowStakedModal={setShowStakedModal} />}</>}

@@ -3,7 +3,7 @@ import { ProductSlider } from "./productSlider";
 import FullWidthNumberForm from "./fullWidthNumberForm.jsx";
 import { useMediaQuery } from "react-responsive";
 import BidHistory from "./bidHistory";
-import CountdownTo from "./countdown.jsx.js";
+import CountdownTo from "./countdown.jsx";
 import styles from "../styles/items.module.css";
 import closeImg from "../public/images/close.svg";
 import closeLeftArrow from "../public/images/staking/closeLeftArrow.png";
@@ -168,7 +168,7 @@ export default function RaffleMarketplaceModal(props) {
                     </div>
                     <div>
                       <h4>
-                        Time left:{" "}
+                        Time left:
                         <b>
                           <CountdownTo finish_time={item.finish_time} />
                         </b>

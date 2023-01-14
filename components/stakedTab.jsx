@@ -83,7 +83,7 @@ export default function StakedTab() {
         <div className={styles.emptyWallet}>
           <h2>This wallet does not have any nfts staked!</h2>
           <h5>
-            The staking system is reserved exclusively for members of HellCats &amp; HellHounds. You can find your Cats &amp; Hounds on{" "}
+            The staking system is reserved exclusively for members of HellCats &amp; HellHounds. You can find your Cats &amp; Hounds on
             <b>OnePlanet</b>
           </h5>
 
@@ -101,7 +101,7 @@ export default function StakedTab() {
         <>
           {Desktop && (
             <CSSTransition classNames="animation" timeout={{ enter: 500, exit: 300 }}>
-              <> {showUnstakedModal && <UnstakeAll title={"unstake_all"} setShowUnstakedModal={setShowUnstakedModal} />}</>{" "}
+              <> {showUnstakedModal && <UnstakeAll title={"unstake_all"} setShowUnstakedModal={setShowUnstakedModal} />}</>
             </CSSTransition>
           )}
           {Mobile && <>{showUnstakedModal && <UnstakeAll title={"unstake_all"} setShowUnstakedModal={setShowUnstakedModal} />}</>}
