@@ -1,20 +1,20 @@
-import Image from "next/future/image";
+import Image from "next/image";
 import { useState } from "react";
 import Link from "next/link";
+import { useMediaQuery } from "react-responsive";
+import { useRouter } from "next/router";
+import { CSSTransition } from "react-transition-group";
+import ConnectButton from "/components/connect_button.js";
+import CartOverlay from "./CartOverlay.jsx";
 import twitter from "../public/images/twitter.svg";
 import discord from "../public/images/discord.svg";
 import medium from "../public/images/medium.svg";
 import cart from "../public/images/cart.svg";
-import { useMediaQuery } from "react-responsive";
-import { useRouter } from "next/router";
-import ConnectButton from "/components/connect_button.js";
 import hamburger from "../public/images/v2/hamburger.png";
 import hamburger_homepage from "../public/images/v2/hamburger_homepage.png";
 import logo_mobile_homepage from "../public/images/v2/logo_mobile_homepage.png";
 import logo_mobile from "../public/images/v2/logo_mobile.png";
 import close from "../public/images/close.svg";
-import CartOverlay from "./CartOverlay.jsx";
-import { CSSTransitionGroup } from "react-transition-group";
 
 export default function Menu(props) {
   const Mobile = useMediaQuery({ query: "(max-width: 768.9px)" });
@@ -26,9 +26,9 @@ export default function Menu(props) {
     <>
       {Mobile && <MobileMenu home={home} setCartVisible={setCartVisible} />}
       {Desktop && <DesktopMenu home={home} setCartVisible={setCartVisible} />}
-      <CSSTransitionGroup transitionName="animationRight" transitionEnterTimeout={300} transitionLeaveTimeout={300}>
-        {cartVisible && <CartOverlay setCartVisible={setCartVisible} />}
-      </CSSTransitionGroup>
+      <CSSTransition classNames="animationRight" timeout={{ enter: 300, exit: 300 }}>
+        <> {cartVisible && <CartOverlay setCartVisible={setCartVisible} />}</>
+      </CSSTransition>
     </>
   );
 }
@@ -41,17 +41,17 @@ export function DesktopMenu(props) {
   return (
     <div className={home ? "desktop_menu home_menu" : "desktop_menu"}>
       <div>
-        <Link href="/">
+        <Link legacyBehavior href="/">
           <span className="logo_link_container">
             <Image priority src={process.env.NEXT_PUBLIC_PREFIX + "/images/v2/hellcats_logo.png"} alt="Hell Cats Logo" width={144} height={62} />
           </span>
         </Link>
       </div>
       <div>
-        <Link href="/about">
+        <Link legacyBehavior href="/about">
           <a className={`${router.pathname === "/about" ? "activeMenu" : "notActiveMenu"}`}>ABOUT</a>
         </Link>
-        <Link href="/staking">
+        <Link legacyBehavior href="/staking">
           <a className={`${router.pathname === "/staking" ? "activeMenu" : "notActiveMenu"}`}>STAKING</a>
         </Link>
         <a className="social_links" target="_blank" rel="noreferrer" href="https://twitter.com/HellCatsNFT">
@@ -113,22 +113,22 @@ function MobileMenuChild(props) {
 
       <ul>
         <li onClick={() => toggleMobileMenu()}>
-          <Link href="/">
+          <Link legacyBehavior href="/">
             <h2 className={`${router.pathname === "/" ? "activeMenu" : ""}`}>HOME</h2>
           </Link>
         </li>
         <li onClick={() => toggleMobileMenu()}>
-          <Link href="/about">
+          <Link legacyBehavior href="/about">
             <h2 className={`${router.pathname === "/about" ? "activeMenu" : ""}`}>ABOUT</h2>
           </Link>
         </li>
         <li onClick={() => toggleMobileMenu()}>
-          <Link href="/cart">
+          <Link legacyBehavior href="/cart">
             <h2 className={`${router.pathname === "/cart" ? "activeMenu" : ""}`}>CART</h2>
           </Link>
         </li>
         <li onClick={() => toggleMobileMenu()}>
-          <Link href="/staking">
+          <Link legacyBehavior href="/staking">
             <h2 className={`${router.pathname === "/staking" ? "activeMenu" : ""}`}>STAKING</h2>
           </Link>
         </li>
@@ -151,7 +151,7 @@ function MobileMenuChild(props) {
 function LogoLink(props) {
   const home = props.home;
   return (
-    <Link href="/">
+    <Link legacyBehavior href="/">
       {home ? (
         <>
           <Image priority src={logo_mobile_homepage} alt="Hell Cats Logo" width={100} height={34} />

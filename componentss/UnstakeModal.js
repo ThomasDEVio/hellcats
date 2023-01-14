@@ -1,7 +1,7 @@
 import closeImg from "../public/images/close.svg";
-import Image from "next/image";
+import Image from "next/legacy/image";
 import styles from "../styles/items.module.css";
-import { WalletContext } from "../components/walletContext";
+import { WalletContext } from "./walletContext";
 import { useContext } from "react";
 import router from "next/router";
 import { Notify } from "notiflix";

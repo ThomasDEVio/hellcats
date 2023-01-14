@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import { CSSTransitionGroup } from "react-transition-group"; 
+import { CSSTransition } from "react-transition-group";
 import styles from "../styles/items.module.css";
 import { useState, useContext } from "react";
 import { WalletContext } from "../components/walletContext";
@@ -85,16 +85,16 @@ export function WalletItem(props) {
       </div>
 
       {Desktop && (
-        <CSSTransitionGroup transitionName="animation" transitionEnterTimeout={300} transitionLeaveTimeout={300}>
-          {showStakedModal && <StakeModal title={props.title} img={props.img} setShowStakedModal={setShowStakedModal} />}
-        </CSSTransitionGroup>
+        <CSSTransition classNames="animation" timeout={{ enter: 500, exit: 300 }}>
+          <> {showStakedModal && <StakeModal title={props.title} img={props.img} setShowStakedModal={setShowStakedModal} />}</>{" "}
+        </CSSTransition>
       )}
       {Mobile && <>{showStakedModal && <StakeModal title={props.title} img={props.img} setShowStakedModal={setShowStakedModal} />}</>}
 
       {Desktop && (
-        <CSSTransitionGroup transitionName="animation" transitionEnterTimeout={300} transitionLeaveTimeout={300}>
-          {showUnstakedModal && <UnstakeModal title={props.title} setStaked={setStaked} setShowUnstakedModal={setShowUnstakedModal} />}
-        </CSSTransitionGroup>
+        <CSSTransition classNames="animation" timeout={{ enter: 500, exit: 300 }}>
+          <>{showUnstakedModal && <UnstakeModal title={props.title} setStaked={setStaked} setShowUnstakedModal={setShowUnstakedModal} />}</>{" "}
+        </CSSTransition>
       )}
       {Mobile && <>{showUnstakedModal && <UnstakeModal title={props.title} setStaked={setStaked} setShowUnstakedModal={setShowUnstakedModal} />}</>}
     </>

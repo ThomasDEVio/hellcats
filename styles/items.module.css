@@ -24,6 +24,7 @@
   line-height: normal;
   margin: 0;
   font-size: 0.8rem;
+  margin-bottom: 5px;
   font-family: Arial, Helvetica, sans-serif;
 }
 .latestItemContainer h5 {
@@ -47,7 +48,7 @@ h4.latestItemTitle {
   width: 100%;
   text-align: center;
   height: auto;
-  margin: auto;
+  margin: 0 auto;
   margin-bottom: max(15px, 1.5vw);
 }
 .latestItemContainer picture img {
@@ -75,6 +76,7 @@ h4.latestItemTitle {
   bottom: 10px;
   font-family: AkiraExpanded;
   width: stretch;
+  max-width: 85%;
 }
 
 .latestItemContainer > div:hover {
@@ -154,7 +156,7 @@ h4.latestItemTitle {
 }
 .MarketplaceModalLeft {
   position: relative;
-  max-width: 30vw;
+  max-width: 40vw;
 }
 .MarketplaceModalLeft img {
   width: 100%;
@@ -192,7 +194,7 @@ h4.latestItemTitle {
   text-transform: uppercase;
   margin: 0;
   line-height: 2.1rem;
-  padding: 0 3% 3%;
+  padding: 0 5% 3% 3%;
 }
 .MarketplaceModalRightSectionLeft form {
   background-color: #fff;
@@ -615,6 +617,9 @@ input.fullWidthNumber[type="number"] {
   width: 500px !important;
   z-index: 60;
 }
+.stakedItem > div{
+  padding-bottom: 45px!important;
+}
 
 @media (max-width: 1000px) {
   .latestItemContainer {
@@ -659,7 +664,7 @@ input.fullWidthNumber[type="number"] {
     zoom: 0.8;
   }
 }
-@media (max-width: 1340px) {
+@media (max-width: 1400px) {
   .walletItem,
   .stakedItem {
     max-width: 33%;
@@ -675,7 +680,7 @@ input.fullWidthNumber[type="number"] {
     zoom: 0.7;
   }
 }
-@media (max-width: 1111px) {
+@media (max-width: 1150px) {
   .latestItemContainer {
     max-width: 50%;
   }
@@ -742,6 +747,12 @@ input.fullWidthNumber[type="number"] {
   }
   .products_arrow {
     display: none;
+  }
+  .checkoutModal h2 {
+    font-size: 1.5rem;
+  }
+  .checkoutModal div h4{
+    font-size: 1rem;
   }
 }
 
@@ -853,6 +864,7 @@ input.fullWidthNumber[type="number"] {
     text-align: center;
     margin: auto;
     font-size: 1rem;
+    max-width: 80%;
   }
   .MarketplaceModalMobileTopSection > .stakeCloseBtn {
     left: 0;
@@ -928,7 +940,7 @@ input.fullWidthNumber[type="number"] {
 
   .marketplaceModal {
     top: 0px;
-    overflow: auto;
+    /* overflow: auto; */
     max-height: 100vh;
   }
   .MarketplaceModalRight {

@@ -4,7 +4,7 @@ import { WalletContext } from "./walletContext";
 import styles from "../styles/tabs.module.css";
 import { useMediaQuery } from "react-responsive";
 import { UnstakeAll } from "./UnstakeModal";
-import { CSSTransitionGroup } from "react-transition-group"; 
+import { CSSTransition } from "react-transition-group";
 
 export default function StakedTab() {
   const [stakedData, setStakedData] = useState([]);
@@ -12,7 +12,7 @@ export default function StakedTab() {
   const [isWalletEmpty, setIsWalletEmpty] = useState();
   const [showUnstakedModal, setShowUnstakedModal] = useState(false);
 
-    const wallet = useContext(WalletContext).account
+  const wallet = useContext(WalletContext).account;
   const Desktop = useMediaQuery({ query: "(min-width: 1000px)" });
   const Mobile = useMediaQuery({ query: "(max-width: 999.9px)" });
 
@@ -22,7 +22,8 @@ export default function StakedTab() {
 
   function getStakedData(wallet) {
     if (wallet?.length === 42) {
-      console.log("getStakedData with wallet " + wallet);
+      if (process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development") console.log("getStakedData with wallet " + wallet);
+
       const controller = new AbortController();
       const signal = controller.signal;
 
@@ -82,24 +83,15 @@ export default function StakedTab() {
         <div className={styles.emptyWallet}>
           <h2>This wallet does not have any nfts staked!</h2>
           <h5>
-            The staking system is reserved exclusively for members of HellCats
-            &amp; HellHounds. You can find your Cats &amp; Hounds on{" "}
+            The staking system is reserved exclusively for members of HellCats &amp; HellHounds. You can find your Cats &amp; Hounds on{" "}
             <b>OnePlanet</b>
           </h5>
 
           <div>
-            <a
-              href="https://www.oneplanetnft.io/collections/items/0x09421f533497331e1075fdca2a16e9ce3f52312b"
-              rel="noreferrer"
-              target="_blank"
-            >
+            <a href="https://www.oneplanetnft.io/collections/items/0x09421f533497331e1075fdca2a16e9ce3f52312b" rel="noreferrer" target="_blank">
               BUY HELLCATS
             </a>
-            <a
-              href="https://www.oneplanetnft.io/collections/items/0x895a23ebb9dae1abd34eaae2e11db3ee6233071a"
-              rel="noreferrer"
-              target="_blank"
-            >
+            <a href="https://www.oneplanetnft.io/collections/items/0x895a23ebb9dae1abd34eaae2e11db3ee6233071a" rel="noreferrer" target="_blank">
               BUY HELLHOUNDS
             </a>
           </div>
@@ -108,35 +100,16 @@ export default function StakedTab() {
       {isWalletEmpty === "false" && (
         <>
           {Desktop && (
-            <CSSTransitionGroup
-              transitionName="animation"
-              transitionEnterTimeout={300}
-              transitionLeaveTimeout={300}
-            >
-              {showUnstakedModal && (
-                <UnstakeAll
-                  title={"unstake_all"}
-                  setShowUnstakedModal={setShowUnstakedModal}
-                />
-              )}
-            </CSSTransitionGroup>
+            <CSSTransition classNames="animation" timeout={{ enter: 500, exit: 300 }}>
+              <> {showUnstakedModal && <UnstakeAll title={"unstake_all"} setShowUnstakedModal={setShowUnstakedModal} />}</>{" "}
+            </CSSTransition>
           )}
-          {Mobile && (
-            <>
-              {showUnstakedModal && (
-                <UnstakeAll
-                  title={"unstake_all"}
-                  setShowUnstakedModal={setShowUnstakedModal}
-                />
-              )}
-            </>
-          )}
+          {Mobile && <>{showUnstakedModal && <UnstakeAll title={"unstake_all"} setShowUnstakedModal={setShowUnstakedModal} />}</>}
 
           {Desktop && (
             <div className={styles.stakeAllDesktopContainer}>
               <p>
-                {stakedData.length}{" "}
-                {stakedData.length > 1 ? <>Items</> : <>Item</>}
+                {stakedData.length} {stakedData.length > 1 ? <>Items</> : <>Item</>}
               </p>
               <button
                 className="red_button"

@@ -4,7 +4,7 @@ import { WalletItem } from "./WalletItem";
 import styles from "../styles/tabs.module.css";
 import { useMediaQuery } from "react-responsive";
 import StakeModal from "./StakeModal";
-import { CSSTransitionGroup } from "react-transition-group"; 
+import { CSSTransition } from "react-transition-group";
 import { useRouter } from "next/router";
 import { Notify } from "notiflix/build/notiflix-notify-aio";
 
@@ -23,7 +23,7 @@ export default function WalletTab() {
 
   useEffect(() => {
     if (wallet?.length === 42) {
-      console.log("getWallet with wallet " + wallet);
+      if (process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development") console.log("getWallet with wallet " + wallet);
       const controller = new AbortController();
       const signal = controller.signal;
 
@@ -104,7 +104,7 @@ export default function WalletTab() {
           }, 1000);
         });
     } catch (error) {
-      Notify.failue("Error staking all @ File support ticket on Discord please!")
+      Notify.failue("Error staking all @ File support ticket on Discord please!");
       console.log(error);
     }
   }
@@ -115,9 +115,9 @@ export default function WalletTab() {
       {isWalletEmpty === "false" && (
         <>
           {Desktop && (
-            <CSSTransitionGroup transitionName="animation" transitionEnterTimeout={300} transitionLeaveTimeout={300}>
-              {showStakedModal && <StakeModal title={"stake_all"} setShowStakedModal={setShowStakedModal} />}
-            </CSSTransitionGroup>
+            <CSSTransition classNames="animation" timeout={{ enter: 500, exit: 300 }}>
+              <> {showStakedModal && <StakeModal title={"stake_all"} setShowStakedModal={setShowStakedModal} />}</>{" "}
+            </CSSTransition>
           )}
           {Mobile && <>{showStakedModal && <StakeModal title={"stake_all"} setShowStakedModal={setShowStakedModal} />}</>}
 
@@ -159,8 +159,6 @@ export default function WalletTab() {
     </div>
   );
 }
-
-
 
 function EmptyWallet() {
   return (

@@ -1,34 +1,59 @@
 import "../styles/globals.css";
 import "../styles/fonts.css";
 import Head from "next/head";
-import Menu from "../components/menu.jsx";
+import dynamic from "next/dynamic";
 import React, { useState, useEffect } from "react";
-import { useRouter } from "next/router";
 import Script from "next/script";
-import { WalletContextProvider } from "../components/walletContext";
 import { Provider } from "react-redux";
 import { store } from "../redux/store";
+import { WalletContextProvider } from "../components/walletContext";
 
-import { EthereumClient, modalConnectors, walletConnectProvider } from "@web3modal/ethereum";
-import { configureChains, createClient, WagmiConfig } from "wagmi";
+// import { EthereumClient, modalConnectors, walletConnectProvider } from "@web3modal/ethereum";
+// import { configureChains, createClient, WagmiConfig } from "wagmi";
+// import { polygon } from "wagmi/chains";
+import { useRouter } from "next/router";
+const Menu = dynamic(() => import("../components/menu"));
 
-import { polygon } from "wagmi/chains";
+// export const projectId = process.env.NEXT_PUBLIC_PROJECT_ID;
+// // 2. Configure wagmi client
+// const chains = [polygon];
+// const { provider } = configureChains(chains, [walletConnectProvider({ projectId })]);
+// export const wagmiClient = createClient({
+//   autoConnect: true,
+//   connectors: modalConnectors({ appName: "web3Modal", chains }),
+//   provider,
+// });
+// // 3. Configure modal ethereum client
+// export const ethereumClient = new EthereumClient(wagmiClient, chains);
 
-export const projectId = process.env.NEXT_PUBLIC_PROJECT_ID;
+function MyApp({ Component, pageProps }) {
+  const router = useRouter();
+  return (
+    <>
+      <Head>
+        <title>HellCats</title>
+        <meta name="description" content="HellCats official website #RAISEHELL" />
+        <link rel="icon" href={process.env.NEXT_PUBLIC_PREFIX + "/favicon.png"} />
+      </Head>
 
-// 2. Configure wagmi client
-const chains = [polygon];
-const { provider } = configureChains(chains, [walletConnectProvider({ projectId })]);
-export const wagmiClient = createClient({
-  autoConnect: true,
-  connectors: modalConnectors({ appName: "web3Modal", chains }),
-  provider,
-});
+      <Script strategy="lazyOnload" src="https://plausible.thomasdev.io/js/plausible.js" />
 
-// 3. Configure modal ethereum client
-export const ethereumClient = new EthereumClient(wagmiClient, chains);
+      <Provider store={store}>
+        {/* <WagmiConfig client={wagmiClient}> */}
+        <WalletContextProvider>
+          <ClientOnly>{router.pathname === "/" ? <Menu home={true} /> : <Menu />}</ClientOnly>
+          <div>
+            <Component {...pageProps} />
+          </div>
+        </WalletContextProvider>
 
-export function ClientOnly({ children, ...delegated }) {
+        {/* </WagmiConfig> */}
+      </Provider>
+    </>
+  );
+}
+
+export function ClientOnly({ children }) {
   const [hasMounted, setHasMounted] = useState(false);
   useEffect(() => {
     setHasMounted(true);
@@ -36,41 +61,7 @@ export function ClientOnly({ children, ...delegated }) {
   if (!hasMounted) {
     return null;
   }
-  return <div {...delegated}>{children}</div>;
-}
-
-function MyApp({ Component, pageProps }) {
-  const router = useRouter();
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    setReady(true);
-  }, []);
-
-  return (
-    <Provider store={store}>
-      <ClientOnly>
-        <Head>
-          <title>HellCats</title>
-          <meta name="description" content="HellCats official website #RAISEHELL" />
-          <link rel="icon" href={process.env.NEXT_PUBLIC_PREFIX + "/favicon.png"} />
-        </Head>
-
-        <Script strategy="lazyOnload" src="https://plausible.thomasdev.io/js/plausible.js" />
-
-        <WalletContextProvider>
-          {router.pathname === "/" ? <Menu home={true} /> : <Menu />}
-          <Component {...pageProps} />
-        </WalletContextProvider>
-
-          {/* <WagmiConfig client={wagmiClient}>
-            {router.pathname === "/" ? <Menu home={true} /> : <Menu />}
-            <Component {...pageProps} />
-          </WagmiConfig> */}
-
-      </ClientOnly>
-    </Provider>
-  );
+  return <>{children}</>;
 }
 
 export default MyApp;

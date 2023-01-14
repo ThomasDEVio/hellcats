@@ -1,6 +1,9 @@
 import styles from "../styles/Staking.module.css";
 import Tabs from "../components/tabs.jsx";
+// import dynamic from "next/dynamic";
+// const Tabs = dynamic(() => import("../components/tabs.jsx"), { ssr: false });
 import prisma from "../components/prisma";
+import { ClientOnly } from "./_app";
 
 function percentage(partialValue, totalValue) {
   return parseInt((100 * parseInt(partialValue)) / parseInt(totalValue));
@@ -46,12 +49,12 @@ export async function getServerSideProps() {
 
 export function Staking(props) {
   return (
-    <>
+    <ClientOnly>
       <div className={styles.Staking_container + " container staking_container"}>
         <h1 className="stakingHeader">staking &amp; rewards</h1>
         <Tabs props={props} />
       </div>
-    </>
+    </ClientOnly>
   );
 }
 

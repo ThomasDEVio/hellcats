@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "next/legacy/image";
 import styles from "../styles/items.module.css";
 import closeImg from "../public/images/close.svg";
 import { useRef, useState } from "react";
@@ -14,9 +14,14 @@ export default function MerchModal(props) {
   const totalItemsPrice = cart.reduce((accumulator, item) => accumulator + item.product.itemQuantity * item.product.item.price, 0);
 
   const SubmitButton = useRef(null);
+  const checkoutButton = useRef(null);
 
   function handleClick() {
     SubmitButton.current.click();
+    checkoutButton.current.disabled = true;
+    setTimeout(() => {
+      checkoutButton.current.disabled = false;
+    }, 3000);
   }
   function handleSelectChange(e) {
     const country = e.target.value;
@@ -57,7 +62,7 @@ export default function MerchModal(props) {
       window.location.href = process.env.NEXT_PUBLIC_PREFIX;
     } else {
       Notify.failure("Order failed! If you have paid, please contact us on Discord! Thank you for your support!");
-      Notify.failure(handleMerchBuyResponse);
+      handleMerchBuyResponse != undefined && Notify.failure(handleMerchBuyResponse);
     }
   }
   return (
@@ -197,6 +202,7 @@ export default function MerchModal(props) {
             {userTotalTMT >= totalItemsPrice ? (
               <>
                 <button
+                ref={checkoutButton}
                   className={styles.stakeButtons + " red_button"}
                   onClick={() => {
                     handleClick();

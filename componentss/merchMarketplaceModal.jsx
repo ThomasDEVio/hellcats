@@ -1,11 +1,11 @@
-import Image from "next/image";
+import Image from "next/legacy/image";
 import { useEffect, useState } from "react";
 import styles from "../styles/items.module.css";
 import closeImg from "../public/images/close.svg";
 import { ProductSlider } from "./productSlider";
 import FullWidthNumberForm from "./fullWidthNumberForm.jsx";
 import { useMediaQuery } from "react-responsive";
-import closeLeft_arrow from "../public/images/staking/closeLeft_arrow.png";
+import closeLeftArrow from "../public/images/staking/closeLeftArrow.png";
 import SelectSize from "./SelectSize";
 
 import { useDispatch } from "react-redux";
@@ -71,7 +71,7 @@ export default function MerchMarketplaceModal(props) {
                 setShowMarketplaceModal(false);
               }}
             >
-              <Image src={closeLeft_arrow} width="11px" height="17px" alt="Close" />
+              <Image src={closeLeftArrow} width="11px" height="17px" alt="Close" />
             </button>
             <h3>{item.title}</h3>
           </div>

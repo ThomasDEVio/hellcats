@@ -5,16 +5,11 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Slider from "react-slick";
 import { useMediaQuery } from "react-responsive";
-import ImageRaw from "next/future/image";
-import {
-  Accordion,
-  AccordionItem,
-  AccordionItemHeading,
-  AccordionItemButton,
-  AccordionItemPanel,
-} from "react-accessible-accordion";
+import ImageRaw from "next/image";
+import { Accordion, AccordionItem, AccordionItemHeading, AccordionItemButton, AccordionItemPanel } from "react-accessible-accordion";
 import VisibilitySensor from "react-visibility-sensor";
 import parse from "html-react-parser";
+import { ClientOnly } from "./_app";
 
 import taylor from "../public/images/v2/team_members/taylor.jpg";
 import dimitri from "../public/images/v2/team_members/dimitri.jpg";
@@ -50,7 +45,7 @@ import vision_two from "../public/images/v2/vision_2.png";
 import vision_three from "../public/images/v2/vision_3.png";
 
 import one_planet from "../public/images/v2/one_planet.png";
-import polygon from '../public/images/v2/polygon.png'
+import polygon from "../public/images/v2/polygon.png";
 // import partner_tba from "../public/images/v2/partner_tba.svg";
 import mobile_lower_image from "../public/images/v2/mobile_lower_image.jpg";
 import image_desktop from "../public/images/v2/about_desktop.jpg";
@@ -88,8 +83,7 @@ const FAQ_text = {
   },
   5: {
     question: "How does staking work?",
-    answer:
-      "You can read about staking in our blog, <a target='__blank' href='https://hellcatsnft.medium.com/'>here!</a>",
+    answer: "You can read about staking in our blog, <a target='__blank' href='https://hellcatsnft.medium.com/'>here!</a>",
   },
 };
 
@@ -145,47 +139,47 @@ export default function Home() {
               </div>
             </VisibilitySensor>
             <p>
-              The HellCats and HellHounds are a band of rag-tag degenerate outcasts. Shunned by society, these rascals
-              define their own path in the world. Together they are The Troublemakers, a brand born in the metaverse,
-              built from the ground up by its&nbsp;community.
+              The HellCats and HellHounds are a band of rag-tag degenerate outcasts. Shunned by society, these rascals define their own path in the
+              world. Together they are The Troublemakers, a brand born in the metaverse, built from the ground up by its&nbsp;community.
             </p>
             <p>
-              A collection of 2,500 HellCats and 5,000 HellHounds that opens the doors to The Clubhouse, an exclusive
-              community that extends far beyond the digital world. From brand partnerships to limited edition clothing
-              drops, live events to comic books and animations, The Troublemakers aims to push the boundaries of web3
-              brands to become a formidable force in both media and pop&nbsp;culture.
+              A collection of 2,500 HellCats and 5,000 HellHounds that opens the doors to The Clubhouse, an exclusive community that extends far
+              beyond the digital world. From brand partnerships to limited edition clothing drops, live events to comic books and animations, The
+              Troublemakers aims to push the boundaries of web3 brands to become a formidable force in both media and pop&nbsp;culture.
             </p>
             <p>
-              The Clubhouse is a place where anyone can call home. A place where outcasts can find a sense of belonging
-              and friendship. A place where Community, Collaboration and Creativity collides to redefine the world as
-              we&nbsp;know&nbsp;it.
+              The Clubhouse is a place where anyone can call home. A place where outcasts can find a sense of belonging and friendship. A place where
+              Community, Collaboration and Creativity collides to redefine the world as we&nbsp;know&nbsp;it.
             </p>
 
             <p>Come join the Club, it’s time to&nbsp;#RaiseHell.</p>
 
-            {Mobile && (
-              <div className={styles.clubhouse_slider_container}>
-                <TroubleSlider />
+            <ClientOnly>
+              {Mobile && (
+                <div className={styles.clubhouse_slider_container}>
+                  <TroubleSlider />
+                </div>
+              )}
+            </ClientOnly>
+          </div>
+          <ClientOnly>
+            {Desktop && (
+              <div className={styles.about_images_container}>
+                <div>
+                  <ImageRaw priority src={about_1} alt="" />
+                </div>
+                <div>
+                  <ImageRaw priority src={about_2} alt="" />
+                </div>
+                <div>
+                  <ImageRaw priority src={about_3} alt="" />
+                </div>
+                <div>
+                  <ImageRaw priority src={about_4} alt="" />
+                </div>
               </div>
             )}
-          </div>
-
-          {Desktop && (
-            <div className={styles.about_images_container}>
-              <div>
-                <ImageRaw priority src={about_1} alt="" />
-              </div>
-              <div>
-                <ImageRaw priority src={about_2} alt="" />
-              </div>
-              <div>
-                <ImageRaw priority src={about_3} alt="" />
-              </div>
-              <div>
-                <ImageRaw priority src={about_4} alt="" />
-              </div>
-            </div>
-          )}
+          </ClientOnly>
         </div>
 
         <HorizontalTextSlider />
@@ -195,26 +189,26 @@ export default function Home() {
         <FAQ setState={setState} />
       </div>
 
-      {Mobile && <ImageRaw src={mobile_lower_image} alt="" className={styles.large_fullwidth_image} />}
-      {Desktop && (
-        <div className={styles.large_fullwidth_image_container}>
-          <ImageRaw src={image_desktop} alt="" className={styles.large_fullwidth_image} />
-        </div>
-      )}
-      {Desktop && (
-        <div className={styles.clubhouse_indicators}>
-          <ul>
-            <a href="#club" className={"cluhouse_indicator " + clubhouse_indicator_1}></a>
-            <a href="#about" className={"cluhouse_indicator " + clubhouse_indicator_2}></a>
-            <a href="#team" className={"cluhouse_indicator " + clubhouse_indicator_3}></a>
-            <a href="#faq" className={"cluhouse_indicator " + clubhouse_indicator_4}></a>
-          </ul>
-        </div>
-      )}
+      <ClientOnly>
+        {Mobile && <ImageRaw src={mobile_lower_image} alt="" className={styles.large_fullwidth_image} />}
+        {Desktop && (
+          <div className={styles.large_fullwidth_image_container}>
+            <ImageRaw src={image_desktop} alt="" className={styles.large_fullwidth_image} />
+          </div>
+        )}
+        {Desktop && (
+          <div className={styles.clubhouse_indicators}>
+            <ul>
+              <a href="#club" className={"cluhouse_indicator " + clubhouse_indicator_1}></a>
+              <a href="#about" className={"cluhouse_indicator " + clubhouse_indicator_2}></a>
+              <a href="#team" className={"cluhouse_indicator " + clubhouse_indicator_3}></a>
+              <a href="#faq" className={"cluhouse_indicator " + clubhouse_indicator_4}></a>
+            </ul>
+          </div>
+        )}
+      </ClientOnly>
     </>
   );
-
- 
 }
 function TroubleSection(props) {
   const setState = props.setState;
@@ -229,17 +223,19 @@ function TroubleSection(props) {
           <h2 className="subtitle">About</h2>
         </VisibilitySensor>
         <p>
-          In making our mark in web3 and the metaverse, the Troublemakers brand is guided by three fundamental
-          principles: Community, Collaboration and Creativity
+          In making our mark in web3 and the metaverse, the Troublemakers brand is guided by three fundamental principles: Community, Collaboration
+          and Creativity
         </p>
       </div>
-      <TroubleSliderVision />
+      <ClientOnly>
+        <TroubleSliderVision />
+      </ClientOnly>
     </>
   );
 }
 
 function Team(props) {
-  const {setState} = props;
+  const { setState } = props;
   const Mobile = useMediaQuery({ query: "(max-width: 768.9px)" });
   const Desktop = useMediaQuery({ query: "(min-width: 769.9px)" });
   return (
@@ -254,17 +250,19 @@ function Team(props) {
         </h2>
       </VisibilitySensor>
       <p>
-        Initially conceptualized by Taylor and Dimitri, the core team behind HellCats, HellHounds and Troublemakers is
-        a multinational collective hailing from across the continents from Australia, North America and Asia.
+        Initially conceptualized by Taylor and Dimitri, the core team behind HellCats, HellHounds and Troublemakers is a multinational collective
+        hailing from across the continents from Australia, North America and Asia.
       </p>
-      {Mobile && <TeamCarousel />}
-      {Desktop && (
-        <div className={styles.team_grid}>
-          <section>
-            <AllTeamMembers />
-          </section>
-        </div>
-      )}
+      <ClientOnly>
+        {Mobile && <TeamCarousel />}
+        {Desktop && (
+          <div className={styles.team_grid}>
+            <section>
+              <AllTeamMembers />
+            </section>
+          </div>
+        )}
+      </ClientOnly>
     </div>
   );
 }
@@ -273,22 +271,10 @@ function AllTeamMembers() {
   return (
     <>
       <div>
-        <TeamMember
-          hover_src={hover_taylor}
-          src={taylor}
-          role="Co-Founder"
-          name="Taylor Arnold"
-          desc="Started HellCats as a way to make friends."
-        />
+        <TeamMember hover_src={hover_taylor} src={taylor} role="Co-Founder" name="Taylor Arnold" desc="Started HellCats as a way to make friends." />
       </div>
       <div>
-        <TeamMember
-          hover_src={hover_dimitri}
-          src={dimitri}
-          role="Co-Founder"
-          name="Dimitri Panotis"
-          desc="Travels to unknown territories."
-        />
+        <TeamMember hover_src={hover_dimitri} src={dimitri} role="Co-Founder" name="Dimitri Panotis" desc="Travels to unknown territories." />
       </div>
       <div>
         <TeamMember
@@ -319,13 +305,7 @@ function AllTeamMembers() {
         />
       </div>
       <div>
-        <TeamMember
-          hover_src={hover_jake}
-          src={jake}
-          role="Art Director"
-          name="Jake Mackessy"
-          desc="Used up eight of his nine lives..."
-        />
+        <TeamMember hover_src={hover_jake} src={jake} role="Art Director" name="Jake Mackessy" desc="Used up eight of his nine lives..." />
       </div>
       <div>
         <TeamMember
@@ -355,13 +335,7 @@ function AllTeamMembers() {
         />
       </div>
       <div>
-        <TeamMember
-          hover_src={hover_viv}
-          src={viv}
-          role="Creative Writer"
-          name="Viv Medeiros"
-          desc="Expert at Zoning Out."
-        />
+        <TeamMember hover_src={hover_viv} src={viv} role="Creative Writer" name="Viv Medeiros" desc="Expert at Zoning Out." />
       </div>
       <div>
         <TeamMember
@@ -394,14 +368,14 @@ function Partners() {
             PARTNERS
           </h2>
           <p>
-            Collaboration is a key factor for every project&lsquo;s success. We are proud to say that we are backed by
-            the best partners who can help take our community, brand and IP to the next&nbsp;level.
+            Collaboration is a key factor for every project&lsquo;s success. We are proud to say that we are backed by the best partners who can help
+            take our community, brand and IP to the next&nbsp;level.
           </p>
         </span>
         <div>
           <ImageRaw alt="OnePlanet" src={one_planet} />
           {/* <ImageRaw alt="TBA" src={partner_tba} /> */}
-          <ImageRaw alt='Polygon' src={polygon} />
+          <ImageRaw alt="Polygon" src={polygon} />
         </div>
       </div>
     </div>
@@ -422,12 +396,12 @@ function FAQ(props) {
         </h2>
       </VisibilitySensor>
       <p>
-        In this section you will find all the most common questions we are asked and of course the answers to them! If
-        you have additional questions, we are always on Discord and ready to answer&nbsp;everything.
+        In this section you will find all the most common questions we are asked and of course the answers to them! If you have additional questions,
+        we are always on Discord and ready to answer&nbsp;everything.
       </p>
       <Accordion className={styles.accordion_class} allowZeroExpanded>
         {Object.entries(FAQ_text).map(([key, value]) => (
-          <AccordionItem key={key} eventKey={key + 1}>
+          <AccordionItem key={key}>
             <AccordionItemHeading>
               <AccordionItemButton>
                 <span className="zIndexOne">{value.question}</span>
@@ -551,13 +525,7 @@ export class TeamCarousel extends Component {
             />
           </div>
           <div>
-            <TeamMember
-              hover_src={hover_dimitri}
-              src={dimitri}
-              role="Co-Founder"
-              name="Dimitri Panotis"
-              desc="Travels to unknown territories."
-            />
+            <TeamMember hover_src={hover_dimitri} src={dimitri} role="Co-Founder" name="Dimitri Panotis" desc="Travels to unknown territories." />
           </div>
           <div>
             <TeamMember
@@ -588,13 +556,7 @@ export class TeamCarousel extends Component {
             />
           </div>
           <div>
-            <TeamMember
-              hover_src={hover_jake}
-              src={jake}
-              role="Art Director"
-              name="Jake Mackessy"
-              desc="Used up eight of his nine lives..."
-            />
+            <TeamMember hover_src={hover_jake} src={jake} role="Art Director" name="Jake Mackessy" desc="Used up eight of his nine lives..." />
           </div>
           <div>
             <TeamMember
@@ -624,13 +586,7 @@ export class TeamCarousel extends Component {
             />
           </div>
           <div>
-            <TeamMember
-              hover_src={hover_viv}
-              src={viv}
-              role="Creative Writer"
-              name="Viv Medeiros"
-              desc="Expert at Zoning Out."
-            />
+            <TeamMember hover_src={hover_viv} src={viv} role="Creative Writer" name="Viv Medeiros" desc="Expert at Zoning Out." />
           </div>
           <div>
             <TeamMember
@@ -723,38 +679,37 @@ export class TroubleSliderVision extends Component {
         <Slider {...trouble_slider_vision_settings}>
           <div>
             <EachVision number="01" title="DIGITAL" src={vision_one}>
-              As individuals, we are degenerate outcasts. But with NFTs and the power of digital ownership, we aim to
-              create a decentralized brand built by the community. A living and breathing collective of people in the
-              Metaverse.
+              As individuals, we are degenerate outcasts. But with NFTs and the power of digital ownership, we aim to create a decentralized brand
+              built by the community. A living and breathing collective of people in the Metaverse.
               <br />
-              HellCats and HellHounds are the first pioneers, the ones who are brave enough to venture out and push the
-              boundaries of what is possible.
+              HellCats and HellHounds are the first pioneers, the ones who are brave enough to venture out and push the boundaries of what is
+              possible.
               <br />
-              With that said, it won’t be smooth sailing. The road will be bumpy and we will face many trials and
-              tribulations, but one thing for sure is that we stick together.
+              With that said, it won’t be smooth sailing. The road will be bumpy and we will face many trials and tribulations, but one thing for sure
+              is that we stick together.
             </EachVision>
           </div>
           <div>
             <EachVision number="02" title="PHYSICAL" src={vision_two}>
-              Beyond the digital realm of the metaverse, the Troublemakers aim to transcend into the merch world. For
-              those who’ve spent too much time in the metaverse, we refer to this meatspace as ‘IRL’.
+              Beyond the digital realm of the metaverse, the Troublemakers aim to transcend into the merch world. For those who’ve spent too much time
+              in the metaverse, we refer to this meatspace as ‘IRL’.
               <br />
-              With creativity and collaboration, we want to connect our community and its brand with the real world
-              through art, clothing and events. We aim to forge real partnerships to bring the most value to our brand.
+              With creativity and collaboration, we want to connect our community and its brand with the real world through art, clothing and events.
+              We aim to forge real partnerships to bring the most value to our brand.
               <br />
-              Spending too much time in the metaverse can make us feel out of touch with IRL, we want to connect with
-              our community on the deepest level.
+              Spending too much time in the metaverse can make us feel out of touch with IRL, we want to connect with our community on the deepest
+              level.
             </EachVision>
           </div>
           <div>
             <EachVision number="03" title="WORLD AND LORE" src={vision_three}>
-              Just like us as individuals, every HellCat and HellHound has a story. We want to share that story with the
-              world, be it through art&nbsp;&&nbsp;comics or even other avenues such as film&nbsp;&&nbsp;animation.
+              Just like us as individuals, every HellCat and HellHound has a story. We want to share that story with the world, be it through
+              art&nbsp;&&nbsp;comics or even other avenues such as film&nbsp;&&nbsp;animation.
               <br />
               The Cat Caper comic marks the first glimpse into the world of the Troublemakers and who they are.
               <br />
-              Through the expansion of the Troublemakers universe, lore and our community, we aim to be a formidable
-              force in media and pop culture as THE brand of the metaverse.
+              Through the expansion of the Troublemakers universe, lore and our community, we aim to be a formidable force in media and pop culture as
+              THE brand of the metaverse.
             </EachVision>
           </div>
         </Slider>

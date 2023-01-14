@@ -12,13 +12,15 @@ export default async function handle(req, res) {
       let transactionHash, wallet;
       if (status === "pending") {
         transactionHash = transaction.hash;
-        wallet = transaction.from;
+        wallet = transaction.from.toLowerCase();
       } else if (status === "confirmed") {
         transactionHash = transaction.transactionHash;
-        wallet = transaction.from;
+        wallet = transaction.from.toLowerCase();
       }
 
       let signedMessage = getCookie(wallet, { req, res });
+      console.log(signedMessage)
+      if(!signedMessage)         return res.status(500).json("Error"); 
       const verified = ethers.utils
         .verifyMessage(process.env.NEXT_PUBLIC_SIGN_MESSAGE, signedMessage)
         .toLocaleLowerCase();

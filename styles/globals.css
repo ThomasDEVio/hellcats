@@ -1028,30 +1028,29 @@ h5 {
   opacity: 0.01;
 }
 
-.animation-enter-active {
+.animation-enter.animation-enter-active {
   opacity: 1;
   transition: opacity 300ms ease-in;
 }
 
-.animation-leave {
+.animation-exit {
   opacity: 1;
 }
 
-.animation-leave-active {
+.animation-exit.animation-exit-active {
   opacity: 0.01;
-  transition: opacity 300ms ease-out;
+  transition: opacity 300ms ease-in;
 }
 
 .animationRight-enter {
   transform: translateX(100%);
   -webkit-transform: translateX(100%);
 }
-.animationRight-enter-active {
+.animationRight-enter.animationRight-enter-active {
   animation: slide-in 0.2s forwards;
   -webkit-animation: slide-in 0.2s forwards;
 }
-.animationRight-leave,
-.animationRight-leave-active {
+.animationRight-exit.animationRight-exit-active {
   animation: slide-out 0.2s forwards;
   -webkit-animation: slide-out 0.2s forwards;
 }

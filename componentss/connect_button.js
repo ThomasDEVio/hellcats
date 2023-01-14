@@ -1,17 +1,18 @@
-import WalletConnectProvider from "@walletconnect/web3-provider";
-import { useContext, useState, useCallback, useEffect } from "react";
-import { WalletContext } from "../components/walletContext";
+import { useContext, useState, useCallback, useEffect, useLayoutEffect } from "react";
+import { WalletContext } from "./walletContext";
 import { setCookie, getCookie, deleteCookie } from "cookies-next";
 import styles from "../styles/items.module.css";
-import Image from "next/image";
+import Image from "next/legacy/image";
 import closeImg from "../public/images/close.svg";
-import { Web3Button, Web3Modal, Web3NetworkSwitch } from "@web3modal/react";
-import { ethereumClient, projectId } from "../pages/_app";
+// import { Web3Button, Web3Modal, Web3NetworkSwitch } from "@web3modal/react";
+// import { ethereumClient, projectId } from "../pages/_app";
 
-import { useSignMessage } from 'wagmi'
+// import { useSignMessage } from 'wagmi'
 
 /* eslint-disable  */
-
+async function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
 export default function WalletConnect() {
   const wallet = useContext(WalletContext);
   const [provider, setProvider] = useState();
@@ -25,7 +26,16 @@ export default function WalletConnect() {
   //   },
   // })
 
- 
+  useLayoutEffect(() => {
+    if (!window.ethereum) {
+      const walletFromCookie = getCookie("wallet");
+      if (walletFromCookie !== undefined) {
+        connectCTA();
+      }
+      return;
+    }
+  }, []);
+
   useEffect(() => {
     if (!window.ethereum) {
       // Nothing to do here... no ethereum provider found
@@ -54,7 +64,7 @@ export default function WalletConnect() {
 
   useEffect(() => {
     if (tempWallet !== undefined) {
-      // signMessage({ provider, account: tempWallet });
+      signMessage({ provider, account: tempWallet });
     }
   }, [tempWallet, setShowMobileSignModal, provider]);
 
@@ -96,74 +106,74 @@ export default function WalletConnect() {
       </div>
     );
   }
-  // const signMessage = useCallback(
-  //   async ({ provider, account }) => {
-  //     let sign, accountSavedInCookie;
-  //     if (account) {
-  //       console.log("Trying to connect user  " + account);
-  //       accountSavedInCookie = getCookie(account);
-  //     } else {
-  //       const accounts = await window.ethereum.request({
-  //         method: "eth_requestAccounts",
-  //         params: [{ eth_accounts: {} }],
-  //       });
-  //       account = accounts[0]?.toLowerCase();
-  //     }
-  //     const msg = `0x${Buffer.from(process.env.NEXT_PUBLIC_SIGN_MESSAGE).toString("hex")}`;
+  const signMessage = useCallback(
+    async ({ provider, account }) => {
+      let sign, accountSavedInCookie;
+      if (account) {
+        console.log("Trying to connect user  " + account);
+        accountSavedInCookie = getCookie(account);
+      } else {
+        const accounts = await window.ethereum.request({
+          method: "eth_requestAccounts",
+          params: [{ eth_accounts: {} }],
+        });
+        account = accounts[0]?.toLowerCase();
+      }
+      const msg = `0x${Buffer.from(process.env.NEXT_PUBLIC_SIGN_MESSAGE).toString("hex")}`;
 
-  //     if (!accountSavedInCookie) {
-  //       if (!showMobileSignModal) {
-  //         setShowMobileSignModal(true);
-  //         return;
-  //       }
-  //       if (provider) {
-  //         try {
-  //           sign = await provider.send("personal_sign", [msg, account]);
-  //           if (sign) {
-  //             setCookie(account, sign);
-  //             setShowMobileSignModal(false);
-  //           }
-  //         } catch (error) {
-  //           console.log("Error signing message walletconnect");
-  //           console.log(account);
-  //           console.log(error);
-  //           console.log(provider);
-  //           return;
-  //         }
-  //       } else {
-  //         try {
-  //           sign = await window.ethereum.request({
-  //             method: "personal_sign",
-  //             params: [msg, account],
-  //           });
-  //           setCookie(account, sign);
-  //         } catch (err) {
-  //           console.log(account);
-  //           console.error(err);
-  //           return;
-  //         }
-  //       }
-  //     } else {
-  //       console.log("Account already signed");
-  //       sign = accountSavedInCookie;
-  //     }
+      if (!accountSavedInCookie) {
+        if (!showMobileSignModal) {
+          setShowMobileSignModal(true);
+          return;
+        }
+        if (provider) {
+          try {
+            sign = await provider.send("personal_sign", [msg, account]);
+            if (sign) {
+              setCookie(account, sign);
+              setShowMobileSignModal(false);
+            }
+          } catch (error) {
+            console.log("Error signing message walletconnect");
+            console.log(account);
+            console.log(error);
+            console.log(provider);
+            return;
+          }
+        } else {
+          try {
+            sign = await window.ethereum.request({
+              method: "personal_sign",
+              params: [msg, account],
+            });
+            setCookie(account, sign);
+          } catch (err) {
+            console.log(account);
+            console.error(err);
+            return;
+          }
+        }
+      } else {
+        console.log("Account already signed");
+        sign = accountSavedInCookie;
+      }
 
-  //     if (sign == undefined) return;
-  //     fetch(process.env.NEXT_PUBLIC_WHOLEPATH_FETCH + "/api/verifyFromMessage?signedMessage=" + sign)
-  //       .then((res) => res.json())
-  //       .then(async (result) => {
-  //         setShowMobileSignModal(false);
-  //         if (result.verified === account) {
-  //           wallet.setAccount(account);
-  //         } else {
-  //           console.log("Accounts do not match , deleting cookie & trying again " + account + " " + result.verified);
-  //           deleteCookie(account);
-  //           signMessage({ account });
-  //         }
-  //       });
-  //   },
-  //   [wallet, setShowMobileSignModal, showMobileSignModal]
-  // );
+      if (sign == undefined) return;
+      fetch(process.env.NEXT_PUBLIC_WHOLEPATH_FETCH + "/api/verifyFromMessage?signedMessage=" + sign)
+        .then((res) => res.json())
+        .then(async (result) => {
+          setShowMobileSignModal(false);
+          if (result.verified === account) {
+            wallet.setAccount(account);
+          } else {
+            console.log("Accounts do not match , deleting cookie & trying again " + account + " " + result.verified);
+            deleteCookie(account);
+            signMessage({ account });
+          }
+        });
+    },
+    [wallet, setShowMobileSignModal, showMobileSignModal]
+  );
 
   function WalletButton(props) {
     const [text, setText] = useState(props.text);
@@ -212,6 +222,7 @@ export default function WalletConnect() {
   }
   async function walletconnect() {
     //  Create WalletConnect Provider
+    const WalletConnectProvider = (await import("@walletconnect/web3-provider")).default;
     const provider = new WalletConnectProvider({
       rpc: {
         137: "https://matic-mainnet.chainstacklabs.com",
@@ -276,7 +287,7 @@ export default function WalletConnect() {
 
   return (
     <>
-     {/* <form
+      {/* <form
       onSubmit={(event) => {
         event.preventDefault()
         const formData = new FormData(event.target)
@@ -310,10 +321,8 @@ export default function WalletConnect() {
         <>
           <WalletButton text="CONNECT YOUR WALLET" />
           {/* <Web3Button icon="show" label="Connect Wallet" balance="show" /> */}
-
           {/* Use custom button */}
           {/* <CustomButton /> */}
-
           {/* <Web3NetworkSwitch /> */}
         </>
       )}

@@ -41,7 +41,6 @@ export default function MarketplaceTab() {
 
       marketplaceItems.map((item) => {
         let name = item.title;
-        console.log(item)
 
         if (object_of_items_and_amounts[name]) {
           object_of_items_and_amounts[name].amount += item.amount;
@@ -77,7 +76,6 @@ export default function MarketplaceTab() {
             let itemamount = 1;
             marketplaceItemsCounter.forEach((element) => {
               if (element[0] == name) {
-                console.log(element)
                 itemamount = element[1].amount;
               }
             });

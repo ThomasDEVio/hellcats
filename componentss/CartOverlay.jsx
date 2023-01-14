@@ -1,4 +1,4 @@
-import Image from "next/future/image";
+import Image from 'next/image'
 import left_arrow from "../public/images/v2/products_slider_arrow.png";
 import cartIcon from "../public/images/cart.svg";
 import CartItems from "./CartItems";
@@ -30,7 +30,7 @@ export default function Cart(props) {
           <h5>Subtotal</h5>
           <h5>{totalPriceOfItems} TMT</h5>
         </div>
-        <Link href="/cart">
+        <Link legacyBehavior href="/cart">
           <button className="white_button redImageToWhiteHover" onClick={() => props?.setCartVisible((prevState) => !prevState)}>
             <span><Image width={18} height={13} alt="Checkout" src={cartIcon} /></span>
             <span>VIEW CART</span>

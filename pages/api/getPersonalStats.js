@@ -12,7 +12,7 @@ export default async function handle(req, res) {
           const user = await prisma.users.findUnique({
             where: { wallet: wallet },
           });
-          return res.status(200).json(user?.current_balance);
+          return res.status(200).json(user?.current_balance || 0);
         }
         let data = await getPersonalDataForWallet(wallet);
         var endTime = performance.now();
@@ -88,7 +88,7 @@ export default async function handle(req, res) {
   
       return { userData };
     }else{
-      console.log('user not found')
+      if (process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development") console.log('user not found');
       return { userData: null };
     }
   }

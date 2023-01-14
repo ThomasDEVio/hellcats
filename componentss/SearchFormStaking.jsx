@@ -1,7 +1,7 @@
-import Search_icon from "../public/images/staking/search_icon.png";
+import Image from "next/image";
+import SearchIcon from "../public/images/staking/searchIcon.png";
 import filter from "../public/images/staking/filter.png";
 import sort from "../public/images/staking/sort.png";
-import Image from "next/image";
 import styles from "../styles/tabs.module.css";
 import { useState } from "react";
 
@@ -77,7 +77,7 @@ export default function SearchFormStaking(props) {
     <div className={styles.searchFormStaking}>
       <div>
         <input type="text" name="search" placeholder="Search..." onChange={(e) => setSearch(e.target.value)} />
-        <Image alt="" src={Search_icon} />
+        <Image alt="" src={SearchIcon} />
       </div>
       <div>
         <Filter props={props} />

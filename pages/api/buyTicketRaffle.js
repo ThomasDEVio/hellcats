@@ -18,10 +18,6 @@ export default async function handle(req, res) {
         console.log(verified);
         deleteCookie(wallet, { req, res });
         return res.status(500).json("Error");
-      }else{
-        console.log("Wallets match");
-        console.log(wallet);
-        console.log(verified);
       }
       const reply = await handleBuyTicketsForUser(wallet, amount, title);
       if (reply.status == "success") {

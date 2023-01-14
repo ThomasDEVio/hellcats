@@ -9,9 +9,21 @@ export const WalletContext = React.createContext({
 });
 
 export const WalletContextProvider = (props) => {
+  const setAccount = (account) => {
+    setState({ ...state, account: account });
+  };
+
+  const initState = {
+    account: undefined,
+    setAccount: setAccount,
+  };
+
+  const [state, setState] = useState(initState);
+
   useEffect(() => {
     if (window.ethereum !== undefined && state.account !== "disconnected" && WalletFromCookie !== "disconnected") {
       //&& WalletFromCookie !== "disconnected" test if disconnect works
+      if(state.account && state.account?.length === 42) return;
       window.ethereum
         .request({ method: "eth_accounts" })
         .then((accounts) => {
@@ -24,7 +36,9 @@ export const WalletContextProvider = (props) => {
             .then((res) => res.json())
             .then(async (result) => {
               if (result.verified === account) {
-                setState({ ...state, account: account });
+                if (state.account !== account) {
+                  setState({ ...state, account: account });
+                }
               } else {
                 console.log("Accounts do not match, deleting cookie & trying again " + account + " " + result.verified);
                 deleteCookie(account);
@@ -39,22 +53,10 @@ export const WalletContextProvider = (props) => {
           );
         });
     }
-
-  }, [setState, state]);
-  const setAccount = (account) => {
-    setState({ ...state, account: account });
-  };
-
-  const initState = {
-    account: undefined,
-    setAccount: setAccount,
-  };
-
-  const [state, setState] = useState(initState);
-
+  }, [state]);
   useEffect(() => {
     if (state.account) {
-      console.log("this is the new account: " + state.account);
+      console.log("New wallet connected: " + state.account);
       setCookie("wallet", state.account);
     }
     if (state.account === "disconnected") {

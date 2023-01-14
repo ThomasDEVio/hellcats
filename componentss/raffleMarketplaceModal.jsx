@@ -1,12 +1,12 @@
-import Image from "next/image";
+import Image from "next/legacy/image";
 import { ProductSlider } from "./productSlider";
 import FullWidthNumberForm from "./fullWidthNumberForm.jsx";
 import { useMediaQuery } from "react-responsive";
 import BidHistory from "./bidHistory";
-import CountdownTo from "../components/countdown.jsx";
+import CountdownTo from "./countdown.jsx.js";
 import styles from "../styles/items.module.css";
 import closeImg from "../public/images/close.svg";
-import closeLeft_arrow from "../public/images/staking/closeLeft_arrow.png";
+import closeLeftArrow from "../public/images/staking/closeLeftArrow.png";
 
 function RaffleWon(props) {
   const totalPlayers = props.totalPlayers;
@@ -61,7 +61,7 @@ export default function RaffleMarketplaceModal(props) {
                 setShowMarketplaceModal(false);
               }}
             >
-              <Image src={closeLeft_arrow} width="11px" height="17px" alt="Close" />
+              <Image src={closeLeftArrow} width="11px" height="17px" alt="Close" />
             </button>
             <h3>
               {typeFrontFriendly} - {item.title}

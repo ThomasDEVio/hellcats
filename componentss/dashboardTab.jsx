@@ -5,7 +5,6 @@ import { LatestItem } from "./LatestItem";
 import { WalletContext } from "./walletContext";
 import { useMediaQuery } from "react-responsive";
 
-
 function RecentPurchases(props) {
   const latestPurchases = props.latestPurchases;
   return (
@@ -14,13 +13,13 @@ function RecentPurchases(props) {
         if (element?.title) {
           let userFriendlyItemName;
           let img_name = element?.image.split(",")[0];
-          if(element?.type === "raffle"){
+          if (element?.type === "raffle") {
             userFriendlyItemName = element?.amount > 1 ? "tickets" : "ticket";
           }
-          if(element?.type === "merch"){
+          if (element?.type === "merch") {
             userFriendlyItemName = element?.amount > 1 ? "items" : "item";
           }
-          let subtitle = element.amount + " " + element?.type + " "+userFriendlyItemName;
+          let subtitle = element.amount + " " + element?.type + " " + userFriendlyItemName;
           return <LatestItem key={index} img={img_name} title={element.title} subtitle={subtitle} />;
         }
       })}
@@ -36,7 +35,7 @@ function NoRecentPurchases() {
 }
 
 export default function DashboardTab(props) {
-    const wallet = useContext(WalletContext).account
+  const wallet = useContext(WalletContext).account;
 
   const Desktop = useMediaQuery({ query: "(min-width: 1000px)" });
   const Mobile = useMediaQuery({ query: "(max-width: 999.9px)" });
@@ -47,7 +46,7 @@ export default function DashboardTab(props) {
 
   useEffect(() => {
     if (wallet?.length === 42) {
-      console.log("getLatestPurchases with wallet " + wallet);
+      if (process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development") console.log("getLatestPurchases with wallet " + wallet);
       const controller = new AbortController();
       const signal = controller.signal;
       try {
@@ -67,7 +66,7 @@ export default function DashboardTab(props) {
           } else {
             setHasLatestPurchase(false);
             setLatestPurchases([]);
-          } 
+          }
         };
         getLatestPurchases();
       } catch (error) {
@@ -81,7 +80,8 @@ export default function DashboardTab(props) {
 
   useEffect(() => {
     if (wallet?.length === 42) {
-      console.log("getPersonalStats with wallet " + wallet);
+      if (process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development") console.log("getPersonalStats with wallet " + wallet);
+
       const controller = new AbortController();
       const signal = controller.signal;
       try {
@@ -137,7 +137,7 @@ export default function DashboardTab(props) {
       </div>
       <div className={styles.dashboardContainers + " " + styles.latestPurchasesContainer}>
         <h5>LATEST PURCHASED ITEMS</h5>
-        {hasLatestPurchase ? <RecentPurchases latestPurchases={latestPurchases}/> : <NoRecentPurchases />}
+        {hasLatestPurchase ? <RecentPurchases latestPurchases={latestPurchases} /> : <NoRecentPurchases />}
       </div>
     </div>
   );

@@ -99,7 +99,7 @@
   font-size: 50px;
   text-transform: uppercase;
   color: #c6061e;
-  margin-top: 100px;
+  margin-top: 0;
 }
 .CartDesktopInnerContainer {
   display: flex;

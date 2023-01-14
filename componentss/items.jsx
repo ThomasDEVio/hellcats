@@ -1,5 +1,5 @@
 import { useEffect, useState, useContext } from "react";
-import { CSSTransitionGroup } from "react-transition-group"; // ES6
+import { CSSTransition } from "react-transition-group"; // ES6
 import CountdownTo from "./countdown.jsx";
 import styles from "../styles/items.module.css";
 import { WalletContext } from "./walletContext";
@@ -28,8 +28,7 @@ export function MarketplaceItem(props) {
 
     if (userTotalTMTFromProps) {
       setUserTotalTMT(userTotalTMTFromProps);
-    } 
-    
+    }
   }, [walletTemp, userTotalTMTFromProps, wallet]);
   let totalPlayers,
     totalPlayersCount,
@@ -63,12 +62,13 @@ export function MarketplaceItem(props) {
     }
   }, [ticketAmount]);
 
-  let typeFrontFriendly,
-    itemsAvailable = 0;
+  let typeFrontFriendly;
+  //eslint-disable-next-line
+  let itemsAvailable = 0;
 
-  if (item.type === "auction") {
-    typeFrontFriendly = "Auction";
-  }
+  // if (item.type === "auction") {
+  //   typeFrontFriendly = "Auction";
+  // }
   if (item.type === "merch") {
     typeFrontFriendly = "MERCH";
     let itemsAvailableJson;
@@ -132,7 +132,7 @@ export function MarketplaceItem(props) {
               </h5>
             </>
           )}
-          {(item.type == "auction" || item.type == "merch") && (
+          {/* {(item.type == "auction" || item.type == "merch") && (
             <>
               <h5>
                 Price: <b>{item.price}&nbsp;$TMT </b>
@@ -142,39 +142,41 @@ export function MarketplaceItem(props) {
               </h5>
             </>
           )}
-          {item.type === "auction" && <button onClick={() => marketplaceItemCTA(item.title)}>BID</button>}
+          {item.type === "auction" && <button onClick={() => marketplaceItemCTA(item.title)}>BID</button>} */}
           {item.type === "merch" && <button onClick={() => marketplaceItemCTA(item.title)}>BUY NOW</button>}
           {item.type === "raffle" && <button onClick={() => marketplaceItemCTA(item.title)}>{item.winner ? "VIEW" : "PURCHASE"}</button>}
         </div>
       </div>
-      <CSSTransitionGroup transitionName="animation" transitionEnterTimeout={300} transitionLeaveTimeout={300}>
-        {ShowMarketplaceModal && (
-          <MarketplaceModals
-            item={item}
-            userTotalTMT={userTotalTMT}
-            ticketAmount={ticketAmount}
-            userTotalTMTAfterPurchase={userTotalTMTAfterPurchase}
-            setShowMarketplaceModal={setShowMarketplaceModal}
-            setShowCheckoutModal={setShowCheckoutModal}
-            setTicketAmount={setTicketAmount}
-            ShowCheckoutModal={ShowCheckoutModal}
-            totalPlayers={totalPlayers}
-            wallet={wallet}
-            images_array={images_array}
-            typeFrontFriendly={typeFrontFriendly}
-            pricePerTicket={pricePerTicket}
-            totalPlayersCount={totalPlayersCount}
-            totalTicketsPurchased={totalTicketsPurchased}
-            UserInputBidAmount={UserInputBidAmount}
-            setUserInputBidAmount={setUserInputBidAmount}
-            setMerchItemQuantity={setMerchItemQuantity}
-            merchItemQuantity={merchItemQuantity}
-            setMerchItemSize={setMerchItemSize}
-            merchItemSize={merchItemSize}
-            props={props}
-          />
-        )}
-      </CSSTransitionGroup>
+      <CSSTransition classNames="animation" timeout={{ enter: 500, exit: 300 }}>
+        <>
+          {ShowMarketplaceModal && (
+            <MarketplaceModals
+              item={item}
+              userTotalTMT={userTotalTMT}
+              ticketAmount={ticketAmount}
+              userTotalTMTAfterPurchase={userTotalTMTAfterPurchase}
+              setShowMarketplaceModal={setShowMarketplaceModal}
+              setShowCheckoutModal={setShowCheckoutModal}
+              setTicketAmount={setTicketAmount}
+              ShowCheckoutModal={ShowCheckoutModal}
+              totalPlayers={totalPlayers}
+              wallet={wallet}
+              images_array={images_array}
+              typeFrontFriendly={typeFrontFriendly}
+              pricePerTicket={pricePerTicket}
+              totalPlayersCount={totalPlayersCount}
+              totalTicketsPurchased={totalTicketsPurchased}
+              UserInputBidAmount={UserInputBidAmount}
+              setUserInputBidAmount={setUserInputBidAmount}
+              setMerchItemQuantity={setMerchItemQuantity}
+              merchItemQuantity={merchItemQuantity}
+              setMerchItemSize={setMerchItemSize}
+              merchItemSize={merchItemSize}
+              props={props}
+            />
+          )}
+        </>
+      </CSSTransition>
     </>
   );
 }

@@ -4,6 +4,7 @@ import CartItems, { CheckoutCartButton } from "../components/CartItems";
 import cartIcon from "../public/images/cart.svg";
 import Image from "next/image";
 import { useSelector } from "react-redux";
+import { ClientOnly } from "./_app";
 
 export default function CartPage() {
   const Mobile = useMediaQuery({ query: "(max-width: 998.9px)" });
@@ -11,8 +12,10 @@ export default function CartPage() {
 
   return (
     <div className={styles.Cart_container}>
-      {Desktop && <CartDesktop />}
-      {Mobile && <CartMobile />}
+      <ClientOnly>
+        {Desktop && <CartDesktop />}
+        {Mobile && <CartMobile />}
+      </ClientOnly>
     </div>
   );
 }
@@ -46,8 +49,8 @@ function CartDesktop() {
               </tbody>
             </table>
             <div className={styles.belowTable}>
-                <div>{totalItemsCount} Items</div>
-                <div>{totalPriceOfItems} TMT</div>
+              <div>{totalItemsCount} Items</div>
+              <div>{totalPriceOfItems} TMT</div>
             </div>
           </div>
         </div>
@@ -80,10 +83,10 @@ function CartMobile() {
 }
 
 function CartFooter() {
-    const cart = useSelector((state) => state.cart);
-    const totalItemsCount = cart.reduce((accumulator, item) => accumulator + item.product.itemQuantity, 0);
-    const totalPriceOfItems = cart.reduce((accumulator, item) => accumulator + item.product.itemQuantity * item.product.item.price, 0);
-    return (
+  const cart = useSelector((state) => state.cart);
+  const totalItemsCount = cart.reduce((accumulator, item) => accumulator + item.product.itemQuantity, 0);
+  const totalPriceOfItems = cart.reduce((accumulator, item) => accumulator + item.product.itemQuantity * item.product.item.price, 0);
+  return (
     <div className={styles.CartFooter}>
       <div className={styles.CartFooterRow}>
         <div>

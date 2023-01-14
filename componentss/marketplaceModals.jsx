@@ -1,10 +1,10 @@
 import styles from "../styles/items.module.css";
 
-import AuctionModal from "./auctionModal";
+// import AuctionModal from "./auctionModal";
 import MerchModal from "./merchModal";
 import RaffleModal from "./raffleModal";
 
-import AuctionMarketplaceModal from "./auctionMarketplaceModal";
+// import AuctionMarketplaceModal from "./auctionMarketplaceModal";
 import MerchMarketplaceModal from "./merchMarketplaceModal";
 import RaffleMarketplaceModal from "./raffleMarketplaceModal";
 
@@ -37,9 +37,9 @@ function CheckoutModal(props) {
     merchItemQuantity,
     merchItemSize,
   } = props.props;
-  if (props.props.item.type == "auction") {
-    return <AuctionModal props={props.props} setShowCheckoutModal={setShowCheckoutModal} />;
-  }
+  // if (props.props.item.type == "auction") {
+  //   return <AuctionModal props={props.props} setShowCheckoutModal={setShowCheckoutModal} />;
+  // }
   if (props.props.item.type == "merch") {
     return (
       <MerchModal
@@ -78,16 +78,16 @@ function MarketplaceItemOnClick(props) {
     typeFrontFriendly,
     totalTicketsPurchased,
     totalPlayersCount,
-    setUserInputBidAmount,
+    // setUserInputBidAmount,
     merchItemSize,
     setMerchItemSize,
     setShowCheckoutModal,
     merchItemQuantity,
     setMerchItemQuantity
   } = props.props;
-  if (props.props.item.type == "auction") {
-    return <AuctionMarketplaceModal props={props.props} setUserInputBidAmount={setUserInputBidAmount} />;
-  }
+  // if (props.props.item.type == "auction") {
+  //   return <AuctionMarketplaceModal props={props.props} setUserInputBidAmount={setUserInputBidAmount} />;
+  // }
   if (props.props.item.type == "merch") {
     return (
       <MerchMarketplaceModal

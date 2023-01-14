@@ -62,7 +62,7 @@ function Tabs({ router, props }) {
     if (props.type === "desktop") {
       return (
         <div className={props.active || null}>
-          <Link href={{ query: { tab: props.backend_name } }}>
+          <Link legacyBehavior href={{ query: { tab: props.backend_name } }}>
             <a>
               <span>
                 <Image

@@ -1,20 +1,20 @@
-import Image from "next/image";
+import Image from "next/legacy/image";
 import { useEffect, useContext } from "react";
 import styles from "../styles/items.module.css";
 import closeImg from "../public/images/close.svg";
 import { WalletContext } from "./walletContext";
 import handleRaffleBuy from "../lib/handleRaffleBuy";
-import { Notify } from 'notiflix/build/notiflix-notify-aio';
+import { Notify } from "notiflix/build/notiflix-notify-aio";
 import { useRef } from "react";
 
 export default function RaffleModal(props) {
-    const wallet = useContext(WalletContext).account
-    const buyButton = useRef(null);
+  const wallet = useContext(WalletContext).account;
+  const buyButton = useRef(null);
 
-    function triggerRaffleBuy() {
-      buyButton.current.disabled = true;
-      handleRaffleBuy(item, "raffle", wallet, ticketAmount);
-    }
+  function triggerRaffleBuy() {
+    buyButton.current.disabled = true;
+    handleRaffleBuy(item, "raffle", wallet, ticketAmount);
+  }
 
   const {
     setShowMarketplaceModal,
@@ -37,10 +37,10 @@ export default function RaffleModal(props) {
     if (userTotalTMTAfterPurchase < 0) {
       setTicketAmount();
       setShowCheckoutModal(false);
-      Notify.warning("You don't have enough $TMT for this purchase! You have "+userTotalTMTAfterPurchase+" $TMT left");
+      Notify.warning("You don't have enough $TMT for this purchase! You have " + userTotalTMT + " $TMT left");
       return;
     }
-  }, [setShowCheckoutModal, setShowMarketplaceModal, userTotalTMTAfterPurchase, wallet, setTicketAmount]);
+  }, [setShowCheckoutModal, setShowMarketplaceModal, userTotalTMT, userTotalTMTAfterPurchase, wallet, setTicketAmount]);
   return (
     <div className={styles.checkoutModal}>
       <h2>Checkout</h2>
@@ -74,11 +74,7 @@ export default function RaffleModal(props) {
           <h4>{userTotalTMTAfterPurchase} $TMT</h4>
         </span>
 
-        <button
-          className={styles.stakeButtons + " red_button"}
-          onClick={triggerRaffleBuy}
-          ref={buyButton}
-        >
+        <button className={styles.stakeButtons + " red_button"} onClick={triggerRaffleBuy} ref={buyButton}>
           PAY WITH $TMT
         </button>
       </div>

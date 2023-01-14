@@ -86,9 +86,10 @@
   margin-left: 15px;
   box-shadow: 0px 0px 2px 1px rgba(0, 0, 0, 0.11);
   border-radius: 5px;
+  
 }
-.searchFormStaking button span {
-  margin-right: 5px !important;
+.searchFormStaking button img {
+  margin-right: 3px !important;
 }
 .searchFormStaking > div:first-of-type {
   background-color: white;
@@ -226,7 +227,7 @@
   content: "";
   width: 16px;
   height: 10px;
-  background-image: url("https://hellcatsnft.com/images/staking/down_arrow.png");
+  background-image: url("https://hellcatsnft.com/images/staking/downArrow.png");
   position: absolute;
   right: 15px;
   top: 20px;
@@ -258,6 +259,7 @@
   font-size: 1.5rem;
   line-height: 30px;
   margin: auto 10px;
+  margin-bottom: -5px;
 }
 .stakeAllMobile {
   position: fixed;
@@ -301,6 +303,9 @@
   font-family: AkiraExpanded;
   font-size: 0.7rem;
 }
+.dashboardContainers > div > div > div {
+  padding-bottom: 10px !important;
+}
 
 @media (max-width: 1340px) {
   .stakeAllDesktopContainer button {
@@ -320,7 +325,7 @@
     padding: 0;
     background: #fff;
     box-shadow: none;
-    padding: 0 15px;
+    padding: 0 15px 60px;
   }
   .dashboardContainers {
     width: 100%;
@@ -350,21 +355,26 @@
   .searchFormStaking {
     margin: 20px auto;
     display: flex;
+    padding: 0 5px;
   }
   .searchFormStaking div:first-of-type {
     max-width: 30vw;
   }
   .searchFormStaking div:last-of-type {
     min-width: 210px;
+    text-align: right;
   }
 }
 
 @media screen and (max-width: 400px) {
   .searchFormStaking{
-    zoom: 0.9;
+    zoom: 0.8;
   }
   .searchFormStaking div:first-of-type {
-    max-width: 23vw;
+    max-width: 27vw;
+  }
+  .searchFormStaking div:last-of-type {
+    min-width: unset;
   }
   .select {
     width: 250px;

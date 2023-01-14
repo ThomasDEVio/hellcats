@@ -1,8 +1,9 @@
 import Image from "next/image";
-import delete_cart from "../public/images/delete_cart.png";
+import delete_cart from "../public/images/deleteCart.png";
 import { useSelector, useDispatch } from "react-redux";
 import { removeFromCart } from "../redux/slices/cartSlice";
-import MerchModal from "./merchModal";
+import dynamic from "next/dynamic";
+const MerchModal = dynamic(() => import("./merchModal"), { ssr: false });
 import { useState, useEffect, useContext } from "react";
 import stylesModal from "../styles/items.module.css";
 import lock from "../public/images/lock.png";

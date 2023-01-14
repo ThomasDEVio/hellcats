@@ -9,7 +9,8 @@ const cart = createSlice({
   initialState,
   reducers: {
     addToCart: (state, action) => {
-      console.log(action.payload)
+      if (process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development") console.log(action.payload);
+
       const itemExists = state.cart.find(
         (item) => item.product?.item.id === action.payload.product.item.id && JSON.stringify(item.options) === JSON.stringify(action.payload.options)
       );
@@ -20,7 +21,7 @@ const cart = createSlice({
       }
     },
     removeFromCart: (state, action) => {
-      console.log(action.payload)
+      if (process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development") console.log(action.payload);
       const index = state.cart.findIndex(
         (item) => item.product.id === action.payload.product.id && 
         JSON.stringify(item.options) === JSON.stringify(action.payload.options) &&

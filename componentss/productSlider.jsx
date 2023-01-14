@@ -10,7 +10,6 @@ function ProductsSliderArrow(props) {
     const { direction, onClick } = props;
     return (
       <div className={styles.products_arrow + ` products_arrow_${direction}`} onClick={onClick}>
-        {/*  */}
         <Image objectFit="contain" layout="fill" src={`${process.env.NEXT_PUBLIC_PREFIX}/images/v2/products_slider_arrow.png`} alt={direction} />
       </div>
     );
