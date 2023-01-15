@@ -4,7 +4,7 @@ import { WalletItem } from "./WalletItem";
 import styles from "../styles/tabs.module.css";
 import { useMediaQuery } from "react-responsive";
 import StakeModal from "./StakeModal";
-import { CSSTransition } from "react-transition-group";
+import { CSSTransitionGroup } from "react-transition-group";
 import { useRouter } from "next/router";
 import { Notify } from "notiflix/build/notiflix-notify-aio";
 
@@ -115,9 +115,9 @@ export default function WalletTab() {
       {isWalletEmpty === "false" && (
         <>
           {Desktop && (
-            <CSSTransition classNames="animation" timeout={{ enter: 500, exit: 300 }}>
+            <CSSTransitionGroup transitionName="animation" transitionEnterTimeout={300} transitionLeaveTimeout={300}>
               <> {showStakedModal && <StakeModal title={"stake_all"} setShowStakedModal={setShowStakedModal} />}</>
-            </CSSTransition>
+            </CSSTransitionGroup>
           )}
           {Mobile && <>{showStakedModal && <StakeModal title={"stake_all"} setShowStakedModal={setShowStakedModal} />}</>}
 

@@ -4,7 +4,7 @@ import { WalletContext } from "./walletContext";
 import styles from "../styles/tabs.module.css";
 import { useMediaQuery } from "react-responsive";
 import { UnstakeAll } from "./UnstakeModal";
-import { CSSTransition } from "react-transition-group";
+import { CSSTransitionGroup } from "react-transition-group";
 
 export default function StakedTab() {
   const [stakedData, setStakedData] = useState([]);
@@ -100,9 +100,9 @@ export default function StakedTab() {
       {isWalletEmpty === "false" && (
         <>
           {Desktop && (
-            <CSSTransition classNames="animation" timeout={{ enter: 500, exit: 300 }}>
+            <CSSTransitionGroup classNames="example" imeout={{ enter: 500, exit: 300 }}>
               <> {showUnstakedModal && <UnstakeAll title={"unstake_all"} setShowUnstakedModal={setShowUnstakedModal} />}</>
-            </CSSTransition>
+            </CSSTransitionGroup>
           )}
           {Mobile && <>{showUnstakedModal && <UnstakeAll title={"unstake_all"} setShowUnstakedModal={setShowUnstakedModal} />}</>}
 

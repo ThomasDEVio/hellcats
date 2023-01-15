@@ -1,5 +1,5 @@
 import { useEffect, useState, useContext } from "react";
-import { CSSTransition } from "react-transition-group"; // ES6
+import { CSSTransitionGroup } from "react-transition-group"; // ES6
 import CountdownTo from "./countdown.jsx";
 import styles from "../styles/items.module.css";
 import { WalletContext } from "./walletContext";
@@ -132,7 +132,7 @@ export function MarketplaceItem(props) {
               </h5>
             </>
           )}
-          {/* {(item.type == "auction" || item.type == "merch") && (
+          {(item.type == "auction" || item.type == "merch") && (
             <>
               <h5>
                 Price: <b>{item.price}&nbsp;$TMT </b>
@@ -142,13 +142,12 @@ export function MarketplaceItem(props) {
               </h5>
             </>
           )}
-          {item.type === "auction" && <button onClick={() => marketplaceItemCTA(item.title)}>BID</button>} */}
+          {/* {item.type === "auction" && <button onClick={() => marketplaceItemCTA(item.title)}>BID</button>} */}
           {item.type === "merch" && <button onClick={() => marketplaceItemCTA(item.title)}>BUY NOW</button>}
           {item.type === "raffle" && <button onClick={() => marketplaceItemCTA(item.title)}>{item.winner ? "VIEW" : "PURCHASE"}</button>}
         </div>
       </div>
-      <CSSTransition classNames="animation" timeout={{ enter: 500, exit: 300 }}>
-        <>
+      <CSSTransitionGroup transitionName="animation" transitionEnterTimeout={300} transitionLeaveTimeout={300}>
           {ShowMarketplaceModal && (
             <MarketplaceModals
               item={item}
@@ -175,8 +174,7 @@ export function MarketplaceItem(props) {
               props={props}
             />
           )}
-        </>
-      </CSSTransition>
+      </CSSTransitionGroup>
     </>
   );
 }

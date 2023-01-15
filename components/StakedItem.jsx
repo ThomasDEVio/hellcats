@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import styles from "../styles/items.module.css";
-import { CSSTransition } from "react-transition-group"; // ES6
+import { CSSTransitionGroup } from "react-transition-group"; // ES6
 import { useState } from "react";
 import { useMediaQuery } from "react-responsive";
 import UnstakeModal from "./UnstakeModal";
@@ -37,9 +37,9 @@ export function StakedItem(props) {
       </div>
 
       {Desktop && (
-        <CSSTransition classNames="animation" timeout={{ enter: 500, exit: 300 }}>
-          <> {showUnstakedModal && <UnstakeModal title={props.title} getStakedData={getStakedData} setShowUnstakedModal={setShowUnstakedModal} />}</>
-        </CSSTransition>
+        <CSSTransitionGroup transitionName="animation" transitionEnterTimeout={300} transitionLeaveTimeout={300}>
+          {showUnstakedModal && <UnstakeModal title={props.title} getStakedData={getStakedData} setShowUnstakedModal={setShowUnstakedModal} />}
+        </CSSTransitionGroup>
       )}
       {Mobile && (
         <>{showUnstakedModal && <UnstakeModal title={props.title} getStakedData={getStakedData} setShowUnstakedModal={setShowUnstakedModal} />}</>

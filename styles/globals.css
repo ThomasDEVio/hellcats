@@ -224,9 +224,6 @@ p {
   max-width: 100%;
   height: auto;
 }
-.desktop_menu + div {
-  padding-top: 100px !important;
-}
 .desktop_menu div + div {
   display: flex;
   align-items: center;
@@ -1023,34 +1020,34 @@ h5 {
 }
 
 /*animations*/
-
 .animation-enter {
   opacity: 0.01;
 }
 
-.animation-enter.animation-enter-active {
+.animation-enter-active {
   opacity: 1;
   transition: opacity 300ms ease-in;
 }
 
-.animation-exit {
+.animation-leave {
   opacity: 1;
 }
 
-.animation-exit.animation-exit-active {
+.animation-leave-active {
   opacity: 0.01;
-  transition: opacity 300ms ease-in;
+  transition: opacity 300ms ease-out;
 }
 
 .animationRight-enter {
   transform: translateX(100%);
   -webkit-transform: translateX(100%);
 }
-.animationRight-enter.animationRight-enter-active {
+.animationRight-enter-active {
   animation: slide-in 0.2s forwards;
   -webkit-animation: slide-in 0.2s forwards;
 }
-.animationRight-exit.animationRight-exit-active {
+.animationRight-leave,
+.animationRight-leave-active {
   animation: slide-out 0.2s forwards;
   -webkit-animation: slide-out 0.2s forwards;
 }
@@ -1084,3 +1081,5 @@ h5 {
     -webkit-transform: translateX(100%);
   }
 }
+
+

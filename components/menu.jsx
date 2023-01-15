@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useMediaQuery } from "react-responsive";
 import { useRouter } from "next/router";
-import { CSSTransition } from "react-transition-group";
+import { CSSTransitionGroup } from "react-transition-group";
 import ConnectButton from "/components/connect_button.js";
 import CartOverlay from "./CartOverlay.jsx";
 import twitter from "../public/images/twitter.svg";
@@ -26,9 +26,9 @@ export default function Menu(props) {
     <>
       {Mobile && <MobileMenu home={home} setCartVisible={setCartVisible} />}
       {Desktop && <DesktopMenu home={home} setCartVisible={setCartVisible} />}
-      <CSSTransition classNames="animationRight" timeout={{ enter: 300, exit: 300 }}>
-        <> {cartVisible && <CartOverlay setCartVisible={setCartVisible} />}</>
-      </CSSTransition>
+      <CSSTransitionGroup transitionName="animationRight" transitionEnterTimeout={300} transitionLeaveTimeout={300}>
+        {cartVisible && <CartOverlay setCartVisible={setCartVisible} />}
+      </CSSTransitionGroup>
     </>
   );
 }
