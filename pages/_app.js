@@ -33,7 +33,15 @@ function MyApp({ Component, pageProps }) {
       <Head>
         <title>HellCats</title>
         <meta name="description" content="HellCats official website #RAISEHELL" />
-        <link rel="icon" href={process.env.NEXT_PUBLIC_PREFIX + "/favicon.png"} />
+
+        <link rel="apple-touch-icon" sizes="76x76" href={process.env.NEXT_PUBLIC_PREFIX + "/apple-touch-icon.png?v=1"} />
+        <link rel="icon" type="image/png" sizes="32x32" href={process.env.NEXT_PUBLIC_PREFIX + "/favicon-32x32.png?v=1"} />
+        <link rel="icon" type="image/png" sizes="16x16" href={process.env.NEXT_PUBLIC_PREFIX + "/favicon-16x16.png?v=1"} />
+        <link rel="manifest" href={process.env.NEXT_PUBLIC_PREFIX + "/site.webmanifest?v=1"} />
+        <link rel="mask-icon" href={process.env.NEXT_PUBLIC_PREFIX + "/safari-pinned-tab.svg?v=1"} color="#5bbad5" />
+        <link rel="shortcut icon" href={process.env.NEXT_PUBLIC_PREFIX + "/favicon.ico?v=1"}/>
+        <meta name="msapplication-TileColor" content="#b91d47" />
+        <meta name="theme-color" content="#ffffff"></meta>
       </Head>
 
       <Script strategy="lazyOnload" src="https://plausible.thomasdev.io/js/plausible.js" />

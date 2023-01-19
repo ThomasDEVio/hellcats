@@ -130,7 +130,7 @@ export default function WalletConnect() {
           try {
             sign = await provider.send("personal_sign", [msg, account]);
             if (sign) {
-              setCookie(account, sign);
+              setCookie(account, sign, {sameSite: "strict", secure: true});
               setShowMobileSignModal(false);
             }
           } catch (error) {
@@ -146,7 +146,7 @@ export default function WalletConnect() {
               method: "personal_sign",
               params: [msg, account],
             });
-            setCookie(account, sign);
+            setCookie(account, sign, {sameSite: "strict", secure: true});
           } catch (err) {
             console.log(account);
             console.error(err);
@@ -217,7 +217,7 @@ export default function WalletConnect() {
   }
 
   function disconnectWalletCookies() {
-    setCookie(wallet.account, "");
+    setCookie(wallet.account, "", {sameSite: "strict", secure: true});
     wallet.setAccount("disconnected");
   }
   async function walletconnect() {
@@ -233,7 +233,6 @@ export default function WalletConnect() {
       },
     });
     setProvider(provider);
-    setCookie("walletconnectProvider", provider);
 
     //  Enable session (triggers QR Code modal)
     await provider.enable();

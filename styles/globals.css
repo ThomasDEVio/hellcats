@@ -211,6 +211,19 @@ p {
   background-color: #fff;
   z-index: 60;
 }
+.desktop_menu.home_menu .logo_link_container{
+    filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(0%) hue-rotate(158deg) brightness(103%) contrast(103%);
+}
+.desktop_menu.home_menu .social_links{
+  background-color: #fff;
+}
+.desktop_menu.home_menu .social_links img{
+  filter: brightness(0) saturate(100%) invert(10%) sepia(89%) saturate(6471%) hue-rotate(349deg) brightness(83%) contrast(99%);
+}
+.desktop_menu.home_menu .connectWallet{
+  background-color: #fff;
+  color: #c6061e;
+}
 .home_menu a:not(.connectWallet) {
   color: #fff !important;
   text-shadow: 0px 0px 9px black;
@@ -251,6 +264,9 @@ p {
   width: 0;
   margin: auto;
 }
+.desktop_menu.home_menu a:not(.social_links):not(.connectWallet)::before {
+  background-color: #fff;
+}
 .desktop_menu a img {
   min-width: 20px;
 }
@@ -280,9 +296,32 @@ a.social_links {
   transition: 0.2s linear;
   background-color: #fff;
 }
+
 .social_links:hover img {
   filter: brightness(0) saturate(100%) invert(18%) sepia(69%) saturate(6563%) hue-rotate(346deg) brightness(76%) contrast(107%);
 }
+
+.desktop_menu.home_menu .social_links:hover,
+.desktop_menu.home_menu .cart_link_icon:hover {
+  background-color: #c6061e;
+}
+
+/*make white*/
+.desktop_menu .cart_link_icon:hover img,
+.desktop_menu.home_menu .social_links:hover img,
+.desktop_menu.home_menu .cart_link_icon:hover img{
+  filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(0%) hue-rotate(186deg) brightness(103%) contrast(103%);
+}
+
+.desktop_menu .cart_link_icon:hover,
+.desktop_menu.home_menu a.connectWallet:hover {
+  background-color: #c6061e;
+  color: #fff;
+}
+
+
+
+
 .cart_link_icon {
   background: #ffffff;
   border: 1px solid #c6061e;

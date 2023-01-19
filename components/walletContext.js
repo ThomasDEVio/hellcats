@@ -57,10 +57,10 @@ export const WalletContextProvider = (props) => {
   useEffect(() => {
     if (state.account) {
       console.log("New wallet connected: " + state.account);
-      setCookie("wallet", state.account);
+      setCookie("wallet", state.account, {sameSite: "strict", secure: true});
     }
     if (state.account === "disconnected") {
-      setCookie("wallet", "disconnected");
+      setCookie("wallet", "disconnected", {sameSite: "strict", secure: true});
     }
   }, [state]);
 

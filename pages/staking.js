@@ -1,61 +1,39 @@
-import styles from "../styles/Staking.module.css";
-import Tabs from "../components/tabs.jsx";
-// import dynamic from "next/dynamic";
-// const Tabs = dynamic(() => import("../components/tabs.jsx"), { ssr: false });
-import prisma from "../components/prisma";
+import Image from 'next/image'
+import styles from '../styles/comingSoon.module.css'
+import React, { Component, useState } from "react";
+import { useMediaQuery } from 'react-responsive'
+
+import sideCat from '../public/images/staking_placeholder.png'
+import sideCatMobile from '../public/images/staking_placeholder_mobile.png'
+import sideCatOverlay from '../public/images/staking_placeholder_overlay.png'
 import { ClientOnly } from "./_app";
 
-function percentage(partialValue, totalValue) {
-  return parseInt((100 * parseInt(partialValue)) / parseInt(totalValue));
+export default function Staking() {
+    const Mobile = useMediaQuery({ query: '(max-width: 768px)' })
+    const Desktop = useMediaQuery({ query: '(min-width: 769px)' })
+
+    return (
+        <ClientOnly>
+            <div className={styles.Staking_container + " container"}>
+                {Desktop &&
+                    <div className={styles.Placeholder_container}>
+                        <div><Image alt='' src={sideCat} loading="eager" layout='raw' /></div>
+                        <div>
+                            <h1>COMING SOON</h1>
+                            <h4>TROUBLE IS BREWING...</h4>
+                        </div>
+                    </div>
+                }
+                {Mobile &&
+                    <div className={styles.Placeholder_container_mobile}>
+                        <div>
+                            <h1>COMING SOON <span><Image alt='' src={sideCatOverlay} loading="eager" layout='raw' /></span></h1>
+                            <h4>TROUBLE IS BREWING...</h4>
+                        </div>
+                        <div><Image alt='' src={sideCatMobile} loading="eager" layout='raw' /></div>
+                    </div>
+                }
+            </div>
+        </ClientOnly>
+    )
 }
-
-export async function getServerSideProps() {
-  //fetch checkRaffles
-  fetch(process.env.NEXT_PUBLIC_WHOLEPATH_FETCH + "/api/checkRaffles");
-  function circulatingSupply(points) {
-    if (points > 1000000) {
-      return (points / 1000000).toFixed(1) + "M";
-    } else if (points > 1000) {
-      return (points / 1000).toFixed(1) + "k";
-    } else {
-      return points;
-    }
-  }
-  var startTime = performance.now();
-  const staked_hellcats = await prisma.hellcats.findMany({ where: { staked: true } });
-  const staked_hellhounds = await prisma.hellhounds.findMany({ where: { staked: true } });
-  const all_hellcats = await prisma.hellcats.count();
-  const all_hellhounds = await prisma.hellhounds.count();
-  const total_nfts_staked = staked_hellcats.length + staked_hellhounds.length;
-  const points_result = await prisma.$queryRaw`SELECT (SELECT sum(current_balance) from users) as result;`;
-  const NFTsCount_result = await prisma.$queryRaw`SELECT (SELECT COUNT(*) FROM hellcats) + (SELECT COUNT(*) FROM hellhounds) as result;`;
-  var endTime = performance.now();
-  let total_nfts_count = NFTsCount_result[0].result;
-
-  let totalTime = endTime - startTime;
-  if (totalTime > 200) {
-    console.log(`ServerSideProp for Dashboard took ${totalTime} milliseconds ` + new Date().toString());
-  }
-
-  return {
-    props: {
-      total_nfts_staked: percentage(total_nfts_staked, total_nfts_count),
-      total_hellcats_staked: percentage(staked_hellcats.length, all_hellcats),
-      total_hellhounds_staked: percentage(staked_hellhounds.length, all_hellhounds),
-      total_points_staked: circulatingSupply(points_result[0]?.result) || 0,
-    },
-  };
-}
-
-export function Staking(props) {
-  return (
-    <ClientOnly>
-      <div className={styles.Staking_container + " container staking_container"}>
-        <h1 className="stakingHeader">staking &amp; rewards</h1>
-        <Tabs props={props} />
-      </div>
-    </ClientOnly>
-  );
-}
-
-export default Staking;

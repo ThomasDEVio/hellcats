@@ -12,7 +12,7 @@ Hellcats Website is built with NextJS, based on React.
 - cannot read properties of undefined 'r' 'findMany' '0' etc... find this error!!!!!!11 //probably undefined 
 
 ## future concerns
-
+#add secure/sameSite to cookies
 --make balance & balance from nft, the same thing, no more users balance, just NFTs
 --negative NFT balance after transfering NFTs
 --more helpful error messages to end user to allow them to debug on their own, 'perhaps clear cache','disconnect from mm' etc.

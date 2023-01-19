@@ -48,6 +48,11 @@ export function DesktopMenu(props) {
         </Link>
       </div>
       <div>
+        <Link legacyBehavior href="https://hc.wlchecker.com/">
+          <a target={"_blank"} className={`notActiveMenu`}>
+            WHITELIST
+          </a>
+        </Link>
         <Link legacyBehavior href="/about">
           <a className={`${router.pathname === "/about" ? "activeMenu" : "notActiveMenu"}`}>ABOUT</a>
         </Link>
@@ -64,7 +69,6 @@ export function DesktopMenu(props) {
           <Image priority alt="Medium" src={medium} />
         </a>
         <CartButton setCartVisible={setCartVisible} />
-
         <ConnectButton />
       </div>
     </div>
@@ -112,6 +116,11 @@ function MobileMenuChild(props) {
       <ConnectButton />
 
       <ul>
+        <li onClick={() => toggleMobileMenu()}>
+          <Link legacyBehavior href="https://hc.wlchecker.com/">
+            <h2>WHITELIST</h2>
+          </Link>
+        </li>
         <li onClick={() => toggleMobileMenu()}>
           <Link legacyBehavior href="/">
             <h2 className={`${router.pathname === "/" ? "activeMenu" : ""}`}>HOME</h2>
