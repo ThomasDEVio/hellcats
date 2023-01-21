@@ -6,7 +6,7 @@ export default async function handle(req, res) {
       let wallet = req.query.wallet.toLowerCase();
       if (wallet.length == 42) {
         let data = await getNFTsForWallet(wallet);
-        if (data.hellcats.length == 0 && data.hellhounds.length == 0) {
+        if (data.nfts.length == 0) {
           return res.status(200).json("Empty");
         } else {
           return res.status(200).json(data);
@@ -23,12 +23,9 @@ export default async function handle(req, res) {
   }
 
   async function getNFTsForWallet(wallet) {
-    const hellcats = await prisma.hellcats.findMany({
-      where: { owner: wallet },
+    const nfts = await prisma.nfts.findMany({
+      where: { wallet },
     });
-    const hellhounds = await prisma.hellhounds.findMany({
-      where: { owner: wallet },
-    });
-    return { hellcats, hellhounds };
+    return { nfts };
   }
 }

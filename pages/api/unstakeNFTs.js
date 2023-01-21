@@ -38,46 +38,25 @@ export default async function handle(req, res) {
     }
   }
 
-  function whichCollection(title) {
-    title = title.toLowerCase();
-    if (title.includes("cat")) {
-      return "hellcats";
-    } else if (title.includes("hound")) {
-      return "hellhounds";
-    } else {
-      return "hellhounds";
-    }
-  }
 
-  async function unstakeIndividualNFT(wallet, nfts) {
-    let which_collection = whichCollection(nfts);
-    let nft_metadata_number = nfts.split("#")[1];
+  async function unstakeIndividualNFT(wallet, name) {
     let nft;
-    if (nft_metadata_number === undefined) {
-      nft = await prisma[which_collection].findMany({
-        where: { name: nfts },
+    try {
+      nft = await prisma.nfts.findMany({
+        where: { name },
       });
-    } else {
-      nft = await prisma[which_collection].findMany({
-        where: { nft_metadata_number },
-      });
+    } catch (error) {
+      console.log('Error on staking NFTS ',name, wallet)
+      console.log(error)
     }
-
     if (nft[0]?.staked == false) {
       console.log("already unstaked");
       return "Already Unstaked";
     } else {
-      let points = nft[0].points;
-      await prisma.users.update({
-        where: { wallet },
-        data: { current_balance: { decrement: points } },
+      let update = await prisma.nfts.update({
+        where: { name },
+        data: { staked: false, date_staked: undefined, points_balance: 0 },
       });
-
-      let update = await prisma[which_collection].update({
-        where: { nft_metadata_number: nft[0].nft_metadata_number },
-        data: { staked: false, date_staked: undefined, points: 0 },
-      });
-
       if (update) {
         return "Unstaked";
       } else {
@@ -91,19 +70,13 @@ export default async function handle(req, res) {
       //must unstake all users NFTs based on wallet
       console.log("Unstaking all NFTs for wallet: " + wallet);
       try {
-        let hellcats = await prisma.hellcats.findMany({
-          where: { owner: wallet, staked: true },
+        let nfts = await prisma.nfts.findMany({
+          where: { wallet, staked: true },
         });
-        let hellhounds = await prisma.hellhounds.findMany({
-          where: { owner: wallet, staked: true },
-        });
-        Object.keys(hellcats).forEach((key) => {
-          let nft_metadata_name = hellcats[key].name;
-          unstakeIndividualNFT(wallet, nft_metadata_name);
-        });
-        Object.keys(hellhounds).forEach((key) => {
-          let nft_metadata_name = hellhounds[key].name;
-          unstakeIndividualNFT(wallet, nft_metadata_name);
+
+        Object.keys(nfts).forEach((key) => {
+          let nft_name = nfts[key].name;
+          unstakeIndividualNFT(wallet, nft_name);
         });
         return "Unstaked all users NFTs " + wallet;
       } catch (error) {

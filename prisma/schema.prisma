@@ -68,3 +68,23 @@ model purchases {
   owner                   String  @db.VarChar(50)
   purchases_extra_details String? @db.LongText
 }
+
+model nfts {
+  id                  Int     @id @default(autoincrement())
+  name                String  @unique(map: "name_2") @db.VarChar(50)
+  collection          String  @db.TinyText
+  token_id            Int     @db.SmallInt
+  nft_metadata_number Int     @db.SmallInt
+  staked              Boolean @default(false)
+  points_balance      Int     @default(0) @db.MediumInt
+  wallet              String  @db.VarChar(50)
+  latest_change       String? @db.VarChar(100)
+  date_staked         String  @db.VarChar(30)
+  points_earned       Int     @default(0) @db.MediumInt
+  points_spent        Int     @default(0) @db.MediumInt
+  points_per_period   Int     @default(0) @db.TinyInt
+  points_cap          Int     @default(0) @db.MediumInt
+
+  @@index([name], map: "name")
+  @@index([token_id], map: "token_id")
+}

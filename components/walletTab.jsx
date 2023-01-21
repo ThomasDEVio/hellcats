@@ -33,25 +33,14 @@ export default function WalletTab() {
           .then((response) => response.json())
           .then((data) => {
             setFileNamesArray([]);
-            if (data?.hellcats?.length > 0 || data?.hellhounds?.length > 0) {
-              let hellcats = data.hellcats;
-              let hellhounds = data.hellhounds;
+            if (data?.nfts?.length > 0) {
+              let nfts = data.nfts;
 
-              for (let key of Object.keys(hellcats)) {
-                let element = hellcats[key];
-                let name = element.name;
-                let id = element.nft_metadata_number;
-                let staked = element.staked;
-                let image = process.env.NEXT_PUBLIC_PREFIX + "/images/hellcats/" + id + ".webp";
-                setFileNamesArray((prevState) => [...prevState, { image, name, staked }]);
-              }
-
-              for (let key of Object.keys(hellhounds)) {
-                let element = hellhounds[key];
+              for (let key of Object.keys(nfts)) {
+                let element = nfts[key];
                 let name = element.name;
                 let staked = element.staked;
-                let image_name = element.nft_metadata_number + ".webp";
-                let image = process.env.NEXT_PUBLIC_PREFIX + "/images/hounds/" + image_name;
+                let image = `${process.env.NEXT_PUBLIC_PREFIX}/nft-assets/${element.collection}/images/${element.nft_metadata_number}.webp`;
                 setFileNamesArray((prevState) => [...prevState, { image, name, staked }]);
               }
 

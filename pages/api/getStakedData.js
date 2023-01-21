@@ -25,18 +25,14 @@ export default async function handle(req, res) {
   async function getStakedDataForWallet(wallet) {
     let stakedData = [];
     let objectToReturn = [];
-    const total_hellcats = await prisma.hellcats.findMany({
-      where: { owner: wallet, staked: true },
-    });
-    const total_hellhounds = await prisma.hellhounds.findMany({
-      where: { owner: wallet, staked: true },
+
+    const total_nfts = await prisma.nfts.findMany({
+      where: {  wallet, staked: true },
     });
 
-    Object.keys(total_hellcats).forEach((key) => {
-      stakedData.push(total_hellcats[key]);
-    });
-    Object.keys(total_hellhounds).forEach((key) => {
-      stakedData.push(total_hellhounds[key]);
+
+    Object.keys(total_nfts).forEach((key) => {
+      stakedData.push(total_nfts[key]);
     });
 
     let time_now = new Date();
@@ -45,28 +41,14 @@ export default async function handle(req, res) {
       let time_staked = new Date(item.date_staked);
       let Difference_In_Time = time_now.getTime() - time_staked.getTime();
       let Difference_In_Days = parseInt(Difference_In_Time / (1000 * 3600 * 24));
-      let pointsCap;
-      let name = item.name.toLowerCase();
-      let unique_cats = [1041, 1124, 1719, 49, 417, 590, 1312, 1425, 1634, 1704, 1889, 2415];
-      if (name.includes("hound")) {
-        pointsCap = "333";
-      } else if (name.includes("cat")) {
-        let cat_number = name.match(/(\d+)/)[0];
-        if (unique_cats.includes(parseInt(cat_number))) {
-          pointsCap = "1332";
-        } else {
-          pointsCap = "666";
-        }
-      } else {
-        //unique hellhounds
-        pointsCap = "666";
-      }
+
       objectToReturn.push({
         name: item.name,
         totalDaysInStaking: Difference_In_Days,
-        accumulatedPoints: item.points,
-        image: item.nft_metadata_number,
-        pointsCap,
+        accumulatedPoints: item.points_balance,
+        pointsCap: item.points_cap,
+        collection: item.collection,
+        nft_metadata_number: item.nft_metadata_number,
       });
     });
     return { objectToReturn };

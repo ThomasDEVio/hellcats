@@ -38,31 +38,22 @@ export default async function handle(req, res) {
     }
   }
 
-  function whichCollection(title) {
-    title = title.toLowerCase();
-    if (title.includes("cat")) {
-      return "hellcats";
-    } else if (title.includes("hound")) {
-      return "hellhounds";
-    }
-  }
-
-  async function stakeIndividualNFT(which_collection, nft_metadata_number, wallet) {
+  async function stakeIndividualNFT(name, wallet) {
     let nft;
     try {
-      nft = await prisma[which_collection].findMany({
-        where: { nft_metadata_number },
+      nft = await prisma.nfts.findMany({
+        where: { name },
       });
     } catch (error) {
-      console.log('Error on staking NFTS ',which_collection, nft_metadata_number, wallet)
+      console.log('Error on staking NFTS ',name, wallet)
       console.log(error)
     }
     if (nft[0]?.staked == true) {
       return "Already Staked";
     } else {
-      let update = await prisma[which_collection].update({
-        where: { nft_metadata_number },
-        data: { owner: wallet, staked: true, date_staked: new Date() },
+      let update = await prisma.nfts.update({
+        where: { name },
+        data: { wallet, staked: true, date_staked: new Date() },
       });
       if (update) {
         return "Staked";
@@ -76,19 +67,13 @@ export default async function handle(req, res) {
     if (nfts === undefined) {
       //must stake all users NFTs based on wallet
       try {
-        let hellcats = await prisma.hellcats.findMany({
-          where: { owner: wallet, staked: false },
+
+        let nfts = await prisma.nfts.findMany({
+          where: { wallet, staked: false },
         });
-        let hellhounds = await prisma.hellhounds.findMany({
-          where: { owner: wallet, staked: false },
-        });
-        Object.keys(hellcats).forEach((key) => {
-          let nft_metadata_number = hellcats[key].nft_metadata_number;
-          stakeIndividualNFT("hellcats", nft_metadata_number, wallet);
-        });
-        Object.keys(hellhounds).forEach((key) => {
-          let nft_metadata_number = hellhounds[key].nft_metadata_number;
-          stakeIndividualNFT("hellhounds", nft_metadata_number, wallet);
+
+        Object.keys(nfts).forEach((key) => {
+          stakeIndividualNFT(nfts[key].name, wallet);
         });
         return "Staked all users NFTs " + wallet;
       } catch (error) {
@@ -98,15 +83,13 @@ export default async function handle(req, res) {
       }
     } else {
       //we have only one NFT
-      let which_collection = whichCollection(nfts);
-      let nft_metadata_number = nfts.split("#")[1];
 
-      let stake_response = await stakeIndividualNFT(which_collection, nft_metadata_number, wallet);
+      let stake_response = await stakeIndividualNFT(nfts, wallet);
       if (stake_response == "Staked") {
-        return `Staked NFT nr. ${nft_metadata_number} from ${which_collection} collection`;
+        return `Staked NFT nr. ${nfts} `;
       }
       if (stake_response == "Already Staked") {
-        return `NFT nr. ${nft_metadata_number} from ${which_collection} collection is already staked`;
+        return `NFT nr. ${nfts}  collection is already staked`;
       }
     }
   }

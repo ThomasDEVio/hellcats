@@ -36,16 +36,13 @@ export default function StakedTab() {
               setStakedData([]);
               for (var key of Object.keys(data.objectToReturn)) {
                 let element = data.objectToReturn[key];
-                let image;
                 let name = element.name;
                 let totalDaysInStaking = element.totalDaysInStaking;
                 let pointsCap = element.pointsCap;
                 let accumulatedPoints = element.accumulatedPoints;
-                if (name.search("Cat") > 1) {
-                  image = "hellcats/" + element.image + ".webp";
-                } else {
-                  image = "hounds/" + element.image + ".webp";
-                }
+                let image = `${process.env.NEXT_PUBLIC_PREFIX}/nft-assets/${element.collection}/images/${element.nft_metadata_number}.webp`;
+                console.log(image)
+
 
                 setStakedData((prevState) => [
                   ...prevState,
