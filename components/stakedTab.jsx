@@ -42,6 +42,7 @@ export default function StakedTab() {
                 let accumulatedPoints = element.accumulatedPoints;
                 let image = `${process.env.NEXT_PUBLIC_PREFIX}/nft-assets/${element.collection}/images/${element.nft_metadata_number}.webp`;
                 console.log(image)
+                console.log(process.env.NEXT_PUBLIC_PREFIX)
 
 
                 setStakedData((prevState) => [

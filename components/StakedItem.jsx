@@ -18,7 +18,7 @@ export function StakedItem(props) {
         <div>
           <h4 className={styles.latestItemTitle}>{props.title}</h4>
           <picture>
-            <img alt="" src={`${process.env.NEXT_PUBLIC_PREFIX}/images/${props.img}`} />
+            <img alt="" src={`${props.img}`} />
           </picture>
           <h5>
             Days staked:
