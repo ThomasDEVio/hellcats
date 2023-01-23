@@ -43,12 +43,8 @@ export default async function handle(req, res) {
       let Difference_In_Days = parseInt(Difference_In_Time / (1000 * 3600 * 24));
 
       objectToReturn.push({
-        name: item.name,
         totalDaysInStaking: Difference_In_Days,
-        accumulatedPoints: item.points_balance,
-        pointsCap: item.points_cap,
-        collection: item.collection,
-        nft_metadata_number: item.nft_metadata_number,
+        item: item
       });
     });
     return { objectToReturn };

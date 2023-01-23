@@ -150,7 +150,7 @@ async function buyMerchItemsCreateOrderSpendPoints(cart, wallet, transactionHash
     let size = item.options.itemSize;
     let pointsToSpendForEachItem = amount * price;
     let spendPointsResponse = await spendPoints(wallet, pointsToSpendForEachItem);
-    if (spendPointsResponse.response === true) {
+    if (spendPointsResponse.response === "success") {
       console.log("decremented user balance from: ", wallet, " by: ", amount * price + " for buying " + title);
       // then modify stock
       let itemMerchSizesFromDBParsed;

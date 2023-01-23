@@ -72,10 +72,12 @@ export function WalletItem(props) {
               </button>
             ) : (
               <button
-                className={styles.stakeButtons}
+                className={styles.stakeButtons + " "+props.status}
                 onClick={() => {
                   stake(props.title);
                 }}
+                alt={props.status}
+                disabled={props.status == "not_revealed" ? true : false}
               >
                 STAKE
               </button>

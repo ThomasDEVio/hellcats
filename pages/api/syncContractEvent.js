@@ -1,5 +1,6 @@
 import prisma from "../../components/prisma";
 const Moralis = require("moralis").default;
+import getMetadataNumberForNftBasedOnCollection from "../../lib/getMetadataNumberForNftBasedOnCollection";
 
 export default async function handle(req, res) {
   if (req.method === "GET") {
@@ -10,21 +11,21 @@ export default async function handle(req, res) {
     try {
       if (body?.nftTransfers?.length > 0) {
         let nftTransfers = body.nftTransfers[0];
-        let which_collection;
+        let collection;
 
         if (nftTransfers.contract === "0x895a23EBB9dAE1ABd34eAAE2e11DB3eE6233071A".toLowerCase()) {
           //hellhounds
-          which_collection = "hellhounds";
+          collection = "hellhounds";
         } else if (nftTransfers.contract === "0x09421f533497331e1075fdca2a16E9cE3f52312B".toLowerCase()) {
           //helcats
-          which_collection = "hellcats";
+          collection = "hellcats";
         }
 
         if (nftTransfers.from === "0x0000000000000000000000000000000000000000") {
-          mintNFT(which_collection, nftTransfers.to, nftTransfers.tokenId);
+          mintNFT(collection, nftTransfers.to, nftTransfers.tokenId);
           return res.status(200).json({ success: "Success" });
         } else {
-          updateNFT(which_collection, nftTransfers.from, nftTransfers.to, nftTransfers.tokenId, body.confirmed);
+          updateNFT(collection, nftTransfers.from, nftTransfers.to, nftTransfers.tokenId, body.confirmed);
           return res.status(200).json({ success: "Success" });
         }
       } else if (body?.nftApprovals?.length > 0) {
@@ -44,7 +45,7 @@ function sleep(ms) {
   });
 }
 
-async function updateNFT(which_collection, from, to, token_id, confirmed) {
+async function updateNFT(collection, from, to, token_id, confirmed) {
   from = from.toLowerCase();
   to = to.toLowerCase();
   let nft;
@@ -52,71 +53,114 @@ async function updateNFT(which_collection, from, to, token_id, confirmed) {
     let nftBasedOnTokenAndOwner;
 
     if (confirmed == true) {
-      nftBasedOnTokenAndOwner = await prisma[which_collection].findMany({
+      nftBasedOnTokenAndOwner = await prisma.nfts.findMany({
         where: {
           token_id: parseInt(token_id),
+          collection: collection,
         },
       });
     } else {
-      nftBasedOnTokenAndOwner = await prisma[which_collection].findMany({
+      nftBasedOnTokenAndOwner = await prisma.nfts.findMany({
         where: {
+          collection: collection,
           token_id: parseInt(token_id),
-          owner: from,
+          wallet: from,
         },
       });
     }
     if (nftBasedOnTokenAndOwner[0]) {
       nft = nftBasedOnTokenAndOwner[0];
+      console.log("Points reseting from "+nft?.points_balance+" to 0")
+      console.log(nft)
     } else {
       console.log("Error NFT " + token_id + " not found in database or wrong owner " + from);
       return;
     }
 
-    const findUser = await prisma.users.findUnique({
-      where: { wallet: from },
-    });
-    if (findUser) {
-      const decrementUser = await prisma.users.update({
-        where: { wallet: from },
-        data: { current_balance: { decrement: nft.points } },
-      });
-      if (decrementUser) {
-        console.log("decremented user balance from: ", from, " by: ", nft.points);
-      } else {
-        console.log("error decrementing user balance");
-      }
-    } else {
-      console.log("While updating NFT cannot decrement user, could not find user with wallet: ", from);
-    }
-
-    const update_nft = await prisma[which_collection].update({
+    const findNftToUpdate = await prisma.nfts.findMany({
       where: {
         token_id: parseInt(token_id),
-      },
-      data: {
-        owner: to,
-        staked: false,
-        date_staked: undefined,
-        points: 0,
-        latest_change: new Date().getTime().toString(),
-      },
+        collection: collection,
+      }
     });
-    if (update_nft) {
-      console.log(`Updated NFT ${which_collection} ${token_id} from ${from} to ${to}`);
-    } else {
-      console.log(`Failed to update NFT ${which_collection} ${token_id} from ${from} to ${to}`);
+    if(findNftToUpdate.length > 1){
+      await prisma.logs.create({
+        data: {
+          log_type: "error",
+          log_message: `Error on updateNFT, NFT ${collection} ${token_id} duplicate ${from}`,
+          log_data: {
+            collection: collection,
+            token_id: token_id,
+            from: from,
+            findNftToUpdate: findNftToUpdate,
+          },
+        },
+      });
+      throw new Error(`Error on updateNFT, NFT ${collection} ${token_id} duplicate ${from}`);
+    }else{
+      const update_nft = await prisma.nfts.updateMany({
+        where: {
+          token_id: parseInt(token_id),
+          collection: collection,
+        },
+        data: {
+          wallet: to,
+          staked: false,
+          date_staked: undefined,
+          points_balance: 0,
+          latest_change: new Date().getTime().toString(),
+        },
+      });
+      if (update_nft) {
+        await prisma.logs.create({
+          data: {
+            log_type: "updateNFT",
+            log_message: `Updated NFT ${collection} ${token_id} from ${from} to ${to}, points reset`,
+            log_data: {
+              collection: collection,
+              token_id: token_id,
+              from: from,
+              to: to,
+            },
+          },
+        });
+        console.log(`Updated NFT ${collection} ${token_id} from ${from} to ${to}`);
+      } else {
+        await prisma.logs.create({
+          data: {
+            log_type: "error",
+            log_message: `Failed to update NFT ${collection} ${token_id} from ${from} to ${to}`,
+            log_data: {
+              collection: collection,
+              token_id: token_id,
+              from: from,
+              to: to,
+            },
+          },
+        });
+        console.log(`Failed to update NFT ${collection} ${token_id} from ${from} to ${to}`);
+      }
     }
   } catch (error) {
     console.log("error on syncContractEvent");
+    await prisma.logs.create({
+      data: {
+        log_type: "error",
+        log_message: `Error on syncContractEvent`,
+        log_data: {
+          error
+        },
+      },
+    });
     console.log(error);
   }
 }
 
-async function getNftMetadata(which_collection, tokenId) {
+async function getNftMetadata(collection, tokenId) {
   let address;
-  if (which_collection === "hellcats") {
+  if (collection === "hellcats") {
     address = "0x09421f533497331e1075fdca2a16E9cE3f52312B";
-  } else if (which_collection === "hellhounds") {
+  } else if (collection === "hellhounds") {
     address = "0x895a23EBB9dAE1ABd34eAAE2e11DB3eE6233071A";
   }
   return await Moralis.EvmApi.nft.getNFTMetadata({
@@ -125,49 +169,51 @@ async function getNftMetadata(which_collection, tokenId) {
     tokenId,
   });
 }
-async function mintNFT(which_collection, tokenId) {
+async function mintNFT(collection, tokenId) {
   await sleep(100 * 1000); //wait 100 seconds for moralis to get the metadata
   try {
-    let full_response = await getNftMetadata(which_collection, tokenId);
+    let full_response = await getNftMetadata(collection, tokenId);
     let data_response = full_response.data;
     let parsed_Metadata = JSON.parse(data_response.metadata);
-    console.log(`${data_response.name} token_id ${tokenId} metadata received, adding to database! Internal metadata name: ${parsed_Metadata.name}`);
-    addToDatabase(which_collection, data_response, parsed_Metadata);
+    // console.log(`${data_response.name} token_id ${tokenId} metadata received, adding to database! Internal metadata name: ${parsed_Metadata.name}`);
+    addToDatabase(collection, data_response, parsed_Metadata);
   } catch (error) {
     console.log("error on syncContractEvent mintNFT");
     console.log("token_id: ", tokenId);
+    await prisma.logs.create({
+      data: {
+        log_type: "error",
+        log_message: `Error on syncContractEvent mintNFT`,
+        log_data: {
+          error
+        },
+      },
+    });
     console.log(error);
   }
 }
 
-async function addToDatabase(which_collection, data_response, parsed_Metadata) {
-  let nft_metadata_number = "0";
-
-  if (which_collection === "hellcats") {
-    nft_metadata_number = parsed_Metadata.name.split("HellCat ")[1].replace("#", "");
-  }
-  if (which_collection === "hellhounds") {
-    nft_metadata_number = parsed_Metadata.image.split("/images/")[1].replace(".png", "");
-  }
+async function addToDatabase(collection, data_response, parsed_Metadata) {
+  let nft_metadata_number = getMetadataNumberForNftBasedOnCollection(collection, parsed_Metadata);
   try {
-    const nft = await prisma[which_collection].create({
+    const nft = await prisma.nfts.create({
       data: {
+        collection: collection,
         token_id: parseInt(data_response.token_id),
         name: parsed_Metadata.name,
         nft_metadata_number,
         latest_change: new Date().getTime().toString(),
-        owner: data_response.owner_of.toLowerCase(),
+        wallet: data_response.owner_of.toLowerCase(),
         date_staked: "",
         staked: false,
-        points: 0,
-        image_link: parsed_Metadata.image,
+        points_balance: 0,
       },
     });
     if (nft) {
-      console.log(`${which_collection} token_id ${data_response.token_id} added to database!`);
+      console.log(`${collection} token_id ${data_response.token_id} added to database!`);
     }
   } catch (error) {
-    console.log("Could not add NFT to database" + ` ${which_collection} token_id ${data_response.token_id}`);
+    console.log("Could not add NFT to database" + ` ${collection} token_id ${data_response.token_id}`);
     console.log(error);
   }
 }

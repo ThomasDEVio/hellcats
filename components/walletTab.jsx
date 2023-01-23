@@ -40,8 +40,13 @@ export default function WalletTab() {
                 let element = nfts[key];
                 let name = element.name;
                 let staked = element.staked;
+                let status = element.nft_status;
                 let image = `${process.env.NEXT_PUBLIC_PREFIX}/nft-assets/${element.collection}/images/${element.nft_metadata_number}.webp`;
-                setFileNamesArray((prevState) => [...prevState, { image, name, staked }]);
+
+                if (status === "not_revealed") {
+                  image = `${process.env.NEXT_PUBLIC_PREFIX}/nft-assets/${element.collection}/images/unrevealed_troublemaker.webp`;
+                }
+                setFileNamesArray((prevState) => [...prevState, { image, name, staked, status }]);
               }
 
               setShowWallets(true);
@@ -140,7 +145,7 @@ export default function WalletTab() {
           <div className="statsboxContainer statsboxContainerScrollable">
             {showWallets &&
               fileNamesArray.map((element, index) => {
-                return <WalletItem img={element.image} title={element.name} staked={element.staked} key={index} />;
+                return <WalletItem img={element.image} title={element.name} staked={element.staked} status={element.status} key={index} />;
               })}
           </div>
         </>

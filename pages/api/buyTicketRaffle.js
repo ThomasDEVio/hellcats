@@ -67,7 +67,7 @@ async function handleBuyTicketsForUser(wallet, amount, title) {
   var startTime = performance.now();
   let spendPointsResponse = await spendPoints(wallet, pointsToSpend);
 
-  if (spendPointsResponse.response === true) {
+  if (spendPointsResponse.response === "success") {
     console.log("decremented user balance from: ", wallet, " by: ", amount * previousValue.price + " for buying raffle ticket "+title);
     let addExtraUser = {
       ...previousData,

@@ -34,7 +34,7 @@ async function chooseWinnerForRaffle(raffle) {
   const checkRaffle = await prisma.marketplace.findUnique({
     where: { id: raffle.id },
   });
-  if (checkRaffle.winner.length > 10) return;
+  if (checkRaffle.winner.length > 10) return;//already has a winner
   //add all users to an array multiple times based on ammount
   let users = [];
   let raffleData = JSON.parse(raffle.extra_details);

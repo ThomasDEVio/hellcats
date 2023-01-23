@@ -35,16 +35,14 @@ export default function StakedTab() {
             if (data.objectToReturn?.length > 0) {
               setStakedData([]);
               for (var key of Object.keys(data.objectToReturn)) {
-                let element = data.objectToReturn[key];
+                let element = data.objectToReturn[key].item;
                 let name = element.name;
-                let totalDaysInStaking = element.totalDaysInStaking;
-                let pointsCap = element.pointsCap;
-                let accumulatedPoints = element.accumulatedPoints;
+                let pointsCap = element.points_cap;
+                let accumulatedPoints = element.points_balance;
+                let specialPoints = element.special_points_balance;
                 let image = `${process.env.NEXT_PUBLIC_PREFIX}/nft-assets/${element.collection}/images/${element.nft_metadata_number}.webp`;
-                console.log(image)
-                console.log(process.env.NEXT_PUBLIC_PREFIX)
-
-
+                let totalDaysInStaking = data.objectToReturn[key].totalDaysInStaking;
+                
                 setStakedData((prevState) => [
                   ...prevState,
                   {
@@ -53,6 +51,7 @@ export default function StakedTab() {
                     totalDaysInStaking,
                     pointsCap,
                     accumulatedPoints,
+                    specialPoints
                   },
                 ]);
               }
@@ -142,6 +141,7 @@ export default function StakedTab() {
                     title={element.name}
                     totalDaysInStaking={element.totalDaysInStaking}
                     pointsCap={element.pointsCap}
+                    specialPoints={element.specialPoints}
                     accumulatedPoints={element.accumulatedPoints}
                   />
                 );

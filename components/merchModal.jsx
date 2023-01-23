@@ -195,12 +195,12 @@ export default function MerchModal(props) {
               <h4>Total purchase cost</h4>
               <h4>{totalItemsPrice} $TMT</h4>
             </div>
-            <div className={styles.redSubDiv}>
-              <h4>$TMT left after purchase:</h4>
-              <h4>{userTotalTMT - totalItemsPrice} $TMT</h4>
-            </div>
             {userTotalTMT >= totalItemsPrice ? (
               <>
+              <div className={styles.redSubDiv}>
+                <h4>$TMT left after purchase:</h4>
+                <h4>{userTotalTMT - totalItemsPrice} $TMT</h4>
+              </div>
                 <button
                 ref={checkoutButton}
                   className={styles.stakeButtons + " red_button"}

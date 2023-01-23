@@ -1,7 +1,7 @@
 import styles from "../styles/Home.module.css";
 // import double_trouble_desktop from "../public/images/v2/homepage_desktop.jpg";
 import double_trouble_desktop from "../public/images/v2/remint_homepage.jpg";
-import Link from "next/link";
+// import Link from "next/link";
 
 export default function Home() {
   return (
@@ -15,8 +15,8 @@ export default function Home() {
           backgroundSize: "cover",
         }}
       >
-        <h1>THE <span>re-mint</span></h1>
-        <h3>20 January 2023 on OnePlanet </h3>
+        {/* <h1>THE <span>re-mint</span></h1>
+        <h3>20 January 2023 on OnePlanet </h3> */}
         {/* <Link href="#" >Remint Now</Link> */}
       </span>
       </div>

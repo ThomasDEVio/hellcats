@@ -7,40 +7,6 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model hellcats {
-  id                  Int     @id @default(autoincrement())
-  token_id            Int?    @unique(map: "nft_nr") @db.SmallInt
-  name                String? @unique(map: "name") @db.VarChar(50)
-  nft_metadata_number String  @unique(map: "nft_metadata_number") @db.VarChar(10)
-  latest_change       String? @db.VarChar(100)
-  date_staked         String  @db.VarChar(30)
-  staked              Boolean
-  points              Int     @db.SmallInt
-  owner               String  @db.VarChar(50)
-  image_link          String  @db.VarChar(100)
-}
-
-model hellhounds {
-  id                  Int     @id @default(autoincrement())
-  token_id            Int?    @unique(map: "nft_nr") @db.SmallInt
-  name                String? @unique(map: "name") @db.VarChar(50)
-  nft_metadata_number String  @unique(map: "nft_metadata_number") @db.VarChar(10)
-  latest_change       String? @db.VarChar(100)
-  date_staked         String  @db.VarChar(30)
-  staked              Boolean
-  points              Int     @db.SmallInt
-  owner               String  @db.VarChar(50)
-  image_link          String  @db.VarChar(100)
-}
-
-model users {
-  id               Int    @id @default(autoincrement())
-  wallet           String @unique(map: "wallet") @db.VarChar(100)
-  total_tmt_earned Int
-  total_tmt_spent  Int
-  current_balance  Int
-}
-
 model marketplace {
   id            Int    @id @default(autoincrement())
   type          String @db.VarChar(20)
@@ -70,21 +36,30 @@ model purchases {
 }
 
 model nfts {
-  id                  Int     @id @default(autoincrement())
-  name                String  @unique(map: "name_2") @db.VarChar(50)
-  collection          String  @db.TinyText
-  token_id            Int     @db.SmallInt
-  nft_metadata_number Int     @db.SmallInt
-  staked              Boolean @default(false)
-  points_balance      Int     @default(0) @db.MediumInt
-  wallet              String  @db.VarChar(50)
-  latest_change       String? @db.VarChar(100)
-  date_staked         String  @db.VarChar(30)
-  points_earned       Int     @default(0) @db.MediumInt
-  points_spent        Int     @default(0) @db.MediumInt
-  points_per_period   Int     @default(0) @db.TinyInt
-  points_cap          Int     @default(0) @db.MediumInt
+  id                     Int     @id @default(autoincrement())
+  name                   String  @db.VarChar(50)
+  collection             String  @db.TinyText
+  token_id               Int     @db.SmallInt
+  nft_metadata_number    Int     @db.SmallInt
+  staked                 Boolean @default(false)
+  points_balance         Int     @default(0) @db.MediumInt
+  special_points_balance Int     @default(0) @db.MediumInt
+  wallet                 String  @db.VarChar(50)
+  latest_change          String? @db.VarChar(100)
+  date_staked            String? @db.VarChar(30)
+  points_earned          Int     @default(0) @db.MediumInt
+  points_spent           Int     @default(0) @db.MediumInt
+  points_per_period      Int     @default(0) @db.TinyInt
+  points_cap             Int     @default(0) @db.MediumInt
+  nft_status             String? @db.VarChar(20)
 
-  @@index([name], map: "name")
   @@index([token_id], map: "token_id")
+}
+
+model logs {
+  id          Int      @id @default(autoincrement())
+  log_type    String   @db.VarChar(50)
+  log_message String   @db.VarChar(5000)
+  log_data    Json?
+  log_time    DateTime @default(now()) @db.Timestamp(0)
 }

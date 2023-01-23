@@ -3,70 +3,37 @@ import parse from "html-react-parser";
 import { useAtom } from "jotai";
 import { atomWithStorage } from "jotai/utils";
 import { Notify } from "notiflix/build/notiflix-notify-aio";
+import {ClientOnly} from '../../pages/_app.js'
 
+//add more stats in the future, like how many wallets we have, how many have points, how many dont, etc
+//add special points feature
 const adminConnected = atomWithStorage("adminConnected", false);
 
 export async function getServerSideProps() {
-  const allUsers = await prisma.users.findMany();
-  let data = JSON.stringify(allUsers);
-  let averageTMT = await prisma.$queryRaw`SELECT AVG(current_balance) as Average FROM users`;
-  await prisma.$queryRaw`SET @rowindex := -1; `;
-  let medianTMT =
-    await prisma.$queryRaw`SELECT AVG(d.current_balance) as Median FROM(SELECT @rowindex:=@rowindex + 1 AS rowindex, users.current_balance AS current_balance FROM users ORDER BY users.current_balance) AS d WHERE d.rowindex IN (FLOOR(@rowindex / 2), CEIL(@rowindex / 2))`;
+  // const allUsers = await prisma.users.findMany();
+  //get all users based on nfts unique wallet
+  // let allUsers = await prisma.$queryRaw`SELECT DISTINCT wallet FROM nfts`;
+  //get all unique wallet from nfts and calculate points_balance,points_spent,points_earned by adding all points for each nft they own
+  let allUsers = await prisma.$queryRaw`SELECT wallet, SUM(points_balance) as points_balance, SUM(points_spent) as points_spent, SUM(points_earned) as points_earned FROM nfts GROUP BY wallet ORDER BY points_balance DESC`;
+  //get balance for each wallet from nfts
+  const allNftsBalance = await prisma.nfts.aggregate({
+    _sum: {
+      points_balance: true,
+    },
+  });
+  let averageTMT = allNftsBalance._sum.points_balance / 100;
+
+
+  //get median points_balance from allBalancesGrouped
+  let medianTMT = 'tbd';
 
   return {
-    props: { allUsers: data, averageTMT: parseInt(averageTMT[0].Average), medianTMT: parseInt(medianTMT[0].Median) },
+    props: { allUsers:JSON.stringify(allUsers), averageTMT:parseInt(averageTMT),medianTMT },
   };
 }
-function ChangePoints() {
-  async function handleSubmitSubtract(event) {
-    event.preventDefault();
-    try {
-      const data = {
-        wallet: event.target.wallet.value.toLowerCase(),
-        total_tmt_earned: parseInt(event.target.total_tmt_earned.value),
-        current_balance: parseInt(event.target.current_balance.value),
-      };
-      const JSONdata = JSON.stringify(data);
-      const endpoint = process.env.NEXT_PUBLIC_PREFIX + "/api/modifyPointsSecr";
-      const options = {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSONdata,
-      };
-      const response = await fetch(endpoint, options);
-      const result = await response.json();
-      if (result.response == "failed" || result.response == "error") {
-        Notify.warning("Failed to modify, maybe wrong wallet address");
-      } else {
-        window.location.reload();
-      }
-    } catch (error) {
-      Notify.warning("Error updating points");
-      console.log(error);
-    }
-  }
 
-  return (
-    <form onSubmit={handleSubmitSubtract} style={{ textAlign: "center" }}>
-      <p className="text-center">
-        Please avoid using unless you want to substract points
-        <br />
-        please calculate both Total earned TMT &amp; current balance when you want to modify points.
-      </p>
-      <label style={{ margin: "10px", display: "inline-block" }}>Modify points </label>
-      <br />
-      <input type="text" placeholder="Enter wallet" name="wallet" required />
-      <input type="number" placeholder="New total_tmt_earned" name="total_tmt_earned" min="0" step="1" required />
-      <input type="number" placeholder="New current_balance" name="current_balance" min="0" step="1" required />
-      <button type="submit" style={{ background: "#c0c0c0", color: "#fff", fontWeight: "bold", padding: "10px" }}>
-        Update
-      </button>
-    </form>
-  );
-}
+
+
 function AddPoints() {
   async function handleSubmitAdd(event) {
     event.preventDefault();
@@ -122,6 +89,7 @@ function AddPoints() {
 function ConnectedAdmin(props) {
   const { ca871f9dbca8719db2112 } = props;
   const { allUsers, averageTMT, medianTMT } = props.props;
+
   return (
     <div style={{ textAlign: "center" }}>
       <h1 style={{ textAlign: "center" }}>Admin page</h1>
@@ -131,14 +99,14 @@ function ConnectedAdmin(props) {
       </button>
       <br />
       <div style={{ display: "inline-block", margin: "15px" }}>
-        <tr>Average TMT balance per user: {averageTMT}</tr>
-        <tr>Median TMT balance per user: {medianTMT}</tr>
+        <tr>Average TMT balance: {averageTMT}</tr>
+        <tr>Median TMT balance: {medianTMT}</tr>
       </div>
-      <AddPoints />
+      {/* <AddPoints /> */}
+      <h4>Add points temporarily disabled till transition to special points</h4>
       <div style={{ maxHeight: "100vh", margin: "5vw", overflow: "scroll", display: "flex", justifyContent: "center" }}>
-        <Users allUsers={allUsers}/>
+        <Users allUsers={allUsers} />
       </div>
-      <ChangePoints />
     </div>
   );
 }
@@ -169,9 +137,9 @@ function Users(props) {
   arrayFromTable.forEach((user) => {
     stringTableHTML = stringTableHTML + "<tr>";
     stringTableHTML = stringTableHTML + "<td>" + user.wallet + "</td>";
-    stringTableHTML = stringTableHTML + "<td>" + user.total_tmt_earned + "</td>";
-    stringTableHTML = stringTableHTML + "<td>" + user.total_tmt_spent + "</td>";
-    stringTableHTML = stringTableHTML + "<td>" + user.current_balance + "</td>";
+    stringTableHTML = stringTableHTML + "<td>" + user.points_earned + "</td>";
+    stringTableHTML = stringTableHTML + "<td>" + user.points_spent + "</td>";
+    stringTableHTML = stringTableHTML + "<td>" + user.points_balance + "</td>";
     stringTableHTML = stringTableHTML + "</tr>";
   });
 
@@ -183,11 +151,13 @@ export default function Admin(props) {
 
   return (
     <div className="admin_page_container">
-      {ca8719dbca8719db2122 ? (
-        <ConnectedAdmin props={props} ca871f9dbca8719db2112={ca871f9dbca8719db2112} />
-      ) : (
-        <NotConnectedAdmin ca871f9dbca8719db2112={ca871f9dbca8719db2112} />
-      )}
+      <ClientOnly>
+        {ca8719dbca8719db2122 ? (
+          <ConnectedAdmin props={props} ca871f9dbca8719db2112={ca871f9dbca8719db2112} />
+        ) : (
+          <NotConnectedAdmin ca871f9dbca8719db2112={ca871f9dbca8719db2112} />
+        )}
+      </ClientOnly>
     </div>
   );
 }

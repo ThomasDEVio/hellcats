@@ -10,9 +10,7 @@ export default async function handle(req, res) {
       let wallet = req.body.wallet.toLowerCase();
       let nfts = req.body.nft;
       let signedMessage = getCookie(wallet, { req, res });
-      const verified = ethers.utils
-        .verifyMessage(process.env.NEXT_PUBLIC_SIGN_MESSAGE, signedMessage)
-        .toLocaleLowerCase();
+      const verified = ethers.utils.verifyMessage(process.env.NEXT_PUBLIC_SIGN_MESSAGE, signedMessage).toLocaleLowerCase();
 
       if (wallet !== verified) {
         console.log("Wallets don't match on stakeNFTs.js");
@@ -39,22 +37,35 @@ export default async function handle(req, res) {
   }
 
   async function stakeIndividualNFT(name, wallet) {
+    console.log(name); //change this to nft or smth
     let nft;
     try {
       nft = await prisma.nfts.findMany({
         where: { name },
       });
     } catch (error) {
-      console.log('Error on staking NFTS ',name, wallet)
-      console.log(error)
+      console.log("Error on staking NFTS ", name, wallet);
+      console.log(error);
     }
     if (nft[0]?.staked == true) {
       return "Already Staked";
     } else {
-      let update = await prisma.nfts.update({
-        where: { name },
-        data: { wallet, staked: true, date_staked: new Date() },
+      //update first nft with the name and wallet
+      let NftToUpdate = await prisma.nfts.findMany({
+        where: { name, wallet },
       });
+      //check we only have one
+      if (NftToUpdate.length > 1) {
+        console.log("Error on staking NFTS ", name, wallet);
+        console.log("More than one NFT with the same name and wallet");
+        return "Can't stake yet! Possibly unrevealed NFTs";
+      }
+      let unixTimestamp = Math.round(new Date().getTime() / 1000);
+      let update = await prisma.nfts.update({
+        where: { id: NftToUpdate[0].id },
+        data: { staked: true, date_staked: new Date(), latest_change: unixTimestamp.toString() },
+      });
+
       if (update) {
         return "Staked";
       } else {
@@ -67,7 +78,6 @@ export default async function handle(req, res) {
     if (nfts === undefined) {
       //must stake all users NFTs based on wallet
       try {
-
         let nfts = await prisma.nfts.findMany({
           where: { wallet, staked: false },
         });
@@ -77,7 +87,7 @@ export default async function handle(req, res) {
         });
         return "Staked all users NFTs " + wallet;
       } catch (error) {
-        console.log("Error on staking all users NFTs "+ wallet)
+        console.log("Error on staking all users NFTs " + wallet);
         console.log(error);
         return "Error";
       }

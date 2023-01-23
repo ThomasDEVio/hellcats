@@ -53,10 +53,22 @@ export default async function handle(req, res) {
       console.log("already unstaked");
       return "Already Unstaked";
     } else {
-      let update = await prisma.nfts.update({
-        where: { name },
-        data: { staked: false, date_staked: undefined, points_balance: 0 },
+      //update first nft with the name and wallet
+      let NftToUpdate = await prisma.nfts.findMany({
+        where: { name, wallet },
       });
+      //check we only have one
+      if (NftToUpdate.length > 1) {
+        console.log("Error on unstaking NFTS ", name, wallet);
+        console.log("More than one NFT with the same name and wallet");
+        return "Can't unstake yet! Possibly unrevealed NFTs";
+      }
+      let unixTimestamp = Math.round(new Date().getTime() / 1000);
+      let update = await prisma.nfts.update({
+        where: { id: NftToUpdate[0].id },
+        data: { staked: false, date_staked: null, points_balance: 0,latest_change: unixTimestamp.toString() },
+      });
+
       if (update) {
         return "Unstaked";
       } else {

@@ -102,10 +102,10 @@ export default function DashboardTab(props) {
     }
   }, [wallet]);
 
-  let TMTEarnedDaily = personalStats?.userData?.TMTEarnedDaily === undefined ? "0" : personalStats?.userData?.TMTEarnedDaily;
-  let TMTbalance = personalStats?.userData?.TMTbalance === undefined ? "0" : personalStats?.userData?.TMTbalance;
-  let totalTMTSpent = personalStats?.userData?.totalTMTSpent === undefined ? "0" : personalStats?.userData?.totalTMTSpent;
-  let maxTMTavailable = personalStats?.userData?.maxTMTAvailable === undefined ? "0" : personalStats?.userData?.maxTMTAvailable;
+  let TMTEarnedDaily = personalStats?.userData?.TMTEarnedDaily === null ? "0" : personalStats?.userData?.TMTEarnedDaily;
+  let TMTbalance = personalStats?.userData?.TMTbalance === null ? "0" : personalStats?.userData?.TMTbalance;
+  let totalTMTSpent = personalStats?.userData?.totalTMTSpent === null ? "0" : personalStats?.userData?.totalTMTSpent;
+  let maxTMTavailable = personalStats?.userData?.maxTMTAvailable === null ? "0" : personalStats?.userData?.maxTMTAvailable;
 
   return (
     <div>

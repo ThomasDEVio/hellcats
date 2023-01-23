@@ -32,6 +32,11 @@ export function StakedItem(props) {
           <h5>
             $TMT cap: <b>{props.pointsCap}&nbsp;$TMT</b>
           </h5>
+          {props.specialPoints > 0 && (
+            <h5>
+              Bound $TMT: <b>{props.specialPoints}&nbsp;$TMT</b>
+            </h5>
+          )}
           <button onClick={() => setShowUnstakedModal(true)}>unStake</button>
         </div>
       </div>

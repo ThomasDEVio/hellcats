@@ -15,7 +15,6 @@ export default function MarketplaceTab() {
   const wallet = useContext(WalletContext).account;
 
   useEffect(() => {
-    if(!wallet) return;
     let options = {
       searchText: search,
       filters: filterCheckboxes.filterCheckboxes,
