@@ -40,7 +40,7 @@ export default async function handle(req, res) {
     stakedData.forEach((item) => {
       let time_staked = new Date(item.date_staked);
       let Difference_In_Time = time_now.getTime() - time_staked.getTime();
-      let Difference_In_Days = parseInt(Difference_In_Time / (1000 * 3600 * 24));
+      let Difference_In_Days = Math.ceil(parseFloat(Difference_In_Time / (1000 * 3600 * 24)));
 
       objectToReturn.push({
         totalDaysInStaking: Difference_In_Days,

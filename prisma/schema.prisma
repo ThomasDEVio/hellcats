@@ -8,18 +8,19 @@ datasource db {
 }
 
 model marketplace {
-  id            Int    @id @default(autoincrement())
-  type          String @db.VarChar(20)
-  title         String @unique(map: "title") @db.VarChar(50)
-  description   String @db.VarChar(500)
-  image         String @db.VarChar(500)
-  date          String @db.VarChar(50)
-  price         Int    @db.MediumInt
-  ticket_cap    Int    @db.MediumInt
-  currency      String @db.VarChar(10)
-  extra_details String @db.LongText
-  finish_time   String @db.VarChar(50)
-  winner        String @db.VarChar(50)
+  id               Int    @id @default(autoincrement())
+  type             String @db.VarChar(20)
+  title            String @unique(map: "title") @db.VarChar(50)
+  description      String @db.VarChar(500)
+  image            String @db.VarChar(500)
+  date             String @db.VarChar(50)
+  price            Int    @db.MediumInt
+  ticket_cap       Int    @db.MediumInt
+  currency         String @db.VarChar(10)
+  extra_details    String @db.LongText
+  finish_time      String @db.VarChar(50)
+  winner           String @db.VarChar(5000)
+  multiple_winners Int?   @db.SmallInt
 }
 
 model purchases {
@@ -42,15 +43,15 @@ model nfts {
   token_id               Int     @db.SmallInt
   nft_metadata_number    Int     @db.SmallInt
   staked                 Boolean @default(false)
-  points_balance         Int     @default(0) @db.MediumInt
-  special_points_balance Int     @default(0) @db.MediumInt
+  points_balance         Int     @default(0) @db.UnsignedMediumInt
+  special_points_balance Int     @default(0) @db.UnsignedMediumInt
   wallet                 String  @db.VarChar(50)
   latest_change          String? @db.VarChar(100)
   date_staked            String? @db.VarChar(30)
-  points_earned          Int     @default(0) @db.MediumInt
-  points_spent           Int     @default(0) @db.MediumInt
-  points_per_period      Int     @default(0) @db.TinyInt
-  points_cap             Int     @default(0) @db.MediumInt
+  points_earned          Int     @default(0) @db.UnsignedMediumInt
+  points_spent           Int     @default(0) @db.UnsignedMediumInt
+  points_per_period      Int     @default(0) @db.UnsignedTinyInt
+  points_cap             Int     @default(0) @db.UnsignedMediumInt
   nft_status             String? @db.VarChar(20)
 
   @@index([token_id], map: "token_id")

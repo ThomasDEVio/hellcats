@@ -17,7 +17,7 @@ export default function BidHistory(props) {
   const sortedArr = arrayPlayers.sort((a, b) => {
     return b[1].amount - a[1].amount;
   });
-  const slicedSortedArr = sortedArr.slice(0, 10);
+  const slicedSortedArr = sortedArr.slice(0, 500);
   const my_tickets = totalPlayers?.[wallet]?.amount;
   return (
     <>

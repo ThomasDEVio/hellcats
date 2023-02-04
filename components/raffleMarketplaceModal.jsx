@@ -12,17 +12,58 @@ function RaffleWon(props) {
   const totalPlayers = props.totalPlayers;
   let winner_address = props.winner.toLowerCase();
   let winners_tickets_amount = totalPlayers?.[winner_address]?.amount;
+  let winners_array = [];
 
+  if (winner_address.length > 50) {
+    //we have multiple winners
+    try {
+      winners_array = JSON.parse(winner_address);
+      //sory winners by ticket amount
+      winner_address = winners_array.sort((a, b) => {
+        return totalPlayers?.[b]?.amount - totalPlayers?.[a]?.amount;
+      });
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
+  let multipleWinners = typeof winner_address === "object" ? styles.multipleWinners : "";
   return (
-    <div className={styles.raffleEnded + " " + styles.fullWidth}>
+    <div className={styles.raffleEnded + ` ${multipleWinners} ` + styles.fullWidth}>
       <div>
         <h4>RAFFLE ENDED</h4>
-        <h4>
-          <span>CONGRATULATIONS TO</span> {winner_address}
-          <span>
-            WON RAFFLE WITH {winners_tickets_amount} {winners_tickets_amount == 1 ? "TICKET" : "TICKETS"}
-          </span>
-        </h4>
+        <div className={styles.raffleWinnerContainer}>
+          {typeof winner_address == "string" ? (
+            <>
+              <h4>
+                <span>CONGRATULATIONS TO</span> {winner_address}
+              </h4>
+              <span>
+                WON RAFFLE WITH {winners_tickets_amount} {winners_tickets_amount == 1 ? "TICKET" : "TICKETS"}
+              </span>
+            </>
+          ) : (
+            <div className={styles.winnersTable}>
+              <div className={styles.winnersTableHead}>
+                <div>
+                  <span>Winner</span>
+                  <span>Tickets</span>
+                </div>
+              </div>
+              <div className={styles.winnersTableBody}>
+                {winner_address.map((winner, index) => {
+                  //make a table with all winners & their ticket amounts, sort by ticket amount
+                  return (
+                    <div key={index}>
+                      <span>{winner}</span>
+                      <span>{totalPlayers?.[winner]?.amount}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -71,7 +112,7 @@ export default function RaffleMarketplaceModal(props) {
             {item.winner ? (
               <RaffleWon winner={item.winner} totalPlayers={totalPlayers} />
             ) : (
-              <>
+              <div className={styles.RaffleMultipleMobileInfoSection}>
                 <div>
                   <div>
                     <h4>Price</h4>
@@ -106,14 +147,15 @@ export default function RaffleMarketplaceModal(props) {
                     <b>{totalPlayersCount}</b>
                   </div>
                 </div>
-              </>
-            )}
-            {totalPlayers?.[wallet]?.amount > 0 && (
-              <div className={item.ticket_cap === 0 || item.winner ? styles.fullWidth : null}>
-                <div>
-                  <h4>Tickets I purchased</h4>
-                  <b>{my_tickets}</b>
-                </div>
+
+                {totalPlayers?.[wallet]?.amount > 0 && (
+                  <div className={item.ticket_cap === 0 || item.winner ? styles.fullWidth : null}>
+                    <div>
+                      <h4>Tickets I purchased</h4>
+                      <b>{my_tickets}</b>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
           </div>

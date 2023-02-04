@@ -75,7 +75,7 @@ export default function MerchMarketplaceModal(props) {
             </button>
             <h3>{item.title}</h3>
           </div>
-          <div className={styles.MarketplaceModalMobileInfoSection}>
+          <div className={styles.MarketplaceModalMobileInfoSection + " "+styles.MerchModalMobileInfoSection}>
             <div>
               <div>
                 <h4>Price</h4>

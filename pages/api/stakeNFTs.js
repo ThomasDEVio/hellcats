@@ -37,7 +37,6 @@ export default async function handle(req, res) {
   }
 
   async function stakeIndividualNFT(name, wallet) {
-    console.log(name); //change this to nft or smth
     let nft;
     try {
       nft = await prisma.nfts.findMany({
@@ -46,6 +45,9 @@ export default async function handle(req, res) {
     } catch (error) {
       console.log("Error on staking NFTS ", name, wallet);
       console.log(error);
+    }
+    if (nft[0]?.nft_status != "revealed" && nft[0]?.nft_status != "upgraded") {
+      return "NFT not revealed yet";
     }
     if (nft[0]?.staked == true) {
       return "Already Staked";

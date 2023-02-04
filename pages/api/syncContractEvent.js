@@ -71,7 +71,6 @@ async function updateNFT(collection, from, to, token_id, confirmed) {
     if (nftBasedOnTokenAndOwner[0]) {
       nft = nftBasedOnTokenAndOwner[0];
       console.log("Points reseting from "+nft?.points_balance+" to 0")
-      console.log(nft)
     } else {
       console.log("Error NFT " + token_id + " not found in database or wrong owner " + from);
       return;

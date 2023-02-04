@@ -128,7 +128,7 @@ export function MarketplaceItem(props) {
                 Number of participants: <b>{totalPlayersCount}</b>
               </h5>
               <h5>
-                Time left: <b>{item.winner ? "0" : <CountdownTo finish_time={item.finish_time} />}</b>
+                <b>{item.winner ? "" : <>Time left: <CountdownTo finish_time={item.finish_time} /></>}</b>
               </h5>
             </>
           )}
