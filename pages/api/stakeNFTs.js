@@ -31,6 +31,8 @@ export default async function handle(req, res) {
         return res.status(500).json("Error");
       }
     } catch (error) {
+      console.log("Error on stakeNFTs.js");
+      console.log(req.body)
       console.log(error);
       return res.status(500).json("Error");
     }
@@ -65,7 +67,7 @@ export default async function handle(req, res) {
       let unixTimestamp = Math.round(new Date().getTime() / 1000);
       let update = await prisma.nfts.update({
         where: { id: NftToUpdate[0].id },
-        data: { staked: true, date_staked: new Date(), latest_change: unixTimestamp.toString() },
+        data: { staked: true, date_staked: new Date(), latest_change: unixTimestamp.toString(), },
       });
 
       if (update) {

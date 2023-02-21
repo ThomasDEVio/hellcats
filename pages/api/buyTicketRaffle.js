@@ -92,11 +92,11 @@ async function handleBuyTicketsForUser(wallet, amount, title) {
           date: new Date().getTime().toString(),
           price: previousValue.price,
           currency: previousValue.currency,
-          owner: wallet,
+          wallet: wallet,
         },
       });
     } else {
-      console.log("FATAL ERROR -- Spent points for user but failed to update raffle ticket count!");
+      console.log("FATAL ERROR -- Burned points for user but failed to update raffle ticket count!");
       console.log("ERROR REVERT THIS: decremented user balance from: ", wallet, " by: ", amount * previousValue.price + " for buying raffle ticket "+title);
       console.log("Not adding to purchases table!");
     }

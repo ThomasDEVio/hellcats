@@ -60,7 +60,13 @@ export default function DashboardTab(props) {
                   setHasLatestPurchase(true);
                   let firstFour = data[0].slice(0, 4);
                   setLatestPurchases(firstFour);
+                }else{
+                  setHasLatestPurchase(false);
+                  setLatestPurchases([]);
                 }
+              }else{
+                setHasLatestPurchase(false);
+                setLatestPurchases([]);
               }
             }
           } else {
@@ -75,6 +81,7 @@ export default function DashboardTab(props) {
       return () => controller.abort();
     } else {
       setHasLatestPurchase(false);
+      setLatestPurchases([]);
     }
   }, [wallet]);
 
@@ -90,6 +97,8 @@ export default function DashboardTab(props) {
           const data = await response.json();
           if (data?.userData?.wallet > 20) {
             setPersonalStats(data);
+          }else{
+            setPersonalStats([]);
           }
         };
         getPersonalStats();
@@ -104,7 +113,7 @@ export default function DashboardTab(props) {
 
   let TMTEarnedDaily = personalStats?.userData?.TMTEarnedDaily === null ? "0" : personalStats?.userData?.TMTEarnedDaily;
   let TMTbalance = personalStats?.userData?.TMTbalance === null ? "0" : personalStats?.userData?.TMTbalance;
-  let totalTMTSpent = personalStats?.userData?.totalTMTSpent === null ? "0" : personalStats?.userData?.totalTMTSpent;
+  let totalTMTBurned = personalStats?.userData?.totalTMTBurned === null ? "0" : personalStats?.userData?.totalTMTBurned;
   let maxTMTavailable = personalStats?.userData?.maxTMTAvailable === null ? "0" : personalStats?.userData?.maxTMTAvailable;
 
   return (
@@ -115,15 +124,15 @@ export default function DashboardTab(props) {
           <Statsbox title="Total NFTs Staked" value={props.props.total_nfts_staked} suffix="%" />
           <Statsbox title="HellCats Staked" value={props.props.total_hellcats_staked} suffix="%" />
           <Statsbox title="HellHounds Staked" value={props.props.total_hellhounds_staked} suffix="%" />
-          <Statsbox title="Circulating Supply" value={props.props.total_points_staked} suffix="$TMT" />
+          <Statsbox title="Circulating Supply" value={props.props.total_points_staked} suffix="$TMT" overlay={`Total burned ${props.props.total_points_burned} $TMT (unstaking, listing, transferring, spending in marketplace)`}/>
         </div>
       </div>
       <div className={styles.dashboardContainers}>
         <h5>PERSONAL STATS</h5>
         <div className="statsboxContainer">
-          <Statsbox title="$TMT earned daily" value={TMTEarnedDaily} suffix="$TMT" />
-          <Statsbox title="$TMT balance" value={TMTbalance} suffix="$TMT" />
-          <Statsbox title="Total $TMT spent" value={totalTMTSpent} suffix="$TMT" />
+          <Statsbox title="$TMT earned daily" value={TMTEarnedDaily} suffix="$TMT" overlay="$TMT points earned daily for all staked HellCats & HellHounds NFTs owned by this wallet." />
+          <Statsbox title="$TMT balance" value={TMTbalance} suffix="$TMT" overlay="Total $TMT balance of all the staked HellCats & HellHounds NFTs owned by this wallet."/>
+          <Statsbox title="$TMT burned" value={totalTMTBurned} suffix="$TMT" overlay="Total $TMT burned by this wallet, either by unstaking, listing for sale, transferring or spending points in marketplace." />
           {Desktop && (
             <Statsbox
               title="Your Max $TMT"

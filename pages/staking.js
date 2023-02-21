@@ -29,7 +29,8 @@ export async function getServerSideProps() {
   const staked_hellhounds = await prisma.nfts.count({ where: { collection: "hellhounds",staked: true } });
   const total_nfts_staked = staked_hellcats + staked_hellhounds;
   const points_result = await prisma.$queryRaw`SELECT (SELECT sum(points_balance) from nfts) as result;`;
-  const total_nfts_count = await prisma.nfts.count()
+  const total_nfts_count = await prisma.nfts.count();
+  const total_points_burned = await prisma.$queryRaw`SELECT (SELECT sum(points_burned) from burned) as result;`;
   var endTime = performance.now();
 
   let totalTime = endTime - startTime;
@@ -43,6 +44,7 @@ export async function getServerSideProps() {
       total_hellcats_staked: percentage(staked_hellcats, all_hellcats),
       total_hellhounds_staked: percentage(staked_hellhounds, all_hellhounds),
       total_points_staked: circulatingSupply(points_result[0]?.result) || 0,
+      total_points_burned: circulatingSupply(total_points_burned[0]?.result) || 0,
     },
   };
 }

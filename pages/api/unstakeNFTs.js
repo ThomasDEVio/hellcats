@@ -1,6 +1,7 @@
 import prisma from "../../components/prisma";
 import { getCookie, deleteCookie } from "cookies-next";
 import { ethers } from "ethers";
+import burnPointsForWallet from "../../lib/burnPointsForWallet";
 
 export default async function handle(req, res) {
   if (req.method === "GET") {
@@ -10,9 +11,7 @@ export default async function handle(req, res) {
       let wallet = req.body.wallet.toLowerCase();
       let nft = req.body.nft;
       let signedMessage = getCookie(wallet, { req, res });
-      const verified = ethers.utils
-        .verifyMessage(process.env.NEXT_PUBLIC_SIGN_MESSAGE, signedMessage)
-        .toLocaleLowerCase();
+      const verified = ethers.utils.verifyMessage(process.env.NEXT_PUBLIC_SIGN_MESSAGE, signedMessage).toLocaleLowerCase();
 
       if (wallet !== verified) {
         console.log("Wallets don't match on unstakeNFTs.js");
@@ -38,7 +37,6 @@ export default async function handle(req, res) {
     }
   }
 
-
   async function unstakeIndividualNFT(wallet, name) {
     let nft;
     try {
@@ -46,8 +44,8 @@ export default async function handle(req, res) {
         where: { name },
       });
     } catch (error) {
-      console.log('Error on staking NFTS ',name, wallet)
-      console.log(error)
+      console.log("Error on staking NFTS ", name, wallet);
+      console.log(error);
     }
     if (nft[0]?.staked == false) {
       console.log("already unstaked");
@@ -66,10 +64,12 @@ export default async function handle(req, res) {
       let unixTimestamp = Math.round(new Date().getTime() / 1000);
       let update = await prisma.nfts.update({
         where: { id: NftToUpdate[0].id },
-        data: { staked: false, date_staked: null, points_balance: 0,latest_change: unixTimestamp.toString() },
+        data: { staked: false, date_staked: null, points_balance: 0, latest_change: unixTimestamp.toString() },
       });
 
       if (update) {
+        let pointsToBurn = nft[0].points_balance;
+        await burnPointsForWallet(wallet, pointsToBurn, "unstake", nft[0].collection, nft[0].token_id);
         return "Unstaked";
       } else {
         return "Error";

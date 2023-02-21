@@ -6,7 +6,7 @@ export default async function handle(req, res) {
     if (!wallet) return res.status(200).json({ response: 0 });
     const merchPurchased = await prisma.purchases.findMany({
       where: {
-        owner: wallet,
+        wallet: wallet,
         type: "merch",
       },
     });

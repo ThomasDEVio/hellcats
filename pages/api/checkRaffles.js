@@ -37,8 +37,17 @@ async function chooseWinnerForRaffle(raffle) {
   if (checkRaffle.winner.length > 10) return; //already has a winner
   //add all users to an array multiple times based on ammount
   let users = [];
-  let updated_raffle;
-  let raffleData = JSON.parse(raffle.extra_details);
+  let updated_raffle, raffleData;
+  try {
+    raffleData = JSON.parse(raffle.extra_details);
+  } catch (error) {//no tickets
+    await prisma.marketplace.update({
+      where: { id: raffle.id },
+      data: {
+        winner: "winner not chosen",
+      },
+    });
+  }
   for (const [key, value] of Object.entries(raffleData)) {
     for (let i = 0; i < value.amount; i++) {
       users.push(key);
@@ -53,6 +62,7 @@ async function chooseWinnerForRaffle(raffle) {
     if (checkRaffle.multiple_winners > Object.entries(raffleData).length) {
       //all users are winners
       for (const [key, value] of Object.entries(raffleData)) {
+        console.log(value)
         winners.push(key);
       }
       console.log(winners);

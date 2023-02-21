@@ -13,7 +13,7 @@ export default async function handle(req, res) {
           },
         ],
         where: {
-          owner: req.query.wallet,
+          wallet: req.query.wallet,
         },
         select: {
           id: true,
@@ -24,7 +24,7 @@ export default async function handle(req, res) {
           date: true,
           price: true,
           currency: true,
-          owner: true,
+          wallet: true,
         },
       });
 

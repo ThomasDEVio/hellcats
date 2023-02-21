@@ -69,7 +69,7 @@ async function handleBuyMerchForUser(wallet, userFormData, cart, transactionHash
   //check if merchPurchaseCount + amount is over howManyItemsCanUserBuy
   const merchPurchased = await prisma.purchases.findMany({
     where: {
-      owner: wallet.toLowerCase(),
+      wallet: wallet.toLowerCase(),
       type: "merch",
     },
   });
@@ -190,7 +190,7 @@ async function buyMerchItemsCreateOrderSpendPoints(cart, wallet, transactionHash
             date: new Date().getTime().toString(),
             price: itemMerchSizesFromDB.price,
             currency: itemMerchSizesFromDB.currency,
-            owner: wallet,
+            wallet: wallet,
             purchases_extra_details: JSON.stringify({
               status: status,
               transactionHash: transactionHash,
@@ -202,7 +202,7 @@ async function buyMerchItemsCreateOrderSpendPoints(cart, wallet, transactionHash
         });
         response[title + " " + size] = { item_status: "success" };
       } else {
-        console.log("FATAL ERROR -- Spent points for user but failed to create order!");
+        console.log("FATAL ERROR -- Burned points for user but failed to create order!");
         console.log(
           "ERROR REVERT THIS: decremented user balance from: ",
           wallet,

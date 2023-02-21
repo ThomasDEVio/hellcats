@@ -1,6 +1,7 @@
 import prisma from "../../components/prisma";
 const Moralis = require("moralis").default;
 import getMetadataNumberForNftBasedOnCollection from "../../lib/getMetadataNumberForNftBasedOnCollection";
+import burnPointsForWallet from "../../lib/burnPointsForWallet";
 
 export default async function handle(req, res) {
   if (req.method === "GET") {
@@ -29,7 +30,7 @@ export default async function handle(req, res) {
           return res.status(200).json({ success: "Success" });
         }
       } else if (body?.nftApprovals?.length > 0) {
-        console.log('Error on syncContractEvent, might be nothing but please check!')
+        console.log("Error on syncContractEvent, might be nothing but please check!");
         console.log(body?.nftApprovals);
       }
 
@@ -70,7 +71,7 @@ async function updateNFT(collection, from, to, token_id, confirmed) {
     }
     if (nftBasedOnTokenAndOwner[0]) {
       nft = nftBasedOnTokenAndOwner[0];
-      console.log("Points reseting from "+nft?.points_balance+" to 0")
+      console.log("Points reseting from " + nft?.points_balance + " to 0");
     } else {
       console.log("Error NFT " + token_id + " not found in database or wrong owner " + from);
       return;
@@ -80,9 +81,9 @@ async function updateNFT(collection, from, to, token_id, confirmed) {
       where: {
         token_id: parseInt(token_id),
         collection: collection,
-      }
+      },
     });
-    if(findNftToUpdate.length > 1){
+    if (findNftToUpdate.length > 1) {
       await prisma.logs.create({
         data: {
           log_type: "error",
@@ -96,7 +97,16 @@ async function updateNFT(collection, from, to, token_id, confirmed) {
         },
       });
       throw new Error(`Error on updateNFT, NFT ${collection} ${token_id} duplicate ${from}`);
-    }else{
+    } else {
+      //find how many points nft had before resetting balance
+      //increment points to burned table for user
+      const nftBasedOnTokenAndOwner = await prisma.nfts.findMany({
+        where: {
+          collection: collection,
+          token_id: parseInt(token_id),
+        },
+      });
+      const nft = nftBasedOnTokenAndOwner[0];
       const update_nft = await prisma.nfts.updateMany({
         where: {
           token_id: parseInt(token_id),
@@ -107,37 +117,21 @@ async function updateNFT(collection, from, to, token_id, confirmed) {
           staked: false,
           date_staked: undefined,
           points_balance: 0,
+          points_earned: 0,
           latest_change: new Date().getTime().toString(),
         },
       });
       if (update_nft) {
-        await prisma.logs.create({
-          data: {
-            log_type: "updateNFT",
-            log_message: `Updated NFT ${collection} ${token_id} from ${from} to ${to}, points reset`,
-            log_data: {
-              collection: collection,
-              token_id: token_id,
-              from: from,
-              to: to,
-            },
-          },
-        });
-        console.log(`Updated NFT ${collection} ${token_id} from ${from} to ${to}`);
+        
+        const points_lost = nft?.points_balance;
+        const burnedPoints = await burnPointsForWallet(nft.wallet, points_lost, "NFT transfered", nft.collection, nft.token_id);
+        if (burnedPoints) {
+          console.log(`Updated NFT ${collection} ${token_id} from ${from} to ${to}, points reset`);
+        } else {
+          console.log(`Failed to burn points for transferring NFT ${nft.collection} ${nft.token_id}`);
+        }
       } else {
-        await prisma.logs.create({
-          data: {
-            log_type: "error",
-            log_message: `Failed to update NFT ${collection} ${token_id} from ${from} to ${to}`,
-            log_data: {
-              collection: collection,
-              token_id: token_id,
-              from: from,
-              to: to,
-            },
-          },
-        });
-        console.log(`Failed to update NFT ${collection} ${token_id} from ${from} to ${to}`);
+        console.log(`Failed to update NFT ${nft.collection} ${token_id} from ${from} to ${to}`);
       }
     }
   } catch (error) {
@@ -147,7 +141,7 @@ async function updateNFT(collection, from, to, token_id, confirmed) {
         log_type: "error",
         log_message: `Error on syncContractEvent`,
         log_data: {
-          error
+          error,
         },
       },
     });
@@ -184,7 +178,7 @@ async function mintNFT(collection, tokenId) {
         log_type: "error",
         log_message: `Error on syncContractEvent mintNFT`,
         log_data: {
-          error
+          error,
         },
       },
     });

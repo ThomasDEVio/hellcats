@@ -2,9 +2,12 @@
 
 Hellcats Website is built with NextJS, based on React.
 
+multiple winners finish database error and frontend
+
 ## to do 
--'spent points' i think can be reworked into something better, named 'Burned points', these would include all spent points + those 'burned' by listing, transferring, unstaking basically (per wallet, recreate users table) recalculate based on purchase/marketplace records
 - admin panel rework
+-is there going to be a way we can upgrade peoples cats if the payment went through but the update didnt get pushed for some reason (add manual update button in admin panel and make sure to log those cases)
+
 
 
 #####USER TICKETS####
@@ -12,6 +15,7 @@ Hellcats Website is built with NextJS, based on React.
  Owh yeah since we are on this topic, I think the marketplace is good to have 2 sub sections, 1 ongoing raffle and 1 past raffle so that it won't be so clustered especially now that we have quite abit or raffles already
 Once there's even more raffles, think it's good to further breakdown the sections into types of raffle (WL, products, merch, NFTs, coupons etc)
 he also reported difficulties connectnig& purchasing with metamask, ask him to test after updates
+    const dir = path.resolve("./public", dirRelativeToPublicFolder);
 
 # future concerns
 
@@ -22,6 +26,7 @@ he also reported difficulties connectnig& purchasing with metamask, ask him to t
 - make sure users are on polygon network
 --disable body scrolling when modals open
 -allow viewing past raffles without connecting wallet
+-I feel if possible, we should have a discord bot which posts the raffle winners
 
 
 - react query 
@@ -29,28 +34,6 @@ he also reported difficulties connectnig& purchasing with metamask, ask him to t
 - stop refreshing page after stake all, is causes a lot of problems, and is not needed, just refresh the data
 --transfer nfts from system wallet
 
+-usdc raffles
+-if we can get Thomas to somehow implement or eleiton a TMT distributor for engaging in the chat that’d boost discord chat tenfold, maybe at the end of the current dev list
 
-############
-
-To do:
-- multiple winners front-end/backend
-
-- hellcats burned points
-  practically rename spent with burned, register all deductions (listing, unstaking, transferring) as burned points for wallet (not for nft) we can delete that row on the NFT
-
-- hellcats special points distribution
-  when admin distributes to wallet, divide all points & distribute to NFTs owned by wallet as bound points, perhaps add bulletpoint in frontend to explain different points
-
-- hellcats admin page, add raffles, upload images, view stats, convert marketplace to folder served by nginx not nextjs
-
-- rebels tracking transfers, try to query each time a user logs in & update the database/their front-end, also query all for each NFT every day or so
-- rebels smart contract querying
-- rebels auth sign message
-
-- hellcats upgrade, add column in db with 'status' unrevealed,upgraded, OG, when upgrade, move metadata from live folder, to 'old OG data' folder, from the new 466 from kitty, get the corresponding metadata file, move to live, same for images & mark NFT upgraded at the end after payment
-
-- hellcats reveal, similar to upgrade
-- hellcats regeneration based on metadata, get all 2034 OG cats, recreate identical ones with the new art images, recreate metadata with the new names, use the excel file/spreadsheet
-
-
- 

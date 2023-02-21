@@ -20,7 +20,7 @@ export default async function handle(req, res) {
           },
         ],
         where: {
-          owner: wallet,
+          wallet: wallet,
           OR: [
             {
               title: {
@@ -39,7 +39,7 @@ export default async function handle(req, res) {
           date: true,
           price: true,
           currency: true,
-          owner: true,
+          wallet: true,
         },
       });
     } else {
@@ -50,7 +50,7 @@ export default async function handle(req, res) {
           },
         ],
         where: {
-          owner: wallet,
+          wallet: wallet,
           OR: [
             {
               title: {
@@ -69,7 +69,7 @@ export default async function handle(req, res) {
           date: true,
           price: true,
           currency: true,
-          owner: true,
+          wallet: true,
         },
       });
     }

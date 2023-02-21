@@ -14,7 +14,7 @@ export async function getServerSideProps() {
   //get all users based on nfts unique wallet
   // let allUsers = await prisma.$queryRaw`SELECT DISTINCT wallet FROM nfts`;
   //get all unique wallet from nfts and calculate points_balance,points_spent,points_earned by adding all points for each nft they own
-  let allUsers = await prisma.$queryRaw`SELECT wallet, SUM(points_balance) as points_balance, SUM(points_spent) as points_spent, SUM(points_earned) as points_earned FROM nfts GROUP BY wallet ORDER BY points_balance DESC`;
+  // let allUsers = await prisma.$queryRaw`SELECT wallet, SUM(points_balance) as points_balance, SUM(points_spent) as points_spent, SUM(points_earned) as points_earned FROM nfts GROUP BY wallet ORDER BY points_balance DESC`;
   //get balance for each wallet from nfts
   const allNftsBalance = await prisma.nfts.aggregate({
     _sum: {
@@ -28,7 +28,7 @@ export async function getServerSideProps() {
   let medianTMT = 'tbd';
 
   return {
-    props: { allUsers:JSON.stringify(allUsers), averageTMT:parseInt(averageTMT),medianTMT },
+    // props: { allUsers:JSON.stringify(allUsers), averageTMT:parseInt(averageTMT),medianTMT },
   };
 }
 
@@ -138,7 +138,7 @@ function Users(props) {
     stringTableHTML = stringTableHTML + "<tr>";
     stringTableHTML = stringTableHTML + "<td>" + user.wallet + "</td>";
     stringTableHTML = stringTableHTML + "<td>" + user.points_earned + "</td>";
-    stringTableHTML = stringTableHTML + "<td>" + user.points_spent + "</td>";
+    stringTableHTML = stringTableHTML + "<td>" + user.points_burned + "</td>";
     stringTableHTML = stringTableHTML + "<td>" + user.points_balance + "</td>";
     stringTableHTML = stringTableHTML + "</tr>";
   });

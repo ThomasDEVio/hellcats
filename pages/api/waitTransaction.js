@@ -41,7 +41,7 @@ async function markCompleted(transactionHash, wallet, cart, userFormData) {
       updateOrder = await prisma.purchases.updateMany({
         where: {
           type: "merch",
-          owner: wallet,
+          wallet: wallet,
           purchases_extra_details: JSON.stringify({
             status: "pending",
             transactionHash: transactionHash,

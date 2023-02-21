@@ -19,7 +19,7 @@ model marketplace {
   currency         String @db.VarChar(10)
   extra_details    String @db.LongText
   finish_time      String @db.VarChar(50)
-  winner           String @db.VarChar(5000)
+  winner           String @db.VarChar(500)
   multiple_winners Int?   @db.SmallInt
 }
 
@@ -32,7 +32,7 @@ model purchases {
   date                    String  @db.VarChar(50)
   price                   Int     @db.MediumInt
   currency                String  @db.VarChar(10)
-  owner                   String  @db.VarChar(50)
+  wallet                  String  @db.VarChar(50)
   purchases_extra_details String? @db.LongText
 }
 
@@ -63,4 +63,11 @@ model logs {
   log_message String   @db.VarChar(5000)
   log_data    Json?
   log_time    DateTime @default(now()) @db.Timestamp(0)
+}
+
+model burned {
+  id               Int      @id @default(autoincrement())
+  wallet           String   @unique(map: "wallet") @db.VarChar(50)
+  points_burned    Int
+  latest_burn_date DateTime @default(now()) @db.Timestamp(0)
 }

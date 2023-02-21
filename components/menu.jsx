@@ -17,8 +17,8 @@ import logo_mobile from "../public/images/v2/logo_mobile.png";
 import close from "../public/images/close.svg";
 
 export default function Menu(props) {
-  const Mobile = useMediaQuery({ query: "(max-width: 768.9px)" });
-  const Desktop = useMediaQuery({ query: "(min-width: 769px)" });
+  const Mobile = useMediaQuery({ query: "(max-width: 899.9px)" });
+  const Desktop = useMediaQuery({ query: "(min-width: 900px)" });
   const home = props.home;
   const [cartVisible, setCartVisible] = useState(false);
 
@@ -48,11 +48,12 @@ export function DesktopMenu(props) {
         </Link>
       </div>
       <div>
-        {/* <Link legacyBehavior href="https://hc.wlchecker.com/">
-          <a target={"_blank"} className={`notActiveMenu`}>
-            WHITELIST
-          </a>
-        </Link> */}
+        <Link legacyBehavior href="/upgrade">
+          <a className={`${router.pathname === "/upgrade" ? "activeMenu" : "notActiveMenu"}`}>UPGRADE</a>
+        </Link>
+        <Link legacyBehavior href="/reveal">
+          <a className={`${router.pathname === "/reveal" ? "activeMenu" : "notActiveMenu"}`}>REVEAL</a>
+        </Link>
         <Link legacyBehavior href="/about">
           <a className={`${router.pathname === "/about" ? "activeMenu" : "notActiveMenu"}`}>ABOUT</a>
         </Link>
@@ -116,11 +117,16 @@ function MobileMenuChild(props) {
       <ConnectButton />
 
       <ul>
-        {/* <li onClick={() => toggleMobileMenu()}>
-          <Link legacyBehavior href="https://hc.wlchecker.com/">
-            <h2>WHITELIST</h2>
+        <li onClick={() => toggleMobileMenu()}>
+          <Link legacyBehavior href="/upgrade">
+            <h2>UPGRADE</h2>
           </Link>
-        </li> */}
+        </li>
+        <li onClick={() => toggleMobileMenu()}>
+          <Link legacyBehavior href="/reveal">
+            <h2>REVEAL</h2>
+          </Link>
+        </li>
         <li onClick={() => toggleMobileMenu()}>
           <Link legacyBehavior href="/">
             <h2 className={`${router.pathname === "/" ? "activeMenu" : ""}`}>HOME</h2>

@@ -43,7 +43,7 @@ export default async function handle(req, res) {
   async function getPersonalDataForWallet(wallet) {
     const statsForWallet = await prisma.nfts.aggregate({
       where: { wallet },
-      _sum: { points_balance: true, points_spent: true },
+      _sum: { points_balance: true},
     });
     const statsForStaked = await prisma.nfts.aggregate({
       where: { wallet, staked: true },
@@ -51,11 +51,19 @@ export default async function handle(req, res) {
     });
 
     if (statsForWallet) {
+      const pointsBurnedForWallet = await prisma.burned.findUnique({
+        where: {
+          wallet: wallet,
+        },
+        select: {
+          points_burned: true,
+        },
+      });
       let userData = {
         wallet: wallet,
         TMTbalance: statsForWallet._sum.points_balance,
         TMTEarnedDaily: statsForStaked._sum.points_per_period,
-        totalTMTSpent: statsForWallet._sum.points_spent,
+        totalTMTBurned: pointsBurnedForWallet.points_burned,
         maxTMTAvailable: statsForStaked._sum.points_cap,
       };
 

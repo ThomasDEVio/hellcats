@@ -80,7 +80,7 @@ export default function StakedTab() {
         <div className={styles.emptyWallet}>
           <h2>This wallet does not have any nfts staked!</h2>
           <h5>
-            The staking system is reserved exclusively for members of HellCats &amp; HellHounds. You can find your Cats &amp; Hounds on
+            The staking system is reserved exclusively for members of HellCats &amp; HellHounds. You can find your HellCats &amp; Hounds on
             <b>OnePlanet</b>
           </h5>
 

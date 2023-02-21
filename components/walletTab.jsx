@@ -35,6 +35,7 @@ export default function WalletTab() {
             setFileNamesArray([]);
             if (data?.nfts?.length > 0) {
               let nfts = data.nfts;
+              let tempFileNamesArray = [];
 
               for (let key of Object.keys(nfts)) {
                 let element = nfts[key];
@@ -46,8 +47,9 @@ export default function WalletTab() {
                 if (status === "not_revealed") {
                   image = `${process.env.NEXT_PUBLIC_PREFIX}/nft-assets/${element.collection}/images/unrevealed_troublemaker.webp`;
                 }
-                setFileNamesArray((prevState) => [...prevState, { image, name, staked, status }]);
+                tempFileNamesArray.push({ image, name, staked, status })
               }
+              setFileNamesArray(tempFileNamesArray)
 
               setShowWallets(true);
             } else {
