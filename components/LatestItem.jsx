@@ -12,7 +12,7 @@ export function LatestItem(props) {
         <picture ref={observe} style={{maxHeight: width || "unset" }} >
         <img ref={observe} style={{maxHeight: width || "unset" }} 
             alt=""
-            src={`${process.env.NEXT_PUBLIC_PREFIX}/images/marketplace${props.img}`}
+            src={`${process.env.NEXT_PUBLIC_PREFIX}/assets/marketplace${props.img}`}
           />
         </picture>
         <h4 className={styles.latestItemSubtitle}>{props.subtitle}</h4>

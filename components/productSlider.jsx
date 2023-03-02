@@ -33,7 +33,7 @@ function ProductsSliderArrow(props) {
       if (images_array.length === 1) {
         return (
           <div className={styles.product_single}>
-            <Image priority layout="fill" objectFit="contain" alt="" src={`${process.env.NEXT_PUBLIC_PREFIX}/images/marketplace${images_array[0]}`} />
+            <Image priority layout="fill" objectFit="contain" alt="" src={`${process.env.NEXT_PUBLIC_PREFIX}/assets/marketplace${images_array[0]}`} />
           </div>
         );
       }
@@ -42,7 +42,7 @@ function ProductsSliderArrow(props) {
           <Slider {...product_slider_options}>
             {images_array.map((image, index) => (
               <div key={index}>
-                <Image priority layout="fill" objectFit="contain" alt="" src={`${process.env.NEXT_PUBLIC_PREFIX}/images/marketplace${image}`} />
+                <Image priority layout="fill" objectFit="contain" alt="" src={`${process.env.NEXT_PUBLIC_PREFIX}/assets/marketplace${image}`} />
               </div>
             ))}
           </Slider>

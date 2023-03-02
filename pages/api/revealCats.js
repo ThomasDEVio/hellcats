@@ -2,6 +2,8 @@ import prisma from "../../components/prisma";
 import { ethers } from "ethers";
 import { getCookie, deleteCookie } from "cookies-next";
 import fs from "fs";
+import { refreshMetadataForToken } from "../../lib/refreshMetadataForToken";
+import { callUpgradeBot } from "../../lib/callUpgradeBot";
 
 // check if wallet is owner of the NFT
 // if yes, delete the unrevealed metadata
@@ -18,8 +20,8 @@ export default async function handle(req, res) {
     const { catsToRevealArray, wallet } = req.body;
 
     let signedMessage = getCookie(wallet, { req, res });
-    if(!signedMessage) {
-      console.log('no signed message found on revealCats.js');
+    if (!signedMessage) {
+      console.log("no signed message found on revealCats.js");
     }
     try {
       const verified = ethers.utils.verifyMessage(process.env.NEXT_PUBLIC_SIGN_MESSAGE, signedMessage).toLocaleLowerCase();
@@ -34,7 +36,7 @@ export default async function handle(req, res) {
     } catch (error) {
       console.log("Error on revealCats.js, failed verification");
       console.log(error);
-      console.log("signed message ",signedMessage);
+      console.log("signed message ", signedMessage);
     }
     //change metadata & image for each cat, actually copy files to public folder
     for (let catToReveal of catsToRevealArray) {
@@ -57,19 +59,17 @@ export default async function handle(req, res) {
     }
 
     return res.status(201).json(array_to_return);
-
   }
 }
 
 async function revealCat(token_id) {
-  let points_per_period = 9;//for normal cats, for uniques change it
-  let points_cap = 999;//for normal cats, for uniques change it
-  let unique_cats = [73,123,383,509,518,546,549,569,608,1441,1634,1733];//remove 2241
-  if(unique_cats.includes(token_id)){
+  let points_per_period = 9; //for normal cats, for uniques change it
+  let points_cap = 999; //for normal cats, for uniques change it
+  let unique_cats = [73, 123, 383, 509, 518, 546, 549, 569, 608, 1441, 1634, 1733]; //remove 2241
+  if (unique_cats.includes(token_id)) {
     points_per_period = 12;
     points_cap = 1332;
   }
-
 
   //move appropriate image & metadata from process.env.upgraded_cats_folder to process.env.hellcats_live_folder
   //set nft status as revealed && trigger oneplanet API to update metadata
@@ -82,9 +82,9 @@ async function revealCat(token_id) {
       return false;
     }
     //copy image
-    fs.copyFileSync(`${process.env.upgraded_cats_folder}images/${token_id}.webp`,`${process.env.hellcats_live_folder}images/${token_id}.webp`);
+    fs.copyFileSync(`${process.env.upgraded_cats_folder}images/${token_id}.webp`, `${process.env.hellcats_live_folder}images/${token_id}.webp`);
     //copy metadata
-    fs.copyFileSync(`${process.env.upgraded_cats_folder}${token_id}`,`${process.env.hellcats_live_folder}${token_id}`);
+    fs.copyFileSync(`${process.env.upgraded_cats_folder}${token_id}`, `${process.env.hellcats_live_folder}${token_id}`);
     //set nft status as revealed
     //change name, points_per_period, cap, etc
     const update_nft_status = await prisma.nfts.updateMany({
@@ -95,53 +95,23 @@ async function revealCat(token_id) {
       },
       data: {
         nft_status: "upgraded",
-        name: "HellCat #"+token_id,
+        name: "HellCat #" + token_id,
         nft_metadata_number: token_id,
         latest_change: new Date(),
         points_cap: points_cap,
         points_per_period: points_per_period,
       },
     });
-    if(update_nft_status){
-      console.log("updated nft status to revealed for token_id", token_id)
-    }else{
-      console.log("FATAL ERROR - could not update nft status to revealed for token_id", token_id)
+    if (update_nft_status) {
+      console.log("updated nft status to revealed for token_id", token_id);
+    } else {
+      console.log("FATAL ERROR - could not update nft status to revealed for token_id", token_id);
     }
   } catch (error) {
     console.log(error);
   }
   let new_metadata = fs.readFileSync(process.env.hellcats_live_folder + token_id, "utf8");
-  refreshOneplanetMetadata(token_id);
-  return {status: "upgraded", token_id, new_metadata} //return the metadata to frontend to show slider
-}
-
-
-
-
-function refreshOneplanetMetadata(tokenId){
-  let hellcatsContractAddress = "0x09421f533497331e1075fdca2a16e9ce3f52312b"
-  let url = "https://planet.oneplanetnft.cloud/nft/update-metadata";
-  let headers = {
-    'Content-Type': 'application/x-www-form-urlencoded',
-    "PLANET-API-KEY": "zLKZdA6MQUWXfDwE",
-  };
-  let params = {
-    contractAddress: hellcatsContractAddress,
-    tokenId: tokenId,
-  };
-  const searchParams = new URLSearchParams();
-  for (const prop in params) {
-    searchParams.set(prop, params[prop]);
-  }
-
-  let options = {
-    method: "POST",
-    headers: headers,
-    body:  searchParams,
-  };
-  fetch(url, options)
-    .then((response) => response.json())
-    .then(() => console.log('Succesfully refreshed metadata for hellcats ',tokenId))
-    .catch((error) => console.log(error));
-
+  refreshMetadataForToken(token_id);
+  callUpgradeBot(token_id);
+  return { status: "upgraded", token_id, new_metadata }; //return the metadata to frontend to show slider
 }

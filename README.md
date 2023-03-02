@@ -2,13 +2,13 @@
 
 Hellcats Website is built with NextJS, based on React.
 
-multiple winners finish database error and frontend
+-retest the for loop inside multipleRaffles (seems okay fingers crossed)
 
 ## to do 
 - admin panel rework
 -is there going to be a way we can upgrade peoples cats if the payment went through but the update didnt get pushed for some reason (add manual update button in admin panel and make sure to log those cases)
 
-
+- improve upgrade to 2.0, meaning send unconfirmed order right when user sends payment and wait the transaction on the server side.
 
 #####USER TICKETS####
  - ticket 778 -

@@ -115,7 +115,7 @@ export function MarketplaceItem(props) {
                 ref={observe}
                 alt=""
                 style={{ maxHeight: width || "unset" }}
-                src={`${process.env.NEXT_PUBLIC_PREFIX}/images/marketplace${images_array[0]}`}
+                src={`${process.env.NEXT_PUBLIC_PREFIX}/assets/marketplace${images_array[0]}`}
               />
             </picture>
           </span>

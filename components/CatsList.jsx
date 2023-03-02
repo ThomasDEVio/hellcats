@@ -46,7 +46,7 @@ export function CatsListLoop(props) {
           <li key={index} className={selected}>
             <div className={styles.catCard} onClick={() => ItemClicked(index)}>
               <div className={styles.cardHeader}>
-                <span className={styles.cardTitle}>{element.name}</span>
+                <span className={styles.cardTitle}>HellCat #{element.token_id}</span>
                 <span className={styles.selectedIcon}></span>
               </div>
               {/* /.cardTitle */}

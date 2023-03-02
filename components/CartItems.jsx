@@ -59,7 +59,7 @@ function CartItemForCartPageDesktop(props) {
           <div className="cartItem">
             <div className="cartItemLeft">
               <picture>
-                <img alt="" src={`${process.env.NEXT_PUBLIC_PREFIX}/images/marketplace${images_array[0]}`} width={135} height={135} />
+                <img alt="" src={`${process.env.NEXT_PUBLIC_PREFIX}/assets/marketplace${images_array[0]}`} width={135} height={135} />
               </picture>
             </div>
             <div className="cartItemRight">
@@ -105,7 +105,7 @@ function CartItemForCartPageMobile(props) {
       <div className="cartItem">
         <div className="cartItemLeft">
           <picture>
-            <img alt="" src={`${process.env.NEXT_PUBLIC_PREFIX}/images/marketplace${images_array[0]}`} width={70} height={70} />
+            <img alt="" src={`${process.env.NEXT_PUBLIC_PREFIX}/assets/marketplace${images_array[0]}`} width={70} height={70} />
           </picture>
         </div>
         <div className="cartItemRight">
@@ -148,7 +148,7 @@ function CartItemForOverlay(props) {
       <div className="cartItem">
         <div className="cartItemLeft">
           <picture>
-            <img alt="" src={`${process.env.NEXT_PUBLIC_PREFIX}/images/marketplace${images_array[0]}`} width={70} height={70} />
+            <img alt="" src={`${process.env.NEXT_PUBLIC_PREFIX}/assets/marketplace${images_array[0]}`} width={70} height={70} />
           </picture>
         </div>
         <div className="cartItemRight">

@@ -39,15 +39,17 @@ async function chooseWinnerForRaffle(raffle) {
   let users = [];
   let updated_raffle, raffleData;
   try {
+    //check if empty
     raffleData = JSON.parse(raffle.extra_details);
   } catch (error) {//no tickets
     await prisma.marketplace.update({
       where: { id: raffle.id },
       data: {
-        winner: "winner not chosen",
+        winner: "WINNER TBD",
       },
     });
   }
+  if(!raffleData) return;
   for (const [key, value] of Object.entries(raffleData)) {
     for (let i = 0; i < value.amount; i++) {
       users.push(key);
@@ -56,16 +58,13 @@ async function chooseWinnerForRaffle(raffle) {
 
   if (checkRaffle.multiple_winners > 0) {
     let winners = [];
-    console.log(checkRaffle.multiple_winners);
-    console.log(Object.entries(raffleData).length);
     //check if multiple winners is more than the amount of users
     if (checkRaffle.multiple_winners > Object.entries(raffleData).length) {
       //all users are winners
-      for (const [key, value] of Object.entries(raffleData)) {
-        console.log(value)
+      for (const [key] of Object.entries(raffleData)) {
         winners.push(key);
       }
-      console.log(winners);
+      console.log('Not enough users bought, all users and winners');
     } else {
       //get random users make sure they are not the same
       let randomUsers = [];
@@ -80,8 +79,6 @@ async function chooseWinnerForRaffle(raffle) {
       }
       winners = randomUsers;
     }
-
-    console.log("Multiple winners chosen for raffle: ", raffle.title, " are: ", winners);
 
     //update raffle
     updated_raffle = await prisma.marketplace.update({

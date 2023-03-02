@@ -130,7 +130,7 @@ export default function DashboardTab(props) {
       <div className={styles.dashboardContainers}>
         <h5>PERSONAL STATS</h5>
         <div className="statsboxContainer">
-          <Statsbox title="$TMT earned daily" value={TMTEarnedDaily} suffix="$TMT" overlay="$TMT points earned daily for all staked HellCats & HellHounds NFTs owned by this wallet." />
+          <Statsbox title="$TMT earned daily" value={TMTEarnedDaily} suffix="$TMT" overlay="$TMT points earned daily for all staked HellCats & HellHounds NFTs owned by this wallet. Original HellCats & HellHounds receive 3 $TMT, Unique HellHounds 6 $TMT, Upgraded HellCats 9 $TMT, Unique HellCats receive 12 $TMT daily." />
           <Statsbox title="$TMT balance" value={TMTbalance} suffix="$TMT" overlay="Total $TMT balance of all the staked HellCats & HellHounds NFTs owned by this wallet."/>
           <Statsbox title="$TMT burned" value={totalTMTBurned} suffix="$TMT" overlay="Total $TMT burned by this wallet, either by unstaking, listing for sale, transferring or spending points in marketplace." />
           {Desktop && (
@@ -138,8 +138,7 @@ export default function DashboardTab(props) {
               title="Your Max $TMT"
               value={maxTMTavailable}
               suffix="$TMT"
-              overlay="The amount of $TMT you can hold is capped by the # of NFTs you’ve staked. For every HellCat NFT staked, you can hold $666 TMT and for every HellHound NFT, 333 $TMT. If you hold 2 Cats and 2 Hounds, the max $TMT you can hold equals 1998 $TMT ( 666 * 2 + 333 * 2)"
-            />
+              overlay="The amount of $TMT you can hold is capped by the # of NFTs you’ve staked. HellHound 333 $TMT, Unique HellHound 666 $TMT, Original HellCat NFT 666 $TMT, Upgraded HellCat 999 $TMT, Unique HellCat 1332 $TMT" />
           )}
           {Mobile && <Statsbox title="Your Max $TMT" value={maxTMTavailable} suffix="$TMT" />}
         </div>

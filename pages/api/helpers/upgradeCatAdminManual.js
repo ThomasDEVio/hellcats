@@ -1,5 +1,6 @@
 import prisma from "../../../components/prisma";
 import fs from "fs";
+import { refreshMetadataForToken } from "../../../lib/refreshMetadataForToken";
 
 // - payment, ask user to wait till confirmation, then when confirmed on front-end ask backend to confirm payment, trigger upgrade then inform user, remove them from cats to upgrade area & show popups
 
@@ -58,7 +59,7 @@ async function upgradeCatToUnrevealed(token_id,hash) {
     attributes: [
       {
         trait_type: "Unrevealed",
-        value: "Hidden",
+        value: "Upgraded",
       },
     ],
   };
@@ -90,33 +91,6 @@ async function upgradeCatToUnrevealed(token_id,hash) {
   } catch (error) {
     console.log(error);
   }
-  refreshOneplanetMetadata(token_id);
+  refreshMetadataForToken(token_id);
   return { status: "upgraded", token_id, post_upgrade_metadata }; //return the metadata to frontend to show slider
-}
-
-function refreshOneplanetMetadata(tokenId) {
-  let hellcatsContractAddress = "0x09421f533497331e1075fdca2a16e9ce3f52312b";
-  let url = "https://planet.oneplanetnft.cloud/nft/update-metadata";
-  let headers = {
-    "Content-Type": "application/x-www-form-urlencoded",
-    "PLANET-API-KEY": "zLKZdA6MQUWXfDwE",
-  };
-  let params = {
-    contractAddress: hellcatsContractAddress,
-    tokenId: tokenId,
-  };
-  const searchParams = new URLSearchParams();
-  for (const prop in params) {
-    searchParams.set(prop, params[prop]);
-  }
-
-  let options = {
-    method: "POST",
-    headers: headers,
-    body: searchParams,
-  };
-  fetch(url, options)
-    .then((response) => response.json())
-    .then(() => console.log("Succesfully refreshed metadata for hellcats ", tokenId))
-    .catch((error) => console.log(error));
 }

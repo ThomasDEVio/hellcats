@@ -11,24 +11,24 @@ const adminConnected = atomWithStorage("adminConnected", false);
 
 export async function getServerSideProps() {
   // const allUsers = await prisma.users.findMany();
-  //get all users based on nfts unique wallet
-  // let allUsers = await prisma.$queryRaw`SELECT DISTINCT wallet FROM nfts`;
-  //get all unique wallet from nfts and calculate points_balance,points_spent,points_earned by adding all points for each nft they own
+  // get all users based on nfts unique wallet
+  let allUsers = await prisma.$queryRaw`SELECT DISTINCT wallet FROM nfts`;
+  // get all unique wallet from nfts and calculate points_balance,points_spent,points_earned by adding all points for each nft they own
   // let allUsers = await prisma.$queryRaw`SELECT wallet, SUM(points_balance) as points_balance, SUM(points_spent) as points_spent, SUM(points_earned) as points_earned FROM nfts GROUP BY wallet ORDER BY points_balance DESC`;
-  //get balance for each wallet from nfts
+  // get balance for each wallet from nfts
   const allNftsBalance = await prisma.nfts.aggregate({
     _sum: {
       points_balance: true,
     },
   });
-  let averageTMT = allNftsBalance._sum.points_balance / 100;
 
+  //for each allUsers get their tmt earned, balance, spent
 
-  //get median points_balance from allBalancesGrouped
-  let medianTMT = 'tbd';
+  
 
+let averageTMT = allNftsBalance._sum.points_balance / allUsers.length;
   return {
-    // props: { allUsers:JSON.stringify(allUsers), averageTMT:parseInt(averageTMT),medianTMT },
+    props: { allUsers:JSON.stringify(allUsersWithData), averageTMT:parseInt(averageTMT) },
   };
 }
 
@@ -100,7 +100,7 @@ function ConnectedAdmin(props) {
       <br />
       <div style={{ display: "inline-block", margin: "15px" }}>
         <tr>Average TMT balance: {averageTMT}</tr>
-        <tr>Median TMT balance: {medianTMT}</tr>
+        {/* <tr>Median TMT balance: {medianTMT}</tr> */}
       </div>
       {/* <AddPoints /> */}
       <h4>Add points temporarily disabled till transition to special points</h4>
