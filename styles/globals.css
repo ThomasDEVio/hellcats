@@ -898,6 +898,8 @@ button:not(:disabled) {
   user-select: text !important;
   -webkit-user-select: text !important;
   -moz-user-select: text !important;
+  border: 1px solid #000;
+  padding: 2px 0;
 }
 
 .products_arrow_right {

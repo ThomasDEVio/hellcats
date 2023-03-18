@@ -15,6 +15,7 @@ export default async function handle(req, res) {
     try {
       const { upgradeCatsArray, hash } = req.body;
       console.log("upgradeCatsArray", upgradeCatsArray);
+      console.log("hash", hash);
       let wallet = req.body.wallet.toLowerCase();
       let signedMessage = getCookie(wallet, { req, res });
       const verified = ethers.utils.verifyMessage(process.env.NEXT_PUBLIC_SIGN_MESSAGE, signedMessage).toLocaleLowerCase();
@@ -40,7 +41,7 @@ export default async function handle(req, res) {
           },
         });
         if (nft.length > 0) {
-          const response_for_cat_upgrade = await upgradeCatToUnrevealed(catToUpgrade.token_id,hash);
+          const response_for_cat_upgrade = await upgradeCatToUnrevealed(catToUpgrade.token_id, hash);
           array_to_return.push(response_for_cat_upgrade);
         } else {
           console.log("not cat found to upgrade, perhaps already upgraded or wrong wallet!", catToUpgrade.token_id);
@@ -50,14 +51,14 @@ export default async function handle(req, res) {
 
       return res.status(201).json(array_to_return);
     } catch (error) {
-      console.log("Error on buyUpgradeCat.js")
+      console.log("Error on buyUpgradeCat.js");
       console.log(error);
       res.status(500).json({ error: "Error" });
     }
   }
 }
 
-async function upgradeCatToUnrevealed(token_id,hash) {
+async function upgradeCatToUnrevealed(token_id, hash) {
   if (!token_id) return console.log("no token_id provided to upgradeCatToUnrevealed function");
   let points_per_period = 0; //for normal cats, for uniques change it
   let points_cap = 0; //for normal cats, for uniques change it
@@ -79,7 +80,10 @@ async function upgradeCatToUnrevealed(token_id,hash) {
   try {
     //overwrite file from live_folder with new metadata
     fs.writeFileSync(`${process.env.hellcats_live_folder}${token_id}`, JSON.stringify(post_upgrade_metadata));
-
+  } catch (error) {
+    console.log("Error moving file from upgraded_cats_folder to hellcats_live_folder", error);
+  }
+  try {
     //set nft status as revealed
     //change name, points_per_period, cap, etc
     const update_nft_status = await prisma.nfts.updateMany({
@@ -107,5 +111,3 @@ async function upgradeCatToUnrevealed(token_id,hash) {
   refreshMetadataForToken(token_id);
   return { status: "upgraded", token_id, post_upgrade_metadata }; //return the metadata to frontend to show slider
 }
-
-

@@ -7,6 +7,7 @@ import CountdownTo from "./countdown.jsx";
 import styles from "../styles/items.module.css";
 import closeImg from "../public/images/close.svg";
 import closeLeftArrow from "../public/images/staking/closeLeftArrow.png";
+import parse from "html-react-parser";
 
 function RaffleWon(props) {
   const totalPlayers = props.totalPlayers;
@@ -223,7 +224,7 @@ export default function RaffleMarketplaceModal(props) {
                 )}
                 <div className={styles.stakingModalDescription}>
                   <h5>Description</h5>
-                  <p>{item.description}</p>
+                  <p>{parse(item.description)}</p>
                 </div>
               </div>
 
@@ -238,7 +239,7 @@ export default function RaffleMarketplaceModal(props) {
           <>
             <div className={styles.stakingModalDescription}>
               <h5>Description</h5>
-              <p>{item.description}</p>
+              <p>{parse(item.description)}</p>
             </div>
             <BidHistory totalPlayers={totalPlayers} wallet={wallet} />
 

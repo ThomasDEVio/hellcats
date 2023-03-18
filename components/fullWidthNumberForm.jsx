@@ -2,7 +2,7 @@ import { useCallback, useState } from "react";
 import styles from "../styles/items.module.css";
 
 /* eslint-disable react/no-unstable-nested-components  */
-export default function FulLWidthNumberForm(props) {
+export default function FullWidthNumberForm(props) {
   const [count, setCount] = useState(1);
   const { ticket_cap, autoFocus } = props;
 

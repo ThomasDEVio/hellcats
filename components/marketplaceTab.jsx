@@ -8,7 +8,7 @@ import { WalletContext } from "./walletContext";
 export default function MarketplaceTab() {
   const [lowOrHighFirst, setLowOrHighFirst] = useState("newest");
   const [search, setSearch] = useSearchDebounce();
-  const [filterCheckboxes, setFilterCheckboxes] = useState({});
+  const [filterCheckboxes, setFilterCheckboxes] = useState({filterCheckboxes:{"Latest":true}});
   const [marketplaceItems, setMarketplaceItems] = useState({});
   const [userTotalTMT, setUserTotalTMT] = useState(undefined);
 

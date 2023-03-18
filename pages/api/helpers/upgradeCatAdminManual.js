@@ -13,7 +13,7 @@ export default async function handle(req, res) {
   if (req.method === "POST") {
     try {
       const { upgradeCatsArray } = req.body;
-      console.log('trying')
+      console.log('trying to upgrade manually')
       console.log("upgradeCatsArray", upgradeCatsArray);
         let hash = "manual"
       let array_to_return = [];

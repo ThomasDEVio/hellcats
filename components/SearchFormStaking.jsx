@@ -8,7 +8,7 @@ import { useState } from "react";
 // do the low to high/high to low resort function in the front end, no extra api call for that, for filter/text ok do api call
 
 function FilterContainer(props) {
-  let filtersArray = ["Raffle","Merch"]; //when adding new items here test search function
+  let filtersArray = ["Latest","Raffle","Merch"]; //when adding new items here test search function
   const filterCheckboxes = props.filterCheckboxes;
   return (
     <form onChange={() => filtersChanged(event, props)}>
@@ -45,6 +45,7 @@ function Filter(props) {
       setToggleFilter(true);
     }
   }
+
   return (
     <span className={styles.FilterContainer}>
       <button onClick={(event) => filterToggle(event)}>

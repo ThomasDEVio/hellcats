@@ -1,4 +1,6 @@
+import getPersonalDataForWallet from "../../lib/getPersonalDataForWallet";
 import prisma from "../../components/prisma";
+
 
 export default async function handle(req, res) {
   if (req.method === "GET") {
@@ -40,37 +42,5 @@ export default async function handle(req, res) {
     res.status(201).send("POST");
   }
 
-  async function getPersonalDataForWallet(wallet) {
-    const statsForWallet = await prisma.nfts.aggregate({
-      where: { wallet },
-      _sum: { points_balance: true},
-    });
-    const statsForStaked = await prisma.nfts.aggregate({
-      where: { wallet, staked: true },
-      _sum: { points_per_period: true, points_cap: true },
-    });
 
-    if (statsForWallet) {
-      const pointsBurnedForWallet = await prisma.burned.findUnique({
-        where: {
-          wallet: wallet,
-        },
-        select: {
-          points_burned: true,
-        },
-      });
-      let userData = {
-        wallet: wallet,
-        TMTbalance: statsForWallet._sum.points_balance,
-        TMTEarnedDaily: statsForStaked._sum.points_per_period,
-        totalTMTBurned: pointsBurnedForWallet.points_burned,
-        maxTMTAvailable: statsForStaked._sum.points_cap,
-      };
-
-      return { userData };
-    } else {
-      if (process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development") console.log("user not found");
-      return { userData: null };
-    }
-  }
 }

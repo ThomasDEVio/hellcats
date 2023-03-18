@@ -11,16 +11,16 @@ model marketplace {
   id               Int    @id @default(autoincrement())
   type             String @db.VarChar(20)
   title            String @unique(map: "title") @db.VarChar(50)
-  description      String @db.VarChar(5000)
+  description      String @db.VarChar(500)
   image            String @db.VarChar(500)
   date             String @db.VarChar(50)
-  finish_time      String @db.VarChar(50)
   price            Int    @db.MediumInt
   ticket_cap       Int    @db.MediumInt
   currency         String @db.VarChar(10)
-  winner           String @db.Text
-  multiple_winners Int?   @db.SmallInt
   extra_details    String @db.LongText
+  finish_time      String @db.VarChar(50)
+  winner           String @db.VarChar(500)
+  multiple_winners Int?   @db.SmallInt
 }
 
 model purchases {
@@ -49,7 +49,6 @@ model nfts {
   latest_change          String? @db.VarChar(100)
   date_staked            String? @db.VarChar(30)
   points_earned          Int     @default(0) @db.UnsignedMediumInt
-  points_spent           Int     @default(0) @db.UnsignedMediumInt
   points_per_period      Int     @default(0) @db.UnsignedTinyInt
   points_cap             Int     @default(0) @db.UnsignedMediumInt
   nft_status             String? @db.VarChar(20)

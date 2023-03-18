@@ -81,7 +81,7 @@ async function addPointsToNFTs() {
     },
   });
   const sum_points_balance_predistribution = nfts_points_balance._sum.points_balance;
-  if (sum_points_balance_predistribution > 1500000) {
+  if (sum_points_balance_predistribution > 2000000) {
     return false;
   }
 
@@ -473,6 +473,20 @@ async function checkListedNFTs() {
 
   await sleep(2000);
 
+  // hellcats listed
+  const hellcats_listed_MAGIC_EDEN = await fetch("https://us-east1-nfts-376023.cloudfunctions.net/hc-listed-me-temp", {}).then((result) => {
+    return result.json();
+  });
+
+  Object.keys(hellcats_listed_MAGIC_EDEN).forEach((key) => {
+    if (hellcats_listed_MAGIC_EDEN[key].listed) {
+      handleIndividualNFTlisting("hellcats", hellcats_listed_MAGIC_EDEN[key].tokenId, hellcats_listed_MAGIC_EDEN[key].listed);
+      console.log('Hellcat listed on magic eden', hellcats_listed_MAGIC_EDEN[key].tokenId)
+    }
+  });
+
+  await sleep(2000);
+
   // hellhounds listed
   const hellhounds_listed = await fetch("https://planet.oneplanetnft.cloud/hc/listed-nfts/" + hellhounds_address, {
     headers: { "PLANET-API-KEY": "zLKZdA6MQUWXfDwE" },
@@ -532,4 +546,4 @@ cron.schedule("30 */4 * * *", () => {
 console.log("databaseCronNode.js V2023 has started! --add to database testing ");
 
 
-startHellsRefresh();
+checkListedNFTs();
