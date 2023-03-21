@@ -46,7 +46,7 @@ async function handleBuyTicketsForUser(wallet, amount, title) {
     where: { title },
   });
   try {
-    previousData = JSON.parse(previousValue.extra_details);
+    previousData = JSON.parse(previousValue.tickets_bought);
   } catch (error) {
     previousData = "";
   }
@@ -79,7 +79,7 @@ async function handleBuyTicketsForUser(wallet, amount, title) {
     const modify = await prisma.marketplace.update({
       where: { title },
       data: {
-        extra_details: JSON.stringify(addExtraUser),
+        tickets_bought: JSON.stringify(addExtraUser),
       },
     });
     if (modify) {

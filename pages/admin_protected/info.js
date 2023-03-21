@@ -49,7 +49,7 @@ function ConnectedAdmin(props) {
       <h1 style={{ textAlign: "center", marginTop: "100px" }}>Admin page</h1>
       <p className="text-center">Please do not modify points around 00:00 UTC!</p>
       <br />
-      <Link href="/admin_protected/admin">Back to admin main</Link>
+      <Link style={{border:"1px solid #000", padding:"5px"}} href="/admin_protected/admin">Back to admin main</Link>
       <br/>
       <div style={{ display: "inline-block", margin: "15px" }}>
         <tr>Average TMT balance: {averageTMT}</tr>
@@ -82,7 +82,7 @@ function NotConnectedAdmin(props) {
       <h2 className="pragmatica admin_heading">Enter password</h2>
       <form onSubmit={connectAdmin} style={{ textAlign: "center" }} method="post">
         <input type="password" name="ca8719dbca8719db2122" />
-        <button type="submit">log in</button>
+        <button className="" type="submit">log in</button>
       </form>
     </div>
   );

@@ -40,7 +40,7 @@ async function chooseWinnerForRaffle(raffle) {
   let updated_raffle, raffleData;
   try {
     //check if empty
-    raffleData = JSON.parse(raffle.extra_details);
+    raffleData = JSON.parse(raffle.tickets_bought);
   } catch (error) {//no tickets
     await prisma.marketplace.update({
       where: { id: raffle.id },

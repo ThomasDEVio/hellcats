@@ -29,7 +29,7 @@ export default function MerchMarketplaceModal(props) {
   function handleAddToCart(event) {
     event.preventDefault();
     let itemQuantity = parseInt(event.target.item_amount.value);
-    let parsed_Details = JSON.parse(item.extra_details);
+    let parsed_Details = JSON.parse(item.tickets_bought);
     if (itemQuantity > parsed_Details[merchItemSize].amount) {
       Notify.failure('Not enough items left in stock, please adjust!');
       return;
@@ -52,7 +52,7 @@ export default function MerchMarketplaceModal(props) {
   }
 
   useEffect(() => {
-    let parsed_Details = JSON.parse(item.extra_details);
+    let parsed_Details = JSON.parse(item.tickets_bought);
     let count = 0;
     Object.keys(parsed_Details).forEach((key) => {
       count += parsed_Details[key]?.amount;

@@ -4,7 +4,7 @@ async function verifyItem(title, size, amountUserWantsToBuy) {
   const itemMerchSizesFromDB = await prisma.marketplace.findUnique({
     where: { title },
   });
-  let itemMerchSizesFromDBParsed = JSON.parse(itemMerchSizesFromDB.extra_details);
+  let itemMerchSizesFromDBParsed = JSON.parse(itemMerchSizesFromDB.tickets_bought);
   const itemsLeftInSize = itemMerchSizesFromDBParsed[size].amount;
   if (itemsLeftInSize == 0) {
     return `No items in stock for ${title} in size ${size}!`;

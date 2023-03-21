@@ -4,10 +4,6 @@ import { setCookie, getCookie, deleteCookie } from "cookies-next";
 import styles from "../styles/items.module.css";
 import Image from "next/legacy/image";
 import closeImg from "../public/images/close.svg";
-// import { Web3Button, Web3Modal, Web3NetworkSwitch } from "@web3modal/react";
-// import { ethereumClient, projectId } from "../pages/_app";
-
-// import { useSignMessage } from 'wagmi'
 
 /* eslint-disable  */
 async function sleep(ms) {
@@ -18,13 +14,6 @@ export default function WalletConnect() {
   const [provider, setProvider] = useState();
   const [tempWallet, setTempWallet] = useState(undefined);
   const [showMobileSignModal, setShowMobileSignModal] = useState(false);
-  // const { data, error, isLoading, signMessage } = useSignMessage({
-  //   onSuccess(data, variables) {
-  //     // Verify signature when sign message succeeds
-  //     const address = verifyMessage(variables.message, data)
-  //     recoveredAddress.current = address
-  //   },
-  // })
 
   useLayoutEffect(() => {
     if (!window.ethereum) {
@@ -286,46 +275,12 @@ export default function WalletConnect() {
 
   return (
     <>
-      {/* <form
-      onSubmit={(event) => {
-        event.preventDefault()
-        const formData = new FormData(event.target)
-        const message = formData.get('message')
-        signMessage({ message })
-      }}
-    >
-      <label htmlFor="message">Enter a message to sign</label>
-      <textarea
-        id="message"
-        name="message"
-        placeholder="The quick brown fox…"
-      />
-      <button disabled={isLoading}>
-        {isLoading ? 'Check Wallet' : 'Sign Message'}
-      </button>
- 
-      {data && (
-        <div>
-          <div>Recovered Address: {recoveredAddress.current}</div>
-          <div>Signature: {data}</div>
-        </div>
-      )}
- 
-      {error && <div>{error.message}</div>}
-    </form> */}
       {showMobileSignModal && <MobileSignModal />}
       {wallet.account && wallet.account !== "disconnected" ? (
         <ConnectedWeb3Header />
       ) : (
-        <>
           <WalletButton text="CONNECT YOUR WALLET" />
-          {/* <Web3Button icon="show" label="Connect Wallet" balance="show" /> */}
-          {/* Use custom button */}
-          {/* <CustomButton /> */}
-          {/* <Web3NetworkSwitch /> */}
-        </>
       )}
-      {/* <Web3Modal projectId={projectId} ethereumClient={ethereumClient} /> */}
     </>
   );
 }

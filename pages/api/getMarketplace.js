@@ -71,10 +71,10 @@ export default async function handle(req, res) {
                   let item = products[element];
                   let itemsAvailableJson, itemsAvailable = 0;
                   try {
-                    itemsAvailableJson = JSON.parse(item.extra_details);
+                    itemsAvailableJson = JSON.parse(item.tickets_bought);
                   } catch (error) {
                     console.log(item.title);
-                    console.log(item.extra_details);
+                    console.log(item.tickets_bought);
                     console.log(error);
                     return;
                   }

@@ -11,16 +11,16 @@ model marketplace {
   id               Int    @id @default(autoincrement())
   type             String @db.VarChar(20)
   title            String @unique(map: "title") @db.VarChar(50)
-  description      String @db.VarChar(500)
+  description      String @db.VarChar(5000)
   image            String @db.VarChar(500)
   date             String @db.VarChar(50)
+  finish_time      String @db.VarChar(50)
   price            Int    @db.MediumInt
   ticket_cap       Int    @db.MediumInt
   currency         String @db.VarChar(10)
-  extra_details    String @db.LongText
-  finish_time      String @db.VarChar(50)
-  winner           String @db.VarChar(500)
+  winner           String @db.Text
   multiple_winners Int?   @db.SmallInt
+  tickets_bought   String @db.LongText
 }
 
 model purchases {

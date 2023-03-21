@@ -17,7 +17,7 @@ function Option(props) {
 export default function SelectSize(props) {
   const { item, merchItemSize, setMerchItemSize } = props;
 
-  let parsed_Details = JSON.parse(item.extra_details);
+  let parsed_Details = JSON.parse(item.tickets_bought);
 
   return (
     <select

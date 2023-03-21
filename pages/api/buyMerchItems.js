@@ -158,7 +158,7 @@ async function buyMerchItemsCreateOrderSpendPoints(cart, wallet, transactionHash
         where: { title },
       });
       try {
-        itemMerchSizesFromDBParsed = JSON.parse(itemMerchSizesFromDB.extra_details);
+        itemMerchSizesFromDBParsed = JSON.parse(itemMerchSizesFromDB.tickets_bought);
         let newStock = itemMerchSizesFromDBParsed[size].amount - amount;
         if (newStock < 0) {
           console.log("Refund user because stock is not enough!", wallet, newStock, amount);
@@ -169,14 +169,14 @@ async function buyMerchItemsCreateOrderSpendPoints(cart, wallet, transactionHash
         }
         itemMerchSizesFromDBParsed[size].amount = newStock;
       } catch (error) {
-        console.log("Error parsing extra_details from DB for item: ", title);
+        console.log("Error parsing tickets_bought from DB for item: ", title);
         console.log("Must refund user!");
         console.log(error);
       }
       const modifyStock = await prisma.marketplace.update({
         where: { title },
         data: {
-          extra_details: JSON.stringify(itemMerchSizesFromDBParsed),
+          tickets_bought: JSON.stringify(itemMerchSizesFromDBParsed),
         },
       });
       //then add order to purchases, transaction hash to purchases_extra_details

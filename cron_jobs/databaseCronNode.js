@@ -388,10 +388,10 @@ async function updateNFTinDatabase(which_collection, data_response, parsed_Metad
           if (burnedPoints) {
             console.log(`${data_response.name} token_id ${data_response.token_id} points reset, unstaked and owner updated! Old owner: ${from} New owner: ${to}`);
           }else{
-            console.log(`Failed to burn points for listing NFT ${nft.collection} ${nft.token_id}`);
+            console.log(`Error: Failed to burn points for transferring NFT ${nft.collection} ${nft.token_id}`);
           }
         } else {
-          console.log(`Failed to update NFT ${which_collection} ${token_id} from ${from} to ${to}`);
+          console.log(`Error: Failed to update NFT ${which_collection} ${token_id} from ${from} to ${to}`);
         }
       }
     }

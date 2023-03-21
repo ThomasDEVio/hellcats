@@ -40,7 +40,7 @@ export function MarketplaceItem(props) {
   let images_array = item.image.split(",");
 
   try {
-    totalPlayers = JSON.parse(item?.extra_details);
+    totalPlayers = JSON.parse(item?.tickets_bought);
     Object.keys(totalPlayers).forEach(function (key) {
       totalTicketsPurchased += totalPlayers[key].amount;
     });
@@ -73,10 +73,10 @@ export function MarketplaceItem(props) {
     typeFrontFriendly = "MERCH";
     let itemsAvailableJson;
     try {
-      itemsAvailableJson = JSON.parse(item.extra_details);
+      itemsAvailableJson = JSON.parse(item.tickets_bought);
     } catch (error) {
       console.log(item.title);
-      console.log(item.extra_details);
+      console.log(item.tickets_bought);
       console.log(error);
       return;
     }

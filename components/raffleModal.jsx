@@ -13,7 +13,7 @@ export default function RaffleModal(props) {
 
   function triggerRaffleBuy() {
     buyButton.current.disabled = true;
-    handleRaffleBuy(item, "raffle", wallet, ticketAmount);
+    handleRaffleBuy(item, wallet, ticketAmount);
   }
 
   const {

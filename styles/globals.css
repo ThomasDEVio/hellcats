@@ -1127,3 +1127,16 @@ h5 {
 }
 
 
+button.defaultButton{
+  background-color: #c6061e;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-family: "AkiraExpanded";
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  margin: 10px 0;
+}
