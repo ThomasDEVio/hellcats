@@ -22,6 +22,7 @@ export default function UpgradeTab() {
 
     if (data) {
       alert("Successfully upgraded cat " + tokenId);
+      window.location.reload();
     } else {
       alert("Failed to upgrade cat " + tokenId);
     }

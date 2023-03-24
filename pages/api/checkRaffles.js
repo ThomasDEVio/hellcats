@@ -56,7 +56,7 @@ async function chooseWinnerForRaffle(raffle) {
     }
   }
 
-  if (checkRaffle.multiple_winners > 0) {
+  if (checkRaffle.multiple_winners > 1) {
     let winners = [];
     //check if multiple winners is more than the amount of users
     if (checkRaffle.multiple_winners > Object.entries(raffleData).length) {

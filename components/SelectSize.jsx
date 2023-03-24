@@ -1,15 +1,16 @@
 function Option(props) {
   const { name, amount } = props;
-  if(amount === 0) {
+  if (amount === 0) {
     return (
-        <option value={name} disabled hidden>
-          Size: {name} - Items left: {amount}
-        </option>
-      );
+      <option value={name} disabled hidden>
+        Size: {name} - Items left: {amount}
+      </option>
+    );
   }
   return (
     <option value={name}>
-      Size: {name} - Items left: {amount}
+      Size: {name}
+      {/* Size: {name} - Items left: {amount} */}
     </option>
   );
 }
@@ -28,8 +29,8 @@ export default function SelectSize(props) {
         setMerchItemSize(e.target.value);
       }}
     >
-      <option value="size"  disabled hidden>
-        size
+      <option value="size" disabled hidden>
+        Size
       </option>
       {Object.keys(parsed_Details).map((key) => {
         let amount = parsed_Details[key]?.amount;

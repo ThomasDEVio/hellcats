@@ -83,12 +83,12 @@ export default function MerchMarketplaceModal(props) {
               </div>
             </div>
 
-            <div>
+            {/* <div>
               <div>
                 <h4>Items Left:</h4>
                 <b>{totalSupplyPhysicalItem}&nbsp;items</b>
               </div>
-            </div>
+            </div> */}
           </div>
         </>
       )}
@@ -117,11 +117,11 @@ export default function MerchMarketplaceModal(props) {
                       Price: <b>{item.price}&nbsp;$TMT</b>
                     </h4>
                   </div>
-                  <div>
+                  {/* <div>
                     <h4>
                       Items Left: <b>{totalSupplyPhysicalItem}&nbsp;items</b>
                     </h4>
-                  </div>
+                  </div> */}
                   <div className={styles.sizeAndQuantity}>
                     <SelectSize item={item} setMerchItemSize={setMerchItemSize} merchItemSize={merchItemSize} />
                     <FullWidthNumberForm ticket_cap={itemMaxAmountCap} />

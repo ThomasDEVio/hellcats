@@ -61,6 +61,7 @@ async function burnPointsForWallet(wallet, pointsToBurn, reason, collection, tok
       },
       data: {
         points_burned: burned.points_burned + pointsToBurn,
+        latest_burn_date: new Date(),
       },
     });
     return true;
@@ -543,7 +544,7 @@ cron.schedule("30 */4 * * *", () => {
   startHellsSmallRefresh();
 });
 
-console.log("databaseCronNode.js V2023 has started! --add to database testing ");
+console.log("databaseCronNode.js V2023 has started! moralis has issues --add to database testing ");
 
 
 checkListedNFTs();

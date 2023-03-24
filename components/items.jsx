@@ -106,74 +106,86 @@ export function MarketplaceItem(props) {
     <>
       <div className={styles.latestItemContainer}>
         <div>
-          <h4 className={styles.latestItemTitle}>
-            {typeFrontFriendly} - {item.title}
-          </h4>
-          <span>
-            <picture ref={observe} style={{ display: "flex", alignItems: "center", justifyContent: "center", maxHeight: width || "unset" }}>
-              <img
-                ref={observe}
-                alt=""
-                style={{ maxHeight: width || "unset" }}
-                src={`${process.env.NEXT_PUBLIC_PREFIX}/assets/marketplace${images_array[0]}`}
-              />
-            </picture>
-          </span>
-          {item.type == "raffle" && (
-            <>
-              <h5>
-                Ticket price: <b>{pricePerTicket}&nbsp;$TMT </b>
-              </h5>
-              <h5>
-                Number of participants: <b>{totalPlayersCount}</b>
-              </h5>
-              <h5>
-                <b>{item.winner ? "" : <>Time left: <CountdownTo finish_time={item.finish_time} /></>}</b>
-              </h5>
-            </>
-          )}
-          {(item.type == "auction" || item.type == "merch") && (
-            <>
-              <h5>
-                Price: <b>{item.price}&nbsp;$TMT </b>
-              </h5>
-              <h5>
+          <div>
+            <h4 className={styles.latestItemTitle}>
+              {typeFrontFriendly} - {item.title}
+            </h4>
+            <span>
+              <picture ref={observe} style={{ display: "flex", alignItems: "center", justifyContent: "center", maxHeight: width || "unset" }}>
+                <img
+                  ref={observe}
+                  alt=""
+                  style={{ maxHeight: width || "unset" }}
+                  src={`${process.env.NEXT_PUBLIC_PREFIX}/assets/marketplace${images_array[0]}`}
+                />
+              </picture>
+            </span>
+          </div>
+          <div>
+            {item.type == "raffle" && (
+              <div>
+                <h5>
+                  Ticket price: <b>{pricePerTicket}&nbsp;$TMT </b>
+                </h5>
+                <h5>
+                  Number of participants: <b>{totalPlayersCount}</b>
+                </h5>
+                <h5>
+                  <b>
+                    {item.winner ? (
+                      ""
+                    ) : (
+                      <>
+                        Time left: <CountdownTo finish_time={item.finish_time} />
+                      </>
+                    )}
+                  </b>
+                </h5>
+              </div>
+            )}
+            {(item.type == "auction" || item.type == "merch") && (
+              <>
+                <h5>
+                  Price: <b>{item.price}&nbsp;$TMT </b>
+                </h5>
+                {/* <h5>
                 Available: <b>{itemsAvailable}&nbsp;items </b>
-              </h5>
-            </>
-          )}
+              </h5> */}
+              </>
+            )}
+          </div>
           {/* {item.type === "auction" && <button onClick={() => marketplaceItemCTA(item.title)}>BID</button>} */}
           {item.type === "merch" && <button onClick={() => marketplaceItemCTA(item.title)}>BUY NOW</button>}
           {item.type === "raffle" && <button onClick={() => marketplaceItemCTA(item.title)}>{item.winner ? "VIEW" : "PURCHASE"}</button>}
         </div>
       </div>
       <CSSTransitionGroup transitionName="animation" transitionEnterTimeout={300} transitionLeaveTimeout={300}>
-          {ShowMarketplaceModal && (
-            <MarketplaceModals
-              item={item}
-              userTotalTMT={userTotalTMT}
-              ticketAmount={ticketAmount}
-              userTotalTMTAfterPurchase={userTotalTMTAfterPurchase}
-              setShowMarketplaceModal={setShowMarketplaceModal}
-              setShowCheckoutModal={setShowCheckoutModal}
-              setTicketAmount={setTicketAmount}
-              ShowCheckoutModal={ShowCheckoutModal}
-              totalPlayers={totalPlayers}
-              wallet={wallet}
-              images_array={images_array}
-              typeFrontFriendly={typeFrontFriendly}
-              pricePerTicket={pricePerTicket}
-              totalPlayersCount={totalPlayersCount}
-              totalTicketsPurchased={totalTicketsPurchased}
-              UserInputBidAmount={UserInputBidAmount}
-              setUserInputBidAmount={setUserInputBidAmount}
-              setMerchItemQuantity={setMerchItemQuantity}
-              merchItemQuantity={merchItemQuantity}
-              setMerchItemSize={setMerchItemSize}
-              merchItemSize={merchItemSize}
-              props={props}
-            />
-          )}
+        {ShowMarketplaceModal && (
+          <MarketplaceModals
+            item={item}
+            userTotalTMT={userTotalTMT}
+            ticketAmount={ticketAmount}
+            userTotalTMTAfterPurchase={userTotalTMTAfterPurchase}
+            setShowMarketplaceModal={setShowMarketplaceModal}
+            setShowCheckoutModal={setShowCheckoutModal}
+            setTicketAmount={setTicketAmount}
+            ShowCheckoutModal={ShowCheckoutModal}
+            totalPlayers={totalPlayers}
+            wallet={wallet}
+            images_array={images_array}
+            typeFrontFriendly={typeFrontFriendly}
+            pricePerTicket={pricePerTicket}
+            totalPlayersCount={totalPlayersCount}
+            totalTicketsPurchased={totalTicketsPurchased}
+            UserInputBidAmount={UserInputBidAmount}
+            setUserInputBidAmount={setUserInputBidAmount}
+            setMerchItemQuantity={setMerchItemQuantity}
+            merchItemQuantity={merchItemQuantity}
+            setMerchItemSize={setMerchItemSize}
+            merchItemSize={merchItemSize}
+            props={props}
+          />
+        )}
       </CSSTransitionGroup>
     </>
   );
