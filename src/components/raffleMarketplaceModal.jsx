@@ -5,8 +5,8 @@ import { useMediaQuery } from "react-responsive";
 import BidHistory from "./bidHistory";
 import CountdownTo from "./countdown.jsx";
 import styles from "../styles/items.module.css";
-import closeImg from "../public/images/close.svg";
-import closeLeftArrow from "../public/images/staking/closeLeftArrow.png";
+import closeImg from "../../public/images/close.svg";
+import closeLeftArrow from "../../public/images/staking/closeLeftArrow.png";
 import parse from "html-react-parser";
 
 function RaffleWon(props) {
@@ -148,6 +148,14 @@ export default function RaffleMarketplaceModal(props) {
                     <b>{totalPlayersCount}</b>
                   </div>
                 </div>
+                {item.multiple_winners > 1 && (
+                  <div>
+                    <div>
+                      <h4>Number of winners</h4>
+                      <b>{item.multiple_winners}</b>
+                    </div>
+                  </div>
+                )}
 
                 {totalPlayers?.[wallet]?.amount > 0 && (
                   <div className={item.ticket_cap === 0 || item.winner ? styles.fullWidth : null}>
@@ -209,6 +217,13 @@ export default function RaffleMarketplaceModal(props) {
                         Number of participants: <b>{totalPlayersCount}&nbsp;players</b>
                       </h4>
                     </div>
+                    {item.multiple_winners > 1 && (
+                      <div>
+                        <h4>
+                          Number of winners: <b>{item.multiple_winners}</b>
+                        </h4>
+                      </div>
+                    )}
                     <div>
                       <h4>
                         Time left:

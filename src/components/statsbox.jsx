@@ -1,6 +1,6 @@
 import styles from "../styles/statsbox.module.css";
 import ImageRaw from "next/image";
-import statsbox_overlay from "../public/images/v2/statsbox_overlay.png";
+import statsbox_overlay from "../../public/images/v2/statsbox_overlay.png";
 import { useState } from "react";
 
 function Overlay(props) {

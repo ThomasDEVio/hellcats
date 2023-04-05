@@ -1,6 +1,6 @@
 import Image from "next/legacy/image";
 import styles from "../styles/items.module.css";
-import closeImg from "../public/images/close.svg";
+import closeImg from "../../public/images/close.svg";
 import { useRef, useState } from "react";
 import handleMerchBuy from "../lib/handleMerchBuy";
 import { useDispatch } from "react-redux";

@@ -1,5 +1,5 @@
 import styles from "../styles/Upgrade.module.css";
-import twitter from "../public/images/twitter.svg";
+import twitter from "../../public/images/twitter.svg";
 import Image from "next/image";
 
 /*eslint-disable @next/next/no-img-element */

@@ -1,11 +1,11 @@
 import Image from "next/legacy/image";
 import { useEffect, useState } from "react";
 import styles from "../styles/items.module.css";
-import closeImg from "../public/images/close.svg";
+import closeImg from "../../public/images/close.svg";
 import { ProductSlider } from "./productSlider";
 import FullWidthNumberForm from "./fullWidthNumberForm.jsx";
 import { useMediaQuery } from "react-responsive";
-import closeLeftArrow from "../public/images/staking/closeLeftArrow.png";
+import closeLeftArrow from "../../public/images/staking/closeLeftArrow.png";
 import SelectSize from "./SelectSize";
 
 import { useDispatch } from "react-redux";
@@ -30,8 +30,12 @@ export default function MerchMarketplaceModal(props) {
     event.preventDefault();
     let itemQuantity = parseInt(event.target.item_amount.value);
     let parsed_Details = JSON.parse(item.tickets_bought);
-    if (itemQuantity > parsed_Details[merchItemSize].amount) {
+    if (itemQuantity > parsed_Details[merchItemSize]?.amount) {
       Notify.failure('Not enough items left in stock, please adjust!');
+      return;
+    }
+    if(typeof parsed_Details[merchItemSize]?.amount === 'undefined'){
+      Notify.failure('Please select a size!');
       return;
     }
 

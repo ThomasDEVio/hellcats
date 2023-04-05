@@ -4,17 +4,17 @@ import Link from "next/link";
 import { useMediaQuery } from "react-responsive";
 import { useRouter } from "next/router";
 import { CSSTransitionGroup } from "react-transition-group";
-import ConnectButton from "/components/connect_button.js";
+import ConnectButton from "../components/connect_button.js";
 import CartOverlay from "./CartOverlay.jsx";
-import twitter from "../public/images/twitter.svg";
-import discord from "../public/images/discord.svg";
-import medium from "../public/images/medium.svg";
-import cart from "../public/images/cart.svg";
-import hamburger from "../public/images/v2/hamburger.png";
-import hamburger_homepage from "../public/images/v2/hamburger_homepage.png";
-import logo_mobile_homepage from "../public/images/v2/logo_mobile_homepage.png";
-import logo_mobile from "../public/images/v2/logo_mobile.png";
-import close from "../public/images/close.svg";
+import twitter from "../../public/images/twitter.svg";
+import discord from "../../public/images/discord.svg";
+import medium from "../../public/images/medium.svg";
+import cart from "../../public/images/cart.svg";
+import hamburger from "../../public/images/v2/hamburger.png";
+import hamburger_homepage from "../../public/images/v2/hamburger_homepage.png";
+import logo_mobile_homepage from "../../public/images/v2/logo_mobile_homepage.png";
+import logo_mobile from "../../public/images/v2/logo_mobile.png";
+import close from "../../public/images/close.svg";
 
 export default function Menu(props) {
   const Mobile = useMediaQuery({ query: "(max-width: 899.9px)" });

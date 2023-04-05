@@ -1,6 +1,6 @@
 import styles from "../styles/Home.module.css";
-// import double_trouble_desktop from "../public/images/v2/homepage_desktop.jpg";
-import double_trouble_desktop from "../public/images/v2/remint_homepage.jpg";
+// import double_trouble_desktop from "../../public/images/v2/homepage_desktop.jpg";
+import double_trouble_desktop from "../../public/images/v2/remint_homepage.jpg";
 // import Link from "next/link";
 
 export default function Home() {

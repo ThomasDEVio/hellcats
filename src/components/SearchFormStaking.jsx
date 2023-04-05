@@ -1,7 +1,7 @@
 import Image from "next/image";
-import SearchIcon from "../public/images/staking/searchIcon.png";
-import filter from "../public/images/staking/filter.png";
-import sort from "../public/images/staking/sort.png";
+import SearchIcon from "../../public/images/staking/searchIcon.png";
+import filter from "../../public/images/staking/filter.png";
+import sort from "../../public/images/staking/sort.png";
 import styles from "../styles/tabs.module.css";
 import { useState } from "react";
 

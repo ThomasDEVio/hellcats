@@ -1,5 +1,5 @@
 import prisma from "../../components/prisma";
-import spendPoints from "../../lib/spendPoints";
+import spendPointsForWallet from "../../lib/spendPoints";
 import { SMTPClient } from "emailjs";
 import { ethers } from "ethers";
 import { getCookie, deleteCookie } from "cookies-next";
@@ -141,15 +141,16 @@ async function handleBuyMerchForUser(wallet, userFormData, cart, transactionHash
 }
 
 async function buyMerchItemsCreateOrderSpendPoints(cart, wallet, transactionHash, userFormData, status) {
-  console.log("this is buyMerchItemsCreateOrderSpendPoints wallet: " + wallet);
   let response = { purchase_status: "pending" };
-  cart.map(async (item) => {
+  // cart.map(async (item) => {
+  for (let i = 0; i < cart.length; i++) {
+    let item = cart[i];
     let amount = item.product.itemQuantity;
     let price = item.product.item.price;
     let title = item.product.item.title;
     let size = item.options.itemSize;
     let pointsToSpendForEachItem = amount * price;
-    let spendPointsResponse = await spendPoints(wallet, pointsToSpendForEachItem);
+    let spendPointsResponse = await spendPointsForWallet(wallet, pointsToSpendForEachItem);
     if (spendPointsResponse.response === "success") {
       console.log("decremented user balance from: ", wallet, " by: ", amount * price + " for buying " + title);
       // then modify stock
@@ -216,7 +217,7 @@ async function buyMerchItemsCreateOrderSpendPoints(cart, wallet, transactionHash
       console.log(spendPointsResponse);
       return { status: "error", error: spendPointsResponse, time: new Date().toString() };
     }
-  });
+  }
   response.purchase_status = "success";
   return response;
 }

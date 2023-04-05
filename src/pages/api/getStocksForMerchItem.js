@@ -5,7 +5,15 @@ async function verifyItem(title, size, amountUserWantsToBuy) {
     where: { title },
   });
   let itemMerchSizesFromDBParsed = JSON.parse(itemMerchSizesFromDB.tickets_bought);
-  const itemsLeftInSize = itemMerchSizesFromDBParsed[size].amount;
+  var itemsLeftInSize = 0;
+  try {
+    
+   itemsLeftInSize = itemMerchSizesFromDBParsed[size].amount;
+  } catch (error) {
+    console.log('Error checking stock for item: ', title, ' size: ', size)
+    console.log(error)
+    return `Stock error`
+  }
   if (itemsLeftInSize == 0) {
     return `No items in stock for ${title} in size ${size}!`;
   } 

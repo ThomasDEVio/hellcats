@@ -1,4 +1,4 @@
-import closeImg from "../public/images/close.svg";
+import closeImg from "../../public/images/close.svg";
 import Image from "next/legacy/image";
 import styles from "../styles/items.module.css";
 import { WalletContext } from "./walletContext";

@@ -1,6 +1,6 @@
 import Image from 'next/image'
-import left_arrow from "../public/images/v2/products_slider_arrow.png";
-import cartIcon from "../public/images/cart.svg";
+import left_arrow from "../../public/images/v2/products_slider_arrow.png";
+import cartIcon from "../../public/images/cart.svg";
 import CartItems from "./CartItems";
 import { CheckoutCartButton } from "./CartItems";
 import Link from "next/link";

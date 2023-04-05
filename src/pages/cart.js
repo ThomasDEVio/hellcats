@@ -1,7 +1,7 @@
 import styles from "../styles/Cart.module.css";
 import { useMediaQuery } from "react-responsive";
 import CartItems, { CheckoutCartButton } from "../components/CartItems";
-import cartIcon from "../public/images/cart.svg";
+import cartIcon from "../../public/images/cart.svg";
 import Image from "next/image";
 import { useSelector } from "react-redux";
 import { ClientOnly } from "./_app";

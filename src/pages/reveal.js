@@ -7,7 +7,7 @@
 import { useEffect, useState, useContext } from "react";
 import styles from "../styles/Upgrade.module.css";
 import { WalletContext } from "../components/walletContext";
-import LogoSmall from "../public/images/upgrade/logo-small.png";
+import LogoSmall from "../../public/images/upgrade/logo-small.png";
 import Image from "next/image";
 import { CatsListLoop } from "../components/CatsList";
 import SelectAllButton from "../components/SelectAllButton";

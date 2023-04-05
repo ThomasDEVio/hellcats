@@ -3,7 +3,7 @@ import { WalletContext } from "./walletContext";
 import { setCookie, getCookie, deleteCookie } from "cookies-next";
 import styles from "../styles/items.module.css";
 import Image from "next/legacy/image";
-import closeImg from "../public/images/close.svg";
+import closeImg from "../../public/images/close.svg";
 
 /* eslint-disable  */
 async function sleep(ms) {

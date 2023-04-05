@@ -18,7 +18,6 @@ export default async function spendPointsForWallet(wallet, pointsToSpend) {
   if (walletPointsPreSpend < pointsToSpend) {
     return { response: "wallet doesnt have enough points" };
   }
-  // const sortedNFTsOwnedByWallet = allNFTsOwnedByWallet.sort((a, b) => b.points_balance - a.points_balance);
   //soft nfts based on highest points_balance first
   const sortedNFTsOwnedByWallet = allNFTsOwnedByWallet.sort((a, b) => {
     if (a.points_balance > b.points_balance) return -1;
@@ -77,6 +76,7 @@ export default async function spendPointsForWallet(wallet, pointsToSpend) {
           return { response: `Error updating nft ${sortedNFTsOwnedByWallet[key].name} for wallet ${wallet} inside spendPoints` };
         }
       });
+      console.log("spendPointsForWallet success, points spent: " + pointsToSpend + " wallet: " + wallet);
       return { response: "success" };
     }
   } catch (error) {

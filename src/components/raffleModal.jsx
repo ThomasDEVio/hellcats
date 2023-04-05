@@ -1,7 +1,7 @@
 import Image from "next/legacy/image";
 import { useEffect, useContext } from "react";
 import styles from "../styles/items.module.css";
-import closeImg from "../public/images/close.svg";
+import closeImg from "../../public/images/close.svg";
 import { WalletContext } from "./walletContext";
 import handleRaffleBuy from "../lib/handleRaffleBuy";
 import { Notify } from "notiflix/build/notiflix-notify-aio";

@@ -1,12 +1,12 @@
 import Image from "next/image";
-import delete_cart from "../public/images/deleteCart.png";
+import delete_cart from "../../public/images/deleteCart.png";
 import { useSelector, useDispatch } from "react-redux";
 import { removeFromCart } from "../redux/slices/cartSlice";
 import dynamic from "next/dynamic";
 const MerchModal = dynamic(() => import("./merchModal"), { ssr: false });
 import { useState, useEffect, useContext } from "react";
 import stylesModal from "../styles/items.module.css";
-import lock from "../public/images/lock.png";
+import lock from "../../public/images/lock.png";
 import { WalletContext } from "./walletContext";
 import { Notify } from "notiflix/build/notiflix-notify-aio";
 

@@ -2,13 +2,11 @@
 
 Hellcats Website is built with NextJS, based on React.
 
--retest the for loop inside multipleRaffles (seems okay fingers crossed)
 
 ## to do 
-- admin panel rework
--is there going to be a way we can upgrade peoples cats if the payment went through but the update didnt get pushed for some reason (add manual update button in admin panel and make sure to log those cases)
-
-is there a better way to format this so the whole text box is visible for mobile?
+- admin panel add social links and external one like rebels
+- admin panel security for both rebels and hellcats
+- add a paragraph in admin panel with tags like <b> <br/> to assist admins in formatting the text
 
 - improve upgrade to 2.0, meaning send unconfirmed order right when user sends payment and wait the transaction on the server side.
 
@@ -42,12 +40,6 @@ he also reported difficulties connectnig& purchasing with metamask, ask him to t
 ///
 
 
-check for cookie with signature before sending buy raffle request, if not present or not matching current address request another!
-
-add all raffles
-implement the burned rework for rebels
-modify the cron job for rebels to work with burned and use imports from lib
-control rebels ads from admin panel
 add support for the socials inside the NFT field and adminpanel support
 metadata for each nft/hide if not in database
 
@@ -55,3 +47,5 @@ metadata for each nft/hide if not in database
 check all logs for hellcats/rebels and try and fix errors
 
 is there a better way to format this so the whole text box is visible for mobile?
+
+

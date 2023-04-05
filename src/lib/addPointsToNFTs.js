@@ -5,6 +5,9 @@ export async function addSpecialPointsToNFTs(wallet, pointsToAdd) {
     where: {
       wallet: wallet.toLowerCase(),
     },
+    orderBy: {
+      points_balance: "asc",
+    },
   });
   let pointsToAddWhile = pointsToAdd;
   let loop_counter = 0;
@@ -64,9 +67,13 @@ export async function addSpecialPointsToNFTs(wallet, pointsToAdd) {
 }
 
 export async function addNormalPointsToNFTs(wallet, pointsToAdd) {
-  const stakedNFTs = await prisma.nfts.findMany({
+
+  let stakedNFTs = await prisma.nfts.findMany({
     where: {
       wallet: wallet.toLowerCase(),
+    },
+    orderBy: {
+      points_balance: "asc",
     },
   });
   let pointsToAddWhile = pointsToAdd;

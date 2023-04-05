@@ -670,6 +670,7 @@ input.fullWidthNumber[type="number"] {
 }
 .stakedItem > div {
   padding-bottom: 45px !important;
+  display: block;
 }
 
 @media (max-width: 1000px) {
@@ -742,7 +743,7 @@ input.fullWidthNumber[type="number"] {
     zoom: 0.65;
   }
   .latestItemContainer h5 {
-    margin: 8px 0 !important;
+    margin: 2px 0 !important;
   }
 }
 
