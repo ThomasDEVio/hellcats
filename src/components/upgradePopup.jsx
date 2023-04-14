@@ -50,14 +50,14 @@ export default function UpgradePopUp(props) {
             <div className={styles.popupUpgrade}>
               <div className={styles.popupUpgradeTitle}>Upgrade</div>
               <div className={styles.popupUpgradeBox}>
-                {/* <p>Your wallet contains</p>
+                {/* <p className="defaultParagraph">Your wallet contains</p>
                 <div className={styles.moneyAmount}>{amountWalletContains} USDC</div> */}
-                <p>Upgrade cost / NFT</p>
+                <p className="defaultParagraph">Upgrade cost / NFT</p>
                 <div className={styles.moneyAmount}>{upgradeCostPerNFT} USDC</div>
-                <p>All NFTs upgrade</p>
+                <p className="defaultParagraph">All NFTs upgrade</p>
                 <div className={styles.moneyAmount}>{upgradeCostAllNFT} USDC</div>
                 <hr />
-                {/* <p>Amount of USDC you will have left after the purchase</p> */}
+                {/* <p className="defaultParagraph">Amount of USDC you will have left after the purchase</p> */}
                 {/* {amountLeftAfterPurchase < 0 ? (
                   <div className={`${styles.moneyAmount} ${styles.custom}`}>Not enough USDC</div>
                 ) : (

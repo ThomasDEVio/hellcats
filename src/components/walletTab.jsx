@@ -119,7 +119,7 @@ export default function WalletTab() {
 
           {Desktop && (
             <div className={styles.stakeAllDesktopContainer}>
-              <p>
+              <p className="defaultParagraph">
                 {fileNamesArray.length} {fileNamesArray.length > 1 ? <>Items</> : <>Item</>}
               </p>
               <button

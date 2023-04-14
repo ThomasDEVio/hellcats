@@ -1,0 +1,184 @@
+import { defaultBorderRadius } from "@/config"
+import useResponsive from "@/hooks/useResponsive"
+import useSelectedNft from "@/hooks/useSelectedNft"
+import useSwapPool from "@/hooks/useSwapPool"
+import { NftData, NftType } from "@/types/nft"
+import { Box, Button, Grid, Stack, Typography } from "@mui/material"
+import { useEffect, useState, useContext } from "react"
+import SpinWheelModal from "./SpinWheelModal"
+import NftImage from "@/components/NftImage"
+import { WalletContext } from "@/components/walletContext";
+
+
+function SectionNftPicker() {
+  const { nftType } = useSwapPool()
+  const { nft, selectNft } = useSelectedNft()
+
+  const [modalOpen, setModalOpen] = useState(false)
+  const isDesktop = useResponsive("up", "md")
+
+  const WalletFromContext = useContext(WalletContext);
+  const wallet = WalletFromContext.account || "";
+  const [nfts, setNfts] = useState<Array<any>>([]);
+
+  useEffect(() => {
+    if (wallet?.length === 42) {
+      if (process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development") console.log("get nfts for welcomebot with wallet " + wallet);
+      const controller = new AbortController();
+      const signal = controller.signal;
+      try {
+        //fetching all NFTs from the DB
+        fetch(`${process.env.NEXT_PUBLIC_WHOLEPATH_FETCH}/api/getNFTsFromDatabase?wallet=${wallet}`, { signal })
+          .then((response) => response.json())
+          .then((data) => {
+            if (data?.nfts?.length > 0) {
+              let nfts = data.nfts;
+              let tempFileNamesArray = [];
+              for (let key of Object.keys(nfts)) {
+                let element = nfts[key];
+                let name = element.name;
+                let staked = element.staked;
+                let status = element.nft_status;
+                let token_id = element.token_id;
+                let id = element.id;
+                let image = `${process.env.NEXT_PUBLIC_PREFIX}/nft-assets/${element.collection}/images/${element.nft_metadata_number}.webp`;
+
+                if (status === "not_revealed") {
+                  image = `${process.env.NEXT_PUBLIC_PREFIX}/nft-assets/${element.collection}/images/unrevealed_troublemaker.webp`;
+                }
+                tempFileNamesArray.push({ id, image, name, staked, status, token_id });
+              }
+              setNfts(tempFileNamesArray);
+            }
+          });
+      } catch (error) {
+        console.log(error);
+      }
+      return () => controller.abort();
+    } else {
+      //if wallet is not connected
+      setNfts([]);
+    }
+  }, [wallet]);
+
+
+
+  useEffect(() => {
+    selectNft(undefined)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [nftType])
+
+  const onNftClick = (idx: number) => {
+    selectNft(nfts.find((nft) => nft.id == idx)!)
+  }
+
+  const onApproveClick = () => {
+    if (!nft) return
+    setModalOpen(true)
+  }
+
+  return (
+    <Stack alignItems="center">
+      <Box
+        sx={(theme) => ({
+          mt: 3,
+          p: { xs: 0, md: 2 },
+          border: isDesktop ? `1px solid ${theme.palette.divider}` : "none",
+          borderRadius: theme.shape.borderRadius + "px",
+        })}
+      >
+        <Grid
+          container
+          columns={{ xs: 2, md: 6 }}
+          spacing={{ xs: 1.5, md: 2 }}
+          sx={{
+            maxHeight: { xs: "520px", md: "67vh" },
+            overflowY: "scroll",
+          }}
+        >
+          {nfts.map((nftData) => (
+            <Grid
+              item
+              xs={1}
+              md={1}
+              key={nftData.id}
+              sx={{ cursor: "pointer" }}
+              onClick={() => onNftClick(nftData.id)}
+            >
+              <NftItem nftData={nftData} selected={nft?.id == nftData.id} />
+            </Grid>
+          ))}
+        </Grid>
+      </Box>
+
+      <Button
+        onClick={onApproveClick}
+        variant="contained"
+        fullWidth={!isDesktop}
+        sx={{ mt: 2, px: 14, borderRadius: 30, mb: 6 }}
+      >
+        Approve Selection
+      </Button>
+
+      {modalOpen && <SpinWheelModal handleClose={() => setModalOpen(false)} />}
+    </Stack>
+  )
+}
+
+const NftItem = ({
+  nftData,
+  selected,
+}: {
+  nftData: NftData
+  selected?: boolean
+}) => {
+  return (
+    <Box sx={{ position: "relative" }}>
+      <Typography
+        variant="body2"
+        fontSize={12}
+        sx={{
+          position: "absolute",
+          zIndex: 11,
+          top: 6,
+          left: 6,
+          color: "white",
+          bgcolor: selected ? "#C6061E" : "#2C363F",
+          py: 0.5,
+          px: 1.5,
+          borderRadius: defaultBorderRadius + "px",
+        }}
+      >
+        {`#${nftData.token_id}`}
+      </Typography>
+
+      {selected && (
+        <Box
+          sx={{
+            position: "absolute",
+            zIndex: 10,
+            width: "100%",
+            height: "100%",
+            borderRadius: defaultBorderRadius + "px",
+            bgcolor: "rgba(0, 0, 0, 0.35)",
+          }}
+          display="flex"
+          alignItems="center"
+          justifyContent="center"
+        >
+          <Typography
+            fontWeight={900}
+            fontSize={{ xs: 28, md: 29 }}
+            color="white"
+          >
+            Selected
+          </Typography>
+        </Box>
+      )}
+
+      <NftImage nftData={nftData} />
+    </Box>
+  )
+}
+
+export default SectionNftPicker

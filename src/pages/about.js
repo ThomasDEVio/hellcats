@@ -138,21 +138,21 @@ export default function Home() {
                 <h1>THE CLUB</h1>
               </div>
             </VisibilitySensor>
-            <p>
+            <p className="defaultParagraph">
               The HellCats and HellHounds are a band of rag-tag degenerate outcasts. Shunned by society, these rascals define their own path in the
               world. Together they are The Troublemakers, a brand born in the metaverse, built from the ground up by its&nbsp;community.
             </p>
-            <p>
+            <p className="defaultParagraph">
               A collection of 2,500 HellCats and 5,000 HellHounds that opens the doors to The Clubhouse, an exclusive community that extends far
               beyond the digital world. From brand partnerships to limited edition clothing drops, live events to comic books and animations, The
               Troublemakers aims to push the boundaries of web3 brands to become a formidable force in both media and pop&nbsp;culture.
             </p>
-            <p>
+            <p className="defaultParagraph">
               The Clubhouse is a place where anyone can call home. A place where outcasts can find a sense of belonging and friendship. A place where
               Community, Collaboration and Creativity collides to redefine the world as we&nbsp;know&nbsp;it.
             </p>
 
-            <p>Come join the Club, it’s time to&nbsp;#RaiseHell.</p>
+            <p className="defaultParagraph">Come join the Club, it’s time to&nbsp;#RaiseHell.</p>
 
             <ClientOnly>
               {Mobile && (
@@ -222,7 +222,7 @@ function TroubleSection(props) {
         >
           <h2 className="subtitle">About</h2>
         </VisibilitySensor>
-        <p>
+        <p className="defaultParagraph">
           In making our mark in web3 and the metaverse, the Troublemakers brand is guided by three fundamental principles: Community, Collaboration
           and Creativity
         </p>
@@ -249,7 +249,7 @@ function Team(props) {
           THE TEAM
         </h2>
       </VisibilitySensor>
-      <p>
+      <p className="defaultParagraph">
         Initially conceptualized by Taylor and Dimitri, the core team behind HellCats, HellHounds and Troublemakers is a multinational collective
         hailing from across the continents from Australia, North America and Asia.
       </p>
@@ -367,7 +367,7 @@ function Partners() {
           <h2 id="partners" className="subtitle">
             PARTNERS
           </h2>
-          <p>
+          <p className="defaultParagraph">
             Collaboration is a key factor for every project&lsquo;s success. We are proud to say that we are backed by the best partners who can help
             take our community, brand and IP to the next&nbsp;level.
           </p>
@@ -395,7 +395,7 @@ function FAQ(props) {
           FAQ
         </h2>
       </VisibilitySensor>
-      <p>
+      <p className="defaultParagraph">
         In this section you will find all the most common questions we are asked and of course the answers to them! If you have additional questions,
         we are always on Discord and ready to answer&nbsp;everything.
       </p>
@@ -493,7 +493,7 @@ function EachVision(props) {
         </span>
         <h1>{props.number}</h1>
         <h2>{props.title}</h2>
-        <p>{props.children}</p>
+        <p className="defaultParagraph">{props.children}</p>
       </div>
     </div>
   );

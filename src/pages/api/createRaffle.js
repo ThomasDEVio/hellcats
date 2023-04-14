@@ -18,12 +18,10 @@ const post = async (req, res) => {
       if (isRaffleCreated === true) {
         await saveFile(files.file, parsedFields.title);
         return res.status(201).json({ status: "success" });
-
       } else {
         return res.status(406).json({ status: "error", error: isRaffleCreated });
       }
     });
-
   } catch (error) {
     return res.status(406).json({ status: "error", error: error });
   }
@@ -61,14 +59,26 @@ export default function file(req, res) {
 }
 
 async function createRaffleFromFields(parsedFields) {
+  // const extra_raffle_details = {
+  //   socials: {
+  //     discord: parsedFields.discord || "",
+  //     twitter: parsedFields.twitter || "",
+  //   },
+  //   attributes: parsedFields.attributes || "",
+  // };
+
   try {
     const unixTime = Math.round(new Date().getTime() / 1000);
     const sanitizedTitle = sanitizeTitle(parsedFields.title);
+    let descriptionToSave = parsedFields.description;
+    if (parsedFields.external_link) {
+      descriptionToSave += `<br/><a href="${parsedFields.external_link}" target="_blank">${parsedFields.external_link}</a>`;
+    }
     const raffle = await prisma.marketplace.create({
       data: {
         type: "raffle",
         title: parsedFields.title,
-        description: parsedFields.description,
+        description: descriptionToSave,
         image: `/${sanitizedTitle}/1.webp`,
         date: unixTime.toString(),
         finish_time: (unixTime + parsedFields.hoursDuration * 3600).toString(),
@@ -76,12 +86,13 @@ async function createRaffleFromFields(parsedFields) {
         ticket_cap: parseInt(parsedFields.ticket_cap),
         tickets_bought: "",
         winner: "",
-        currency: "tmt",
+        currency: process.env.NEXT_PUBLIC_CURRENCY_NAME,
         multiple_winners: parseInt(parsedFields.winnersNumber),
+        // extra_raffle_details: JSON.stringify(extra_raffle_details),
       },
     });
     if (raffle) {
-      console.log("raffle created");
+      console.log("raffle created ", raffle?.title);
       return true;
     } else {
       console.log("raffle not created");
@@ -89,10 +100,10 @@ async function createRaffleFromFields(parsedFields) {
     }
   } catch (error) {
     console.log("raffle creation error");
-    if(error.message.includes("Unique constraint failed")){
+    if (error.message.includes("Unique constraint failed")) {
       return error.message;
     }
-    console.log(error)
+    console.log(error);
     return error.message;
   }
 }
@@ -102,5 +113,9 @@ function sanitizeTitle(title) {
   //make sure to remove all spaces and replace them with "_"
   // make sure it doesnt start with a number or underscore
 
-  return title.replace(/[^a-zA-Z ]/g, "").replace(/\s/g, "_").toLowerCase();
+  //sanitize the title, make sure it is a valid folder name
+  let sanitizedTitle = title.replace(/[^a-zA-Z0-9 ]/g, "");
+  sanitizedTitle = sanitizedTitle.replace(/\s+/g, "_");
+  sanitizedTitle = sanitizedTitle.replace(/^[0-9_]+/, "");
+  return sanitizedTitle.toLowerCase();
 }

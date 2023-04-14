@@ -75,7 +75,7 @@ export default function RevealPage() {
 
   useEffect(() => {
     if (wallet?.length === 42) {
-      if (process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development") console.log("get nfts to upgrade with wallet " + wallet);
+      if (process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development") console.log("get nfts to reveal with wallet " + wallet);
       const controller = new AbortController();
       const signal = controller.signal;
       try {

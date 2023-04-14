@@ -7,12 +7,12 @@ import Script from "next/script";
 import { Provider } from "react-redux";
 import { store } from "../redux/store";
 import { WalletContextProvider } from "../components/walletContext";
-
+import ThemeProvider from "../theme";
 // import { EthereumClient, modalConnectors, walletConnectProvider } from "@web3modal/ethereum";
 // import { configureChains, createClient, WagmiConfig } from "wagmi";
 // import { polygon } from "wagmi/chains";
 import { useRouter } from "next/router";
-const Menu = dynamic(() => import("../components/menu"));
+const Menu = dynamic(() => import("@/layouts/main/MainHeader"), { ssr: false });
 
 // export const projectId = process.env.NEXT_PUBLIC_PROJECT_ID;
 // // 2. Configure wagmi client
@@ -39,7 +39,7 @@ function MyApp({ Component, pageProps }) {
         <link rel="icon" type="image/png" sizes="16x16" href={process.env.NEXT_PUBLIC_PREFIX + "/favicon-16x16.png?v=1"} />
         <link rel="manifest" href={process.env.NEXT_PUBLIC_PREFIX + "/site.webmanifest?v=1"} />
         <link rel="mask-icon" href={process.env.NEXT_PUBLIC_PREFIX + "/safari-pinned-tab.svg?v=1"} color="#5bbad5" />
-        <link rel="shortcut icon" href={process.env.NEXT_PUBLIC_PREFIX + "/favicon.ico?v=1"}/>
+        <link rel="shortcut icon" href={process.env.NEXT_PUBLIC_PREFIX + "/favicon.ico?v=1"} />
         <meta name="msapplication-TileColor" content="#b91d47" />
         <meta name="theme-color" content="#ffffff"></meta>
       </Head>
@@ -49,10 +49,12 @@ function MyApp({ Component, pageProps }) {
       <Provider store={store}>
         {/* <WagmiConfig client={wagmiClient}> */}
         <WalletContextProvider>
-          <ClientOnly>{router.pathname === "/" ? <Menu home={true} /> : <Menu />}</ClientOnly>
-          <div>
-            <Component {...pageProps} />
-          </div>
+          <ThemeProvider>
+            <ClientOnly>{router.pathname === "/" ? <Menu home={true} /> : <Menu />}</ClientOnly>
+            <div>
+              <Component {...pageProps} />
+            </div>
+          </ThemeProvider>
         </WalletContextProvider>
 
         {/* </WagmiConfig> */}

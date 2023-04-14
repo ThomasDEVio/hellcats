@@ -126,6 +126,7 @@ h4.latestItemTitle {
   text-align: center;
   max-width: 500px;
   padding: 70px 35px 30px;
+  color: #000;
 }
 .unstakeModal h2 {
   margin: 0;
@@ -272,7 +273,8 @@ h4.latestItemTitle {
 }
 
 .MarketplaceModalRightSectionLeft p a{
-  color: #c6061e
+  color: #c6061e;
+  word-break: break-all;
 }
 .raffleEnded > div {
   background-color: #fff;

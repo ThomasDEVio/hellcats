@@ -64,7 +64,7 @@ function CartItemForCartPageDesktop(props) {
             </div>
             <div className="cartItemRight">
               <h4>{item?.title}</h4>
-              <p>{item?.description}</p>
+              <p className="defaultParagraph">{item?.description}</p>
             </div>
           </div>
           <button onClick={deleteItem}>

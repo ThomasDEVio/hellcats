@@ -239,7 +239,7 @@ export default function RaffleMarketplaceModal(props) {
                 )}
                 <div className={styles.stakingModalDescription}>
                   <h5>Description</h5>
-                  <p>{parse(item.description)}</p>
+                  <p className="defaultParagraph">{parse(item.description)}</p>
                 </div>
               </div>
 
@@ -254,7 +254,7 @@ export default function RaffleMarketplaceModal(props) {
           <>
             <div className={styles.stakingModalDescription}>
               <h5>Description</h5>
-              <p>{parse(item.description)}</p>
+              <p className="defaultParagraph">{parse(item.description)}</p>
             </div>
             <BidHistory totalPlayers={totalPlayers} wallet={wallet} />
 

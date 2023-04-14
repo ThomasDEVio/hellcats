@@ -37,7 +37,7 @@ export default function RevealPopup(props) {
               </div>
               {/*<!-- /.sliderUpgradeData -->*/}
               <div className={styles.finishUpgrade}>
-              <a href="https://twitter.com/HellCatsNFT" className={`${styles.buttonSecondary} ${styles.button} ${styles.spreadWord}`}>
+              <a href={process.env.NEXT_PUBLIC_TWITTER_LINK} className={`${styles.buttonSecondary} ${styles.button} ${styles.spreadWord}`}>
                 <span
                   style={{
                     filter: "brightness(0) saturate(100%) invert(14%) sepia(74%) saturate(6478%) hue-rotate(347deg) brightness(77%) contrast(103%)",

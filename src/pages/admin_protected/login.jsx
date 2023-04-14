@@ -12,7 +12,7 @@ const PasswordProtectPage = () => {
         <div className="flex flex-col items-center gap-4" style={{ textAlign: "center", paddingTop: "100px" }}>
           <h1 className="text-2xl">Login page </h1>
           <Image src={`${process.env.NEXT_PUBLIC_PREFIX}/images/v2/hellcats_logo.png`} alt="" width={250} height={120} />
-          <p>Enter Password:</p>
+          <p className="defaultParagraph">Enter Password:</p>
           <form action={`${process.env.NEXT_PUBLIC_PREFIX}/api/helpers/password-protect`} method="post">
             <div className="form-control">
               {error && (

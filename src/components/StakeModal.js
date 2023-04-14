@@ -17,9 +17,9 @@ export default function StakeModal(props) {
       <div className={styles.stakeModal}>
         <div className={styles.latestItemContainer + " " + styles.stakeConfirmation}>
           <div>
-            <p> </p>
+            <p className="defaultParagraph"> </p>
             <h6>ALL NFTS STAKED SUCCESSFULLY</h6>
-            <p> </p>
+            <p className="defaultParagraph"> </p>
           </div>
         </div>
       </div>

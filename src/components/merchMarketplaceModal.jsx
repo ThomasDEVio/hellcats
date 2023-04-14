@@ -135,7 +135,7 @@ export default function MerchMarketplaceModal(props) {
                 </form>
                 <div className={styles.stakingModalDescription}>
                   <h5>Description</h5>
-                  <p>{formattedDescription}</p>
+                  <p className="defaultParagraph">{formattedDescription}</p>
                 </div>
               </div>
             </div>
@@ -146,7 +146,7 @@ export default function MerchMarketplaceModal(props) {
           <>
             <div className={styles.stakingModalDescription}>
               <h5>Description</h5>
-              <p>{formattedDescription}</p>
+              <p className="defaultParagraph">{formattedDescription}</p>
             </div>
 
             <form className={styles.MarketplacePriceBid} onSubmit={handleAddToCart}>

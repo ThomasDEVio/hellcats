@@ -20,11 +20,14 @@ function RaffleForm() {
       title: event.target.title.value,
       description: event.target.description.value,
       hoursDuration: event.target.hoursDuration.value,
+      external_link: event.target.external_link.value,
       price: event.target.price.value,
       ticket_cap: event.target.ticket_cap.value,
       winnersNumber: event.target.winnersNumber.value,
+      // attributes: event.target.attributes.value,
+      // discord: event.target.discord.value,
+      // twitter: event.target.twitter.value,
     };
-    console.log(raffleData);
     if (image === null) {
       alert("Please select an image");
       return;
@@ -32,7 +35,7 @@ function RaffleForm() {
     const body = new FormData();
     body.append("file", image);
     body.append("raffleData", JSON.stringify(raffleData));
-    const response = await fetch(process.env.NEXT_PUBLIC_PREFIX + "/api/file", {
+    const response = await fetch(process.env.NEXT_PUBLIC_PREFIX + "/api/createRaffle", {
       method: "POST",
       body,
     });
@@ -49,6 +52,20 @@ function RaffleForm() {
       }
     }
   };
+  // const defaultAttributes = [
+  //   {
+  //     "trait_type": "Backweapon",
+  //     "value": "Hammer"
+  //   },
+  //   {
+  //     "trait_type": "Weapon",
+  //     "value": "Spear"
+  //   },
+  //   {
+  //     "trait_type": "Fur",
+  //     "value": "White Fur"
+  //   },
+  // ];
   return (
     <form onSubmit={uploadToServer}>
       <label htmlFor="title">Unique Title</label>&nbsp;
@@ -56,6 +73,7 @@ function RaffleForm() {
       <br />
       <br />
       <label htmlFor="description">Description</label>&nbsp;
+      <h5>You can use HTML tags such as {'<b>bold_text</b>, <i>italic_text</i>'}</h5>
       <br />
       <textarea type="text" style={{ width: "400px", height: "300px" }} id="description" name="description" placeholder="Description"></textarea>
       <br />
@@ -69,24 +87,49 @@ function RaffleForm() {
       <br />
       <br />
       <label htmlFor="ticket_cap">Tickets cap</label>&nbsp;
-      <input type="text" required id="ticket_cap" name="ticket_cap" placeholder="Max tickets cap" defaultValue="1000" />
+      <input type="text" id="ticket_cap" name="ticket_cap" placeholder="Max tickets cap" defaultValue="1000" />
       <br />
       <br />
       <label htmlFor="winnersNumber">Number of winners</label>&nbsp;
       <input type="text" required id="winnersNumber" name="winnersNumber" placeholder="Winners number" defaultValue="1" />
+      {/* <br />
+      <br />
+      <label htmlFor="attributes">Attributes example</label>&nbsp;
+      <p className="defaultParagraph">Can check here to make sure it is valid <a href="https://jsonlint.com/">https://jsonlint.com/</a></p> */}
+      <br />
+      {/* <textarea
+        type="text"
+        style={{ width: "400px", height: "200px" }}
+        id="attributes"
+        name="attributes"
+        placeholder={"Please make sure it identical to below structure: \n"+JSON.stringify(defaultAttributes, null, 2)}
+      ></textarea> */}
+      <br />
+      <br />
+      {/* <label htmlFor="discord">Discord</label>&nbsp;
+      <input type="text" id="discord" name="discord" placeholder="discord link" />
+      <br />
+      <br />
+      <label htmlFor="twitter">Twitter</label>&nbsp;
+      <input type="text" id="twitter" name="twitter" placeholder="twitter link" />
+      <br /><br/> */}
+      <label htmlFor="external_link">External Link</label>&nbsp;
+      <input type="text" id="external_link" name="external_link" placeholder="External link" />
+      <br />
       <div>
         <div style={{ maxWidth: "300px", textAlign: "center", margin: "auto" }}>
           <img alt="" src={createObjectURL} style={{ maxWidth: "100%" }} />
         </div>
         <h4>Select Image</h4>
-        <p>Please upload only 1 webp image and try to keep filesize as low as possible, less than 100KB, thanks.</p>
-        <p>For multiple images contact Thomas.</p>
+        <p className="defaultParagraph">Please upload only 1 webp image and try to keep filesize as low as possible, less than 100KB, thanks.</p>
+        <p className="defaultParagraph">For multiple images contact Thomas.</p>
         <input type="file" name="myImage" onChange={uploadToClient} />
       </div>
       <br />
       <button className="defaultButton" type="submit">
         Upload raffle
       </button>
+      <br/><br/>
     </form>
   );
 }
@@ -103,7 +146,7 @@ function RemoveRaffle() {
       .then((res) => res.json())
       .then((data) => {
         //if the raffle is deleted, alert the user
-        alert(data.message)
+        alert(data.message);
       });
   }
 
@@ -117,7 +160,7 @@ function RemoveRaffle() {
 
   return (
     <div>
-      <p>Press button below & copy the exact title from the marketplace and paste into prompt.</p>
+      <p className="defaultParagraph">Press button below & copy the exact title from the marketplace and paste into prompt.</p>
       <button className="defaultButton" onClick={openPromt}>
         Delete Raffle
       </button>

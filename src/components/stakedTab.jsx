@@ -105,7 +105,7 @@ export default function StakedTab() {
 
           {Desktop && (
             <div className={styles.stakeAllDesktopContainer}>
-              <p>
+              <p className="defaultParagraph">
                 {stakedData.length} {stakedData.length > 1 ? <>Items</> : <>Item</>}
               </p>
               <button

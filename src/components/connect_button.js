@@ -4,6 +4,8 @@ import { setCookie, getCookie, deleteCookie } from "cookies-next";
 import styles from "../styles/items.module.css";
 import Image from "next/legacy/image";
 import closeImg from "../../public/images/close.svg";
+import { Button } from "@mui/material";
+import React from "react";
 
 /* eslint-disable  */
 async function sleep(ms) {
@@ -119,7 +121,7 @@ export default function WalletConnect() {
           try {
             sign = await provider.send("personal_sign", [msg, account]);
             if (sign) {
-              setCookie(account, sign, {sameSite: "strict", secure: true});
+              setCookie(account, sign, { sameSite: "strict", secure: true });
               setShowMobileSignModal(false);
             }
           } catch (error) {
@@ -135,7 +137,7 @@ export default function WalletConnect() {
               method: "personal_sign",
               params: [msg, account],
             });
-            setCookie(account, sign, {sameSite: "strict", secure: true});
+            setCookie(account, sign, { sameSite: "strict", secure: true });
           } catch (err) {
             console.log(account);
             console.error(err);
@@ -167,29 +169,13 @@ export default function WalletConnect() {
   function WalletButton(props) {
     const [text, setText] = useState(props.text);
     return wallet.account && wallet.account !== "disconnected" ? (
-      <a
-        className="connectWallet"
-        onClick={() => {
-          disconnectCTA();
-        }}
-        target="_blank"
-        onMouseEnter={() => setText("Disconnect")}
-        onMouseLeave={() => setText(props.text)}
-        rel="noreferrer"
-      >
+      <Button className="newConnectButton" variant="contained" onClick={disconnectCTA} sx={{ borderRadius: 30 }}>
         {text}
-      </a>
+      </Button>
     ) : (
-      <a
-        className="connectWallet"
-        onClick={() => {
-          connectCTA();
-        }}
-        target="_blank"
-        rel="noreferrer"
-      >
+      <Button className="newConnectButton" variant="contained" onClick={connectCTA} sx={{ borderRadius: 30 }}>
         {text}
-      </a>
+      </Button>
     );
   }
   async function connectCTA() {
@@ -206,7 +192,7 @@ export default function WalletConnect() {
   }
 
   function disconnectWalletCookies() {
-    setCookie(wallet.account, "", {sameSite: "strict", secure: true});
+    setCookie(wallet.account, "", { sameSite: "strict", secure: true });
     wallet.setAccount("disconnected");
   }
   async function walletconnect() {
@@ -276,11 +262,7 @@ export default function WalletConnect() {
   return (
     <>
       {showMobileSignModal && <MobileSignModal />}
-      {wallet.account && wallet.account !== "disconnected" ? (
-        <ConnectedWeb3Header />
-      ) : (
-          <WalletButton text="CONNECT YOUR WALLET" />
-      )}
+      {wallet.account && wallet.account !== "disconnected" ? <ConnectedWeb3Header /> : <WalletButton text="Connect your wallet" />}
     </>
   );
 }

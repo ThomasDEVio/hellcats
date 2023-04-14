@@ -20,8 +20,8 @@ input::-webkit-inner-spin-button {
 }
 
 /* Firefox */
-input[type=number] {
-  appearance: textfield!important;
+input[type="number"] {
+  appearance: textfield !important;
 }
 a {
   color: inherit;
@@ -31,7 +31,7 @@ a {
 * {
   box-sizing: border-box;
 }
-h4+ div div  div  div span::-webkit-scrollbar {
+h4 + div div div div span::-webkit-scrollbar {
   height: 3px;
 }
 /* width */
@@ -88,6 +88,23 @@ picture img {
   padding: 1rem 1.5rem;
 }
 
+header button.newConnectButton {
+  background-color: transparent !important;
+  color: #c6061e !important;
+  border: 1px solid #2c363f !important;
+  border-radius: 41px !important;
+  text-transform: capitalize!important;
+  padding-left: 3em;
+  padding-right: 3em;
+  min-width: 130px;
+}
+.versionTwo img,
+.MuiModal-root img{
+  display: block;
+  width: 100%;
+}
+
+
 .mobile_menu_container {
   display: flex;
   justify-content: space-between;
@@ -132,7 +149,7 @@ picture img {
   margin-bottom: 0;
 }
 
-p {
+p.defaultParagraph {
   font-weight: 400;
   font-size: 1rem;
   line-height: 1.5rem;
@@ -214,16 +231,34 @@ p {
   background-color: #fff;
   z-index: 60;
 }
-.desktop_menu.home_menu .logo_link_container{
-    filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(0%) hue-rotate(158deg) brightness(103%) contrast(103%);
+
+.headerOnHomepage,
+.headerOnHomepage > div > * {
+  background-color: transparent!important;
 }
-.desktop_menu.home_menu .social_links{
+.headerOnHomepage a,
+.headerOnHomepage button svg{
+  color: #fff!important;
+}
+.headerOnHomepage button:hover{
+  transform: scale(1.05);
+  transition: 0.2s linear;
+}
+.headerOnHomepage .newConnectButton{
+  color: #fff!important;
+  border-color: #fff!important;
+}
+
+.headerOnHomepage img {
+  filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(0%) hue-rotate(158deg) brightness(103%) contrast(103%);
+}
+.desktop_menu.home_menu .social_links {
   background-color: #fff;
 }
-.desktop_menu.home_menu .social_links img{
+.desktop_menu.home_menu .social_links img {
   filter: brightness(0) saturate(100%) invert(10%) sepia(89%) saturate(6471%) hue-rotate(349deg) brightness(83%) contrast(99%);
 }
-.desktop_menu.home_menu .connectWallet{
+.desktop_menu.home_menu .connectWallet {
   background-color: #fff;
   color: #c6061e;
 }
@@ -312,7 +347,7 @@ a.social_links {
 /*make white*/
 .desktop_menu .cart_link_icon:hover img,
 .desktop_menu.home_menu .social_links:hover img,
-.desktop_menu.home_menu .cart_link_icon:hover img{
+.desktop_menu.home_menu .cart_link_icon:hover img {
   filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(0%) hue-rotate(186deg) brightness(103%) contrast(103%);
 }
 
@@ -321,9 +356,6 @@ a.social_links {
   background-color: #c6061e;
   color: #fff;
 }
-
-
-
 
 .cart_link_icon {
   background: #ffffff;
@@ -918,7 +950,7 @@ button:not(:disabled) {
   min-width: 400px;
   max-width: 100vw;
   background-color: #fff;
-  z-index: 70;
+  z-index: 2000;
   padding: 55px 20px 20px 37px;
   box-shadow: 0px 0px 23px 7px rgba(0, 0, 0, 0.11);
   display: flex;
@@ -1126,8 +1158,7 @@ h5 {
   }
 }
 
-
-button.defaultButton{
+button.defaultButton {
   background-color: #c6061e;
   color: #fff;
   border: none;

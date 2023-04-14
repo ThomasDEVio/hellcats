@@ -29,7 +29,7 @@ function RecentPurchases(props) {
 function NoRecentPurchases() {
   return (
     <div className={styles.noRecentPurchases}>
-      <p>No items to display. Wallet not connected or no purchases.</p>
+      <p className="defaultParagraph">No items to display. Wallet not connected or no purchases.</p>
     </div>
   );
 }
@@ -131,7 +131,7 @@ export default function DashboardTab(props) {
         <h5>PERSONAL STATS</h5>
         <div className="statsboxContainer">
           <Statsbox title="$TMT earned daily" value={TMTEarnedDaily} suffix="$TMT" overlay="$TMT points earned daily for all staked HellCats & HellHounds NFTs owned by this wallet. Original HellHounds receive 3 $TMT, Original Hellcats 6 $TMT, Unique HellHounds receive 8 $TMT, Upgraded HellCats 15 $TMT, Unique HellCats receive 24 $TMT daily." />
-          <Statsbox title="$TMT balance" value={TMTbalance} suffix="$TMT" overlay="Total $TMT balance of all the staked HellCats & HellHounds NFTs owned by this wallet."/>
+          <Statsbox title="$TMT balance" value={TMTbalance} suffix="$TMT" overlay="Current $TMT balance earned by all staked HellCats & HellHounds."/>
           <Statsbox title="$TMT burned" value={totalTMTBurned} suffix="$TMT" overlay="Total $TMT burned by this wallet, either by unstaking, listing for sale, transferring or spending points in marketplace." />
           {Desktop && (
             <Statsbox
