@@ -96,6 +96,53 @@ function AddPoints() {
   );
 }
 
+async function handleSubmitTakePoints(event) {
+  event.preventDefault();
+  let wallet = event.target.wallet.value;
+  let pointsToTake = event.target.pointsToTake.value;
+
+  try {
+    let dataToSend = {
+      wallet,
+      pointsToTake,
+    };
+    const endpoint = process.env.NEXT_PUBLIC_PREFIX + "/api/helpers/takePointsSecr";
+    const options = {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(dataToSend),
+    };
+    const response = await fetch(endpoint, options);
+    const result = await response.json();
+    if (result.response == "failed" || result.response == "error") {
+      Notify.warning("Failed to modify, maybe wrong wallet address or no NFTs owned by this wallet");
+    } else {
+      alert("Success! Refresh page to see changes.");
+      event.target.wallet.value = "";
+      event.target.pointsToTake.value = "";
+    }
+  } catch (error) {
+    Notify.warning("Error updating points");
+    console.log(error);
+  }
+}
+function TakePoints() {
+  return (
+    <form onSubmit={handleSubmitTakePoints} style={{ textAlign: "center" }}>
+      <label style={{ margin: "10px", display: "inline-block" }}>Remove $TMT normal points </label>
+      <br />
+      <input type="text" placeholder="Enter wallet to spend" name="wallet" minLength={42} maxLength={42} required />
+      <input type="number" placeholder="Normal Points to SPEND" name="pointsToTake" min="0" step="1" required />
+      <br />
+      <br />
+      <button className="defaultButton" type="submit" style={{ background: "#c0c0c0", color: "#fff", fontWeight: "bold", padding: "10px" }}>
+        Take (spend) normal points for user DANGER
+      </button>
+    </form>
+  );
+}
 export default function HomeTab() {
   return (
     <div style={{ textAlign: "center" }}>
@@ -105,6 +152,9 @@ export default function HomeTab() {
       <br />
       <br />
       <AddPoints />
+      <br />
+      <br/>
+      <TakePoints />
     </div>
   );
 }

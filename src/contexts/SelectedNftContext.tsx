@@ -2,6 +2,7 @@ import { NftData } from "@/types/nft"
 import { createContext, useState } from "react"
 import React from "react"
 
+/* eslint-disable no-unused-vars  */
 type SelectedNftContextType = {
   nft: NftData | undefined
   selectNft: (nft: NftData | undefined) => void

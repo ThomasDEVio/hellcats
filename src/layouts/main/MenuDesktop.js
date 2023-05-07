@@ -10,6 +10,7 @@ import { styled } from "@mui/material/styles"
 
 // ----------------------------------------------------------------------
 
+/* eslint-disable no-unused-vars */
 const LinkStyle = styled(Link)(({ theme }) => ({
   ...theme.typography.subtitle2,
   color: theme.palette.text.primary,
@@ -25,12 +26,12 @@ const LinkStyle = styled(Link)(({ theme }) => ({
 // ----------------------------------------------------------------------
 
 MenuDesktop.propTypes = {
-  isHome: PropTypes.bool,
+  home: PropTypes.bool,
   isOffset: PropTypes.bool,
   navConfig: PropTypes.array,
 }
 
-export default function MenuDesktop({ isOffset, isHome, navConfig }) {
+export default function MenuDesktop({ isOffset, home, navConfig }) {
   const { pathname } = useRouter()
   const [open, setOpen] = useState(false)
 
@@ -59,7 +60,7 @@ export default function MenuDesktop({ isOffset, isHome, navConfig }) {
           onOpen={handleOpen}
           onClose={handleClose}
           isOffset={isOffset}
-          isHome={isHome}
+          home={home}
         />
       ))}
     </Stack>
@@ -100,7 +101,7 @@ function IconBullet({ type = "item" }) {
 // ----------------------------------------------------------------------
 
 MenuDesktopItem.propTypes = {
-  isHome: PropTypes.bool,
+  home: PropTypes.bool,
   isOffset: PropTypes.bool,
   isOpen: PropTypes.bool,
   onClose: PropTypes.func,
@@ -112,7 +113,7 @@ MenuDesktopItem.propTypes = {
   }),
 }
 
-function MenuDesktopItem({ item, isHome, isOpen, isOffset, onOpen, onClose }) {
+function MenuDesktopItem({ item, home, isOpen, isOffset, onOpen, onClose }) {
   const { pathname } = useRouter()
 
   const { title, path, children } = item
@@ -123,7 +124,7 @@ function MenuDesktopItem({ item, isHome, isOpen, isOffset, onOpen, onClose }) {
     <NextLink href={path} passHref>
       <LinkStyle
         sx={{
-          ...(isHome && { color: "common.white" }),
+          ...(home && { color: "common.white" }),
           ...(isOffset && { color: "text.primary" }),
           ...(isActive(path) && {
             color: "primary.main",

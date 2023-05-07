@@ -1,6 +1,5 @@
 import styles from "../styles/Upgrade.module.css";
 import TransferUSDC from "../lib/upgradeTransferUSDCawait";
-import { useState } from "react";
 
 export default function UpgradePopUp(props) {
   const selectedCatsToUpgrade = [];

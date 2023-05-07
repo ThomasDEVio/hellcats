@@ -1,4 +1,4 @@
-import { Box, Card, Stack, Typography } from "@mui/material"
+import { Box, Card, Typography } from "@mui/material"
 
 const WalletDisconnectedMessage = () => {
   return (

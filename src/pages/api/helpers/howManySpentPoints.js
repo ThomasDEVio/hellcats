@@ -1,7 +1,6 @@
 import prisma from "../../../components/prisma";
 
 export default async function howManySpentPoints(req, res) {
-  let data;
 
   //inside purchases table, for each row
   // find out how many points were spent by multiplying the amount with the price

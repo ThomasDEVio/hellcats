@@ -5,7 +5,7 @@ import PropTypes from "prop-types"
 // components
 import { HEADER } from "../../config"
 //
-import MainHeader from "./MainHeader"
+// import MainHeader from "./MainHeader"
 
 // ----------------------------------------------------------------------
 

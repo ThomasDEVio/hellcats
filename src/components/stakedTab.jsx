@@ -80,15 +80,15 @@ export default function StakedTab() {
         <div className={styles.emptyWallet}>
           <h2>This wallet does not have any nfts staked!</h2>
           <h5>
-            The staking system is reserved exclusively for members of HellCats &amp; HellHounds. You can find your HellCats &amp; Hounds on
-            <b>OnePlanet</b>
+            The staking system is reserved exclusively for members of HellCats &amp; HellHounds. <br/> You can find your HellCats &amp; Hounds on
+            <b>Magic Eden</b>
           </h5>
 
           <div>
-            <a href="https://www.oneplanetnft.io/collections/items/0x09421f533497331e1075fdca2a16e9ce3f52312b" rel="noreferrer" target="_blank">
+            <a href={process.env.NEXT_PUBLIC_BUY_HELLCATS_LINK} rel="noreferrer" target="_blank">
               BUY HELLCATS
             </a>
-            <a href="https://www.oneplanetnft.io/collections/items/0x895a23ebb9dae1abd34eaae2e11db3ee6233071a" rel="noreferrer" target="_blank">
+            <a href={process.env.NEXT_PUBLIC_BUY_HELLHOUNDS_LINK} rel="noreferrer" target="_blank">
               BUY HELLHOUNDS
             </a>
           </div>

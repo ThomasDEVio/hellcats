@@ -4,12 +4,11 @@ import { useEffect, useState } from "react";
 import NextLink from "next/link";
 import { useRouter } from "next/router";
 // @mui
-import { Box, Drawer, IconButton, List, ListItemButton, ListItemIcon, ListItemText } from "@mui/material";
+import { Box, Drawer, IconButton, List, ListItemButton, ListItemText } from "@mui/material";
 import { alpha, styled } from "@mui/material/styles";
 // config
 import { NAVBAR } from "../../config";
 // components
-import Iconify from "../../components/Iconify";
 import Logo from "../../components/Logo";
 // import ConnectButton from "@/components/ConnectButton"
 import ConnectButton from "@/components/connect_button.js";
@@ -31,7 +30,7 @@ const ListItemStyle = styled(ListItemButton)(({ theme }) => ({
 
 MenuMobile.propTypes = {
   isOffset: PropTypes.bool,
-  isHome: PropTypes.bool,
+  home: PropTypes.bool,
   navConfig: PropTypes.array,
 };
 
@@ -44,7 +43,7 @@ function Hamburger(props) {
   );
 }
 
-export default function MenuMobile({ isOffset, isHome, navConfig, setCartVisible }) {
+export default function MenuMobile({ isOffset, home, navConfig, setCartVisible }) {
   const { pathname } = useRouter();
 
   const [open, setOpen] = useState(false);
@@ -76,11 +75,11 @@ export default function MenuMobile({ isOffset, isHome, navConfig, setCartVisible
         onClick={handleDrawerOpen}
         sx={{
           ml: 1,
-          ...(isHome && { color: "common.white" }),
+          ...(home && { color: "common.white" }),
           ...(isOffset && { color: "text.primary" }),
         }}
       >
-        <Hamburger/>
+        <Hamburger home={home}/>
       </IconButton>
 
       <Drawer open={drawerOpen} onClose={handleDrawerClose} ModalProps={{ keepMounted: true }} PaperProps={{ sx: { pb: 5, width: 260 } }}>
@@ -118,7 +117,7 @@ MenuMobileItem.propTypes = {
   }),
   onOpen: PropTypes.func,
 };
-
+/* eslint-disable no-unused-vars */
 function MenuMobileItem({ item, isOpen, onOpen }) {
   const { pathname } = useRouter();
   const { title, path, icon, children } = item;

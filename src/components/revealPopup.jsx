@@ -5,7 +5,7 @@ import Image from "next/image";
 /*eslint-disable @next/next/no-img-element */
 
 export default function RevealPopup(props) {
-  const { revealData , setShowRevealPopup} = props;
+  const { revealData, setShowRevealPopup } = props;
   return (
     <div className={styles.popup}>
       <div className={styles.popupInnerTable}>
@@ -37,18 +37,20 @@ export default function RevealPopup(props) {
               </div>
               {/*<!-- /.sliderUpgradeData -->*/}
               <div className={styles.finishUpgrade}>
-              <a href={process.env.NEXT_PUBLIC_TWITTER_LINK} className={`${styles.buttonSecondary} ${styles.button} ${styles.spreadWord}`}>
-                <span
-                  style={{
-                    filter: "brightness(0) saturate(100%) invert(14%) sepia(74%) saturate(6478%) hue-rotate(347deg) brightness(77%) contrast(103%)",
-                    marginRight: "10px",
-                  }}
-                >
-                  <Image src={twitter} alt="twitter" />{" "}
-                </span>
-                Spread the word
-              </a>
-                <button onClick={()=>setShowRevealPopup(false)} className={`${styles.buttonPrimary} ${styles.button}`}>Finish Upgrade</button>
+                <a href={process.env.NEXT_PUBLIC_TWITTER_LINK} className={`${styles.buttonSecondary} ${styles.button} ${styles.spreadWord}`}>
+                  <span
+                    style={{
+                      filter: "brightness(0) saturate(100%) invert(14%) sepia(74%) saturate(6478%) hue-rotate(347deg) brightness(77%) contrast(103%)",
+                      marginRight: "10px",
+                    }}
+                  >
+                    <Image src={twitter} alt="twitter" />{" "}
+                  </span>
+                  Spread the word
+                </a>
+                <button onClick={() => setShowRevealPopup(false)} className={`${styles.buttonPrimary} ${styles.button}`}>
+                  Finish Upgrade
+                </button>
               </div>
               {/*<!-- /.finishUpgrade -->*/}
             </div>

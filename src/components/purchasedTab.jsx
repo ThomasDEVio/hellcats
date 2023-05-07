@@ -67,7 +67,7 @@ export default function MarketplaceTab() {
         filterCheckboxes={filterCheckboxes}
         setFilterCheckboxes={setFilterCheckboxes}
       />
-      <div className={styles.marketPlaceStatsbox + " statsboxContainer statsboxContainerScrollable"}>
+      <div className={styles.marketPlaceStatsbox + " statsboxContainer statsboxContainerScrollable purchasedItemsContainer"}>
         {marketplaceItemsCounter?.length > 0 ? (
           marketplaceItemsCounter.map((item, index) => {
             let final_item = item[1].item;

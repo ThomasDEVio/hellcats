@@ -13,6 +13,7 @@ import { CatsListLoop } from "../components/CatsList";
 import SelectAllButton from "../components/SelectAllButton";
 import RevealPopup from "../components/revealPopup";
 import sleep from "../lib/sleep";
+import { Notify } from "notiflix/build/notiflix-notify-aio";
 
 export default function RevealPage() {
   const WalletFromContext = useContext(WalletContext);
@@ -35,7 +36,11 @@ export default function RevealPage() {
         catsToRevealArray.push(element);
       }
     }
+    if(catsToRevealArray.length > 0){
     sendRevealCatsArrayToBackend(catsToRevealArray);
+  }else{
+    Notify.warning("Please select at least one cat to reveal!");
+  }
   }
 
   async function sendRevealCatsArrayToBackend(catsToRevealArray) {
@@ -127,7 +132,6 @@ export default function RevealPage() {
       }
       setRevealCatsArray(tempOriginalCatsArray);
     } else {
-      setRevealCatsArray([]);
       console.log("fileNamesArray is empty");
     }
   }, [fileNamesArray]);

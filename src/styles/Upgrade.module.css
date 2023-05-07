@@ -146,8 +146,8 @@
 	
 	.upgradeBlockHeader .UpgradeAreaTitle { box-shadow: 0 0 5px 1px rgba(0,0,0,0.25); border-radius: 5px; padding: 15px 8px 15px 8px; height: 100%; }
 	.upgradeBlockHeader .UpgradeAreaTitle .titleNumber { width: 27px; min-width: 27px; height: 27px; font-size: 17px; }
-	.upgradeBlockHeader .UpgradeAreaTitle .titleText .titleHeading { font-size: 9px; }
-	.upgradeBlockHeader .UpgradeAreaTitle .titleText .titleSubHeading { font-size: 9px; }
+	.upgradeBlockHeader .UpgradeAreaTitle .titleText .titleHeading { font-size: 10px; }
+	.upgradeBlockHeader .UpgradeAreaTitle .titleText .titleSubHeading { font-size: 10px; }
 	.upgradeBlockHeader .rightPart .UpgradeAreaTitle { flex-direction: row-reverse; justify-content: start; }
 	.upgradeBlockHeader .rightPart .UpgradeAreaTitle .titleNumber { margin-left: 0; }
 	.upgradeBlockHeader .rightPart .UpgradeAreaTitle .titleText { text-align: left; }

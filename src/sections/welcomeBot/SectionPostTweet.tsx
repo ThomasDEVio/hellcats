@@ -14,7 +14,8 @@ import {
   TextField,
   Typography,
 } from "@mui/material"
-import { useState } from "react"
+import {  useState } from "react"
+import { Notify } from "notiflix/build/notiflix-notify-aio";
 
 /* eslint-disable react/no-unstable-nested-components  */
 
@@ -48,6 +49,15 @@ const TwitterPostCard = ({ handleClose }: any) => {
   const { account, tweetToPost, setTweetToPost, postTweet } =
     useTwitterAccount()
   const { nft } = useSelectedNft()
+  const currentFormattedTime = new Date().toLocaleString("en-US", {
+    hour: "numeric",
+    minute: "numeric",
+  })
+  const currentFormattedDate = new Date().toLocaleString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  })
 
   const isDesktop = useResponsive("up", "md")
 
@@ -57,8 +67,15 @@ const TwitterPostCard = ({ handleClose }: any) => {
 
   const onClick = () => {
     if (handleClose) handleClose()
-
-    postTweet()
+    if(!nft) {
+      Notify.failure("Please select an NFT first")
+      return
+    }
+    if(!tweetToPost) {
+      Notify.failure("Please write a tweet first")
+      return
+    }
+    postTweet(nft)
   }
 
   const ActionButton = () => (
@@ -105,7 +122,7 @@ const TwitterPostCard = ({ handleClose }: any) => {
         <Stack sx={{ mt: 2 }} direction="row" alignItems="center">
           <Avatar
             sx={{ width: 50, height: 50, mr: 2 }}
-            src={account?.avatarUrl}
+            src={account?.profile_image_url}
           />
           <Stack>
             <Typography variant="subtitle1">
@@ -125,10 +142,12 @@ const TwitterPostCard = ({ handleClose }: any) => {
           }}
           fullWidth
           multiline
-          rows={4}
-          placeholder="Please write the tweet here and win a reward..."
+          rows={2}
+          // placeholder="Please write the tweet here and win a reward..."
           onChange={onTweetChange}
           value={tweetToPost}
+          defaultValue={tweetToPost}
+          spellCheck={false}
         />
 
         <Box
@@ -144,7 +163,7 @@ const TwitterPostCard = ({ handleClose }: any) => {
         />
 
         <Typography variant="body2" sx={{ mt: 1, color: "text.secondary" }}>
-          12:33 | Dec 14, 2022
+          {currentFormattedTime + " | " + currentFormattedDate}
         </Typography>
 
         {!isDesktop && <ActionButton />}
@@ -167,6 +186,10 @@ const TwitterPostCardMobile = () => {
     setTweetToPost(e.target.value)
   }
 
+  function tryOpenModal() {
+    if (tweetToPost) setModalOpen(true)
+  }
+
   return (
     <>
       <Card sx={{ mt: 2 }}>
@@ -174,14 +197,15 @@ const TwitterPostCardMobile = () => {
           fullWidth
           multiline
           rows={14}
-          placeholder="Please write the tweet here and win a reward..."
+          // placeholder="Please write the tweet here and win a reward..."
           onChange={onTweetChange}
           value={tweetToPost}
+          defaultValue={tweetToPost}
         />
       </Card>
 
       <Button
-        onClick={() => setModalOpen(true)}
+        onClick={tryOpenModal}
         variant="contained"
         color="info"
         size="large"

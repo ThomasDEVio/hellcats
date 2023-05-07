@@ -1,7 +1,6 @@
 import HomeSectionHeader from "@/components/HomeSectionHeader";
 import Iconify from "@/components/Iconify";
 import NftImage from "@/components/NftImage";
-import { HEADER } from "@/config";
 import useResponsive from "@/hooks/useResponsive";
 import useSelectedNft from "@/hooks/useSelectedNft";
 import useTwitterAccount from "@/hooks/useTwitterAccount";
@@ -9,6 +8,7 @@ import { NftData } from "@/types/nft";
 import { Box, Button, Card, Grid, Typography } from "@mui/material";
 import { useEffect, useState, useContext } from "react";
 import { WalletContext } from "@/components/walletContext";
+import {EmptyWallet} from "@/components/walletTab";
 
 function SelectNftSection() {
   const { nft, selectNft } = useSelectedNft();
@@ -66,62 +66,49 @@ function SelectNftSection() {
   const onNextClick = () => {
     var element = document.getElementById("post-tweet-section");
     if (!element) return;
-    var elementPosition = element.getBoundingClientRect().top;
-    var offsetPosition = elementPosition + window.pageYOffset - (HEADER.MOBILE_HEIGHT + 10);
-
-    window.scrollTo({
-      top: offsetPosition,
-      behavior: "smooth",
-    });
+    element?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
     <Box sx={{ mt: 6 }}>
-    <HomeSectionHeader
-      step={2}
-      title="Select the NFT you want to publish from your wallet"
-      isActive={!!account && !!nft}
-    />
+      <HomeSectionHeader step={2} title="Select the NFT you want to publish from your wallet" isActive={!!account && !!nft} />
 
-    <Card
-      sx={{
-        p: { xs: 1.5, lg: 3 },
-        mt: 3,
-      }}
-    >
-      <Grid
-        container
-        columns={{ xs: 2, md: 4 }}
-        spacing={1.5}
-        sx={{ maxHeight: 510, overflowY: "scroll" }}
+      <Card
+        sx={{
+          p: { xs: 1.5, lg: 3 },
+          mt: 3,
+        }}
       >
-        {nfts.map((nftData) => (
-          <Grid
-            item
-            xs={1}
-            md={1}
-            key={nftData.id}
-            sx={{ cursor: "pointer" }}
-            onClick={() => onNftClick(nftData.id)}
-          >
-            <NftItem nftData={nftData} selected={nft?.id == nftData.id} />
-          </Grid>
-        ))}
-      </Grid>
+        {nfts.length === 0 && (
+            <Typography
+              variant="body2"
+              sx={{
+                fontFamily: "h1",
+                fontSize: { xs: 8, md: 11 },
+                textAlign: "center",
+                width: "100%",
+                maxWidth: "100%",
+                mb: 1,
+              }}
+            >
+              <EmptyWallet text="The system is reserved exclusively for members of HellCats & HellHounds.<br/>You can find your Cats & Hounds on the links below!" />
+            </Typography>
+          )}
+        <Grid container columns={{ xs: 2, md: 4 }} spacing={1.5} sx={{ maxHeight: 510, overflowY: "auto" }}>
+          {nfts.map((nftData) => (
+            <Grid item xs={1} md={1} key={nftData.id} sx={{ cursor: "pointer" }} onClick={() => onNftClick(nftData.id)}>
+              <NftItem nftData={nftData} selected={nft?.id == nftData.id} />
+            </Grid>
+          ))}
+        </Grid>
 
-      {!isDesktop && (
-        <Button
-          onClick={onNextClick}
-          disabled={!nft}
-          variant="contained"
-          fullWidth
-          sx={{ mt: 2, color: "white !important" }}
-        >
-          Next
-        </Button>
-      )}
-    </Card>
-  </Box>
+        {!isDesktop && (
+          <Button onClick={onNextClick} disabled={!nft} variant="contained" fullWidth sx={{ mt: 2, color: "white !important" }}>
+            Next
+          </Button>
+        )}
+      </Card>
+    </Box>
   );
 }
 
@@ -143,16 +130,16 @@ const NftItem = ({ nftData, selected }: { nftData: NftData; selected?: boolean }
         variant="body2"
         sx={(theme) => ({
           fontFamily: theme.typography.h1.fontFamily,
-          fontSize: { xs: 10, md: 11 },
-          maxWidth: { xs: "100%", md: 110, lg: "100%" },
+          fontSize: { xs: 8, md: 11 },
+          maxWidth: { xs: "80%", md: 110, lg: "calc(100% - 10px)" },
           textAlign: "start",
           mb: 1,
         })}
       >
-        {`Hellcat #${nftData.id}`}
+        {`${nftData.name}`}
       </Typography>
 
-      {selected && <Iconify sx={{ position: "absolute", right: 6, top: 6 }} icon="mdi:check-circle" color="primary.main" width={18} height={18} />}
+      {selected && <Iconify sx={{ position: "absolute", right: 4, top: 4 }} icon="mdi:check-circle" color="primary.main" width={16} height={16} />}
 
       <NftImage nftData={nftData} />
     </Card>

@@ -4,7 +4,7 @@ import ToggleButtonGroup from "@mui/material/ToggleButtonGroup"
 import { Divider, styled } from "@mui/material"
 import useSwapPool from "@/hooks/useSwapPool"
 import { NftType } from "@/types/nft"
-
+Divider;
 const StyledToggleButtonGroup = styled(ToggleButtonGroup)(({ theme }) => ({
   border: "1px solid",
   borderColor: theme.palette.divider,

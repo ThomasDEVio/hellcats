@@ -54,14 +54,13 @@ export default function MainHeader(props) {
   const isOffset = useOffSetTop(HEADER.MAIN_DESKTOP_HEIGHT);
   const isDesktop = useResponsive("up", "md");
 
-  const isHome = false;
   const [cartVisible, setCartVisible] = useState(false);
 
   const { home } = props;
 
   return (
     <>
-      <AppBar sx={{ boxShadow: 0, bgcolor: "transparent" }}>
+      <AppBar sx={{ boxShadow: 0, bgcolor: "transparent", zIndex: "100" }}>
         <ToolbarStyle disableGutters className={home ? "headerOnHomepage" : ""}>
           <Container 
             maxWidth="xl"
@@ -90,7 +89,7 @@ export default function MainHeader(props) {
 
             <Box sx={{ flexGrow: 1.4 }} />
 
-            {isDesktop && <MenuDesktop isHome={isHome} navConfig={navConfig} />}
+            {isDesktop && <MenuDesktop home={home} navConfig={navConfig} />}
 
             <Box sx={{ flexGrow: 1 }} />
 
@@ -98,7 +97,7 @@ export default function MainHeader(props) {
 
             {isDesktop && <ConnectButton />}
 
-            {!isDesktop && <MenuMobile isHome={isHome} navConfig={navConfig} setCartVisible={setCartVisible}/>}
+            {!isDesktop && <MenuMobile home={home} navConfig={navConfig} setCartVisible={setCartVisible}/>}
           </Container>
         </ToolbarStyle>
 

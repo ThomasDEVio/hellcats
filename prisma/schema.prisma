@@ -70,3 +70,14 @@ model burned {
   points_burned    Int
   latest_burn_date DateTime @default(now()) @db.Timestamp(0)
 }
+
+model twitterInfo {
+  id              Int      @id @default(autoincrement())
+  twitterId       String   @unique(map: "twitterId") @db.VarChar(50)
+  twitterName     String   @db.VarChar(50)
+  twitterUsername String   @db.VarChar(50)
+  accessToken     String   @db.VarChar(100)
+  refreshToken    String   @db.VarChar(100)
+  wallet          String?  @db.VarChar(50)
+  latest_update   DateTime @default(now()) @db.DateTime(0)
+}

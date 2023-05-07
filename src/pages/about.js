@@ -69,7 +69,7 @@ const FAQ_text = {
   2: {
     question: "Where do I buy a HellCat or HellHound?",
     answer:
-      "You can purchase a <a target='__blank' href='https://www.oneplanetnft.io/collections/items/0x09421f533497331e1075fdca2a16e9ce3f52312b?sort=price_low_to_high'>HellCat</a>, or <a target='__blank' href='https://www.oneplanetnft.io/collections/items/0x895a23ebb9dae1abd34eaae2e11db3ee6233071a?sort=price_low_to_high'>HellHound</a> on OnePlanet.",
+      "You can purchase a <a target='__blank' href='"+process.env.NEXT_PUBLIC_BUY_HELLCATS_LINK+"'>HellCat</a>, or <a target='__blank' href='"+process.env.NEXT_PUBLIC_BUY_HELLHOUNDS_LINK+"'>HellHound</a> on Magic Eden.",
   },
   3: {
     question: "How do I decide which one to buy?",
@@ -184,24 +184,24 @@ export default function Home() {
 
         <HorizontalTextSlider />
         <TroubleSection setState={setState} />
-        <Team setState={setState} />
+        {/* <Team setState={setState} /> */}
         <Partners />
         <FAQ setState={setState} />
       </div>
 
       <ClientOnly>
-        {Mobile && <ImageRaw src={mobile_lower_image} alt="" className={styles.large_fullwidth_image} />}
+        {/* {Mobile && <ImageRaw src={mobile_lower_image} alt="" className={styles.large_fullwidth_image} />}
         {Desktop && (
           <div className={styles.large_fullwidth_image_container}>
             <ImageRaw src={image_desktop} alt="" className={styles.large_fullwidth_image} />
           </div>
-        )}
+        )} */}
         {Desktop && (
           <div className={styles.clubhouse_indicators}>
             <ul>
               <a href="#club" className={"cluhouse_indicator " + clubhouse_indicator_1}></a>
               <a href="#about" className={"cluhouse_indicator " + clubhouse_indicator_2}></a>
-              <a href="#team" className={"cluhouse_indicator " + clubhouse_indicator_3}></a>
+              {/* <a href="#team" className={"cluhouse_indicator " + clubhouse_indicator_3}></a> */}
               <a href="#faq" className={"cluhouse_indicator " + clubhouse_indicator_4}></a>
             </ul>
           </div>

@@ -7,6 +7,7 @@ import StakeModal from "./StakeModal";
 import { CSSTransitionGroup } from "react-transition-group";
 import { useRouter } from "next/router";
 import { Notify } from "notiflix/build/notiflix-notify-aio";
+import parse from "html-react-parser";
 
 export default function WalletTab() {
   const [showWallets, setShowWallets] = useState(false);
@@ -156,19 +157,21 @@ export default function WalletTab() {
   );
 }
 
-function EmptyWallet() {
+export function EmptyWallet(props) {
+  const {text} = props;
+  const defaultText = "The staking system is reserved exclusively for members of HellCats &amp; HellHounds. <br/> You can find your Cats &amp; Hounds on <b>Magic Eden</b>";
   return (
     <div className={styles.emptyWallet}>
       <h2>This wallet does not hold any nfts!</h2>
       <h5>
-        The staking system is reserved exclusively for members of HellCats &amp; HellHounds. You can find your Cats &amp; Hounds on <b>OnePlanet</b>
+        {parse(text || defaultText)}
       </h5>
 
       <div>
-        <a href="https://www.oneplanetnft.io/collections/items/0x09421f533497331e1075fdca2a16e9ce3f52312b" rel="noreferrer" target="_blank">
+        <a href={process.env.NEXT_PUBLIC_BUY_HELLCATS_LINK} rel="noreferrer" target="_blank">
           BUY HELLCATS
         </a>
-        <a href="https://www.oneplanetnft.io/collections/items/0x895a23ebb9dae1abd34eaae2e11db3ee6233071a" rel="noreferrer" target="_blank">
+        <a href={process.env.NEXT_PUBLIC_BUY_HELLHOUNDS_LINK} rel="noreferrer" target="_blank">
           BUY HELLHOUNDS
         </a>
       </div>

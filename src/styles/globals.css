@@ -249,7 +249,7 @@ p.defaultParagraph {
   border-color: #fff!important;
 }
 
-.headerOnHomepage img {
+.headerOnHomepage a img {
   filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(0%) hue-rotate(158deg) brightness(103%) contrast(103%);
 }
 .desktop_menu.home_menu .social_links {
@@ -1170,4 +1170,10 @@ button.defaultButton {
   cursor: pointer;
   transition: all 0.2s ease-in-out;
   margin: 10px 0;
+}
+
+
+
+.purchasedItemsContainer > div > div{
+  padding-bottom: 10px!important;
 }

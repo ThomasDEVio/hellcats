@@ -2,7 +2,7 @@ var cron = require("node-cron");
 const Moralis = require("moralis").default;
 const { PrismaClient } = require("@prisma/client");
 const prisma = new PrismaClient();
-const apiKey = "Fz97igCTqsl7bGw9BLrwy53Kd2j8V5nn0l5mu0fPyg41peZIIMfqkdNyKNV5mM70";
+const apiKey = process.env.MORALIS_API_KEY;
 const hellcats_address = "0x09421f533497331e1075fdca2a16e9ce3f52312b";
 const hellhounds_address = "0x895a23ebb9dae1abd34eaae2e11db3ee6233071a";
 const chain = "0x89";
@@ -195,7 +195,10 @@ async function getAllMetadataFromACollectionSequentially(address, start, end) {
     try {
       let full_response = await getNftMetadata(address, i);
       let data_response = full_response;
-      if (data_response?.metadata === undefined) continue;
+      if (data_response?.metadata === undefined) {
+        console.log("data response is undefined, continuing");
+        continue;
+      }
       let parsed_Metadata = JSON.parse(data_response?.metadata);
       if (logs) console.log(`${data_response.name} token_id ${i} metadata received! Internal metadata name: ${parsed_Metadata.name}`);
       refreshDatabaseInfoForNFT(address, data_response, parsed_Metadata);
@@ -315,11 +318,10 @@ async function refreshDatabaseInfoForNFT(address, data_response, parsed_Metadata
       where: {
         collection: which_collection,
         token_id: parseInt(data_response.token_id),
-        // name: parsed_Metadata.name,
-        // nft_metadata_number: parseInt(nft_metadata_number),
       },
     });
     if (findNFT.length > 0) {
+      if (logs) console.log("NFT already in database, updating...");
       updateNFTinDatabase(which_collection, data_response, parsed_Metadata);
       return;
     }
@@ -350,6 +352,7 @@ async function refreshDatabaseInfoForNFT(address, data_response, parsed_Metadata
 }
 async function updateNFTinDatabase(which_collection, data_response, parsed_Metadata) {
   let nft_metadata_number = getMetadataNumberForNftBasedOnCollection(which_collection, parsed_Metadata);
+  if (logs) console.log("updating NFT in database...");
   try {
     const nftFindMany = await prisma.nfts.findMany({
       where: {
@@ -361,6 +364,10 @@ async function updateNFTinDatabase(which_collection, data_response, parsed_Metad
 
     const nft_wallet = nft?.wallet?.toLowerCase() || "0x000000000";
     const moralisOwner = data_response.owner_of.toLowerCase();
+    if (logs) console.log("nft_wallet", nft_wallet);
+    if (logs) console.log("moralisOwner", moralisOwner);
+    if (logs) console.log("nft.name", nft.name);
+    if (logs) console.log("parsed_Metadata.name", parsed_Metadata.name);
     if (nft_wallet !== moralisOwner || nft.name !== parsed_Metadata.name) {
       if (nft_wallet !== moralisOwner) {
         let from = nft_wallet;
@@ -387,14 +394,35 @@ async function updateNFTinDatabase(which_collection, data_response, parsed_Metad
           const points_lost = nft.points_balance;
           const burnedPoints = await burnPointsForWallet(nft.wallet, points_lost, "NFT transfered", nft.collection, nft.token_id);
           if (burnedPoints) {
-            console.log(`${data_response.name} token_id ${data_response.token_id} points reset, unstaked and owner updated! Old owner: ${from} New owner: ${to}`);
-          }else{
+            console.log(
+              `${data_response.name} token_id ${data_response.token_id} points reset, unstaked and owner updated! Old owner: ${from} New owner: ${to}`
+            );
+          } else {
             console.log(`Error: Failed to burn points for transferring NFT ${nft.collection} ${nft.token_id}`);
           }
         } else {
           console.log(`Error: Failed to update NFT ${which_collection} ${token_id} from ${from} to ${to}`);
         }
+      } else {
+        console.log("Moralis owner is the same as the NFT owner, update just the name and metadata number");
+        console.log("nft owner", nft_wallet)
+        console.log("moralis owner", moralisOwner)
+        const update_nft = await prisma.nfts.updateMany({
+          where: {
+            token_id: parseInt(data_response.token_id),
+            collection: which_collection,
+          },
+          data: {
+            name: parsed_Metadata.name,
+            nft_metadata_number: parseInt(nft_metadata_number),
+          },
+        });
+        if (update_nft) {
+          console.log(`${data_response.name} token_id ${data_response.token_id} name and metadata number updated!`);
+        }
       }
+    } else {
+      if (logs) console.log("NFT already up to date, no need to update");
     }
   } catch (error) {
     console.log("error on line 169\n");
@@ -404,6 +432,7 @@ async function updateNFTinDatabase(which_collection, data_response, parsed_Metad
   }
 }
 async function getNftMetadata(address, tokenId) {
+  if (logs) console.log("getting metadata for " + tokenId + " " + address);
   await sleep(100);
   const response = await Moralis.EvmApi.nft.getNFTMetadata({
     address,
@@ -413,10 +442,14 @@ async function getNftMetadata(address, tokenId) {
   let response_to_return;
   try {
     response_to_return = response.toJSON();
+    // let urlToGetMetadataFrom = response_to_return.token_uri;
+    // let metadataResponse = await fetch(urlToGetMetadataFrom);
+    // let metadata = await metadataResponse.json();
+    // response_to_return.metadata = JSON.stringify(metadata);
     return response_to_return;
   } catch (error) {
     console.log("Error on getNFTmetadata moralis is screwing up again ", tokenId, address);
-    console.log(error);
+    // console.log(error);
     return;
   }
 }
@@ -446,11 +479,17 @@ async function checkListedNFTs() {
       if (update) {
         //find out how many points were lost after update to points_balanc
         let points_lost = nftsToUpdate[0].points_balance;
-        if(points_lost === 0) return;
-        const burnedPoints = await burnPointsForWallet(nftsToUpdate[0].wallet, points_lost, "NFT listed OnePlanet", collection, nftsToUpdate[0].token_id);
+        if (points_lost === 0) return;
+        const burnedPoints = await burnPointsForWallet(
+          nftsToUpdate[0].wallet,
+          points_lost,
+          "NFT listed",
+          collection,
+          nftsToUpdate[0].token_id
+        );
         if (burnedPoints) {
           console.log(`${collection} token_id ${token_id} points reset, unstaked!`);
-        }else{
+        } else {
           console.log(`Failed to unstake for listing NFT ${collection} ${token_id}`);
         }
       } else {
@@ -482,7 +521,7 @@ async function checkListedNFTs() {
   Object.keys(hellcats_listed_MAGIC_EDEN).forEach((key) => {
     if (hellcats_listed_MAGIC_EDEN[key].listed) {
       handleIndividualNFTlisting("hellcats", hellcats_listed_MAGIC_EDEN[key].tokenId, hellcats_listed_MAGIC_EDEN[key].listed);
-      console.log('Hellcat listed on magic eden', hellcats_listed_MAGIC_EDEN[key].tokenId)
+      if (logs) console.log("Hellcat listed on magic eden", hellcats_listed_MAGIC_EDEN[key].tokenId);
     }
   });
 
@@ -544,7 +583,8 @@ cron.schedule("30 */4 * * *", () => {
   startHellsSmallRefresh();
 });
 
-console.log("databaseCronNode.js V2023 has started! moralis has issues --add to database testing ");
+console.log("databaseCronNode.js V2023 has started! moralis pro plan  ");
 
+console.log("moralis api key", process.env.MORALIS_API_KEY);
 
-checkListedNFTs();
+startHellsRefresh();

@@ -1,3 +1,6 @@
+
+const hellcatsContractAddress = "0x09421f533497331e1075fdca2a16e9ce3f52312b";
+
 export function refreshMetadataForToken(tokenId) {
   let sitesToPOST = [
     {
@@ -17,12 +20,20 @@ export function refreshMetadataForToken(tokenId) {
 
   let sitesToGET = [
     {
-      url: "https://polygon-api.magiceden.io/v2/xc/tokens/polygon/0x09421f533497331e1075fdca2a16e9ce3f52312b/" + tokenId,
+      url: `https://polygon-api.magiceden.io/v2/xc/tokens/polygon/${hellcatsContractAddress}/${tokenId}` ,
       headers: {
         "Content-Type": "application/json",
       },
     },
-  ];
+    {
+      url: `https://deep-index.moralis.io/api/v2/nft/${hellcatsContractAddress}/${tokenId}/metadata/resync?chain=polygon&mode=sync`,
+      headers: {
+        "Content-Type": "application/json",
+        "X-API-Key": process.env.MORALIS_API_KEY,
+        "accept": "application/json",
+      },
+    }
+    ];
 
   sitesToPOST.forEach((site) => {
     callRefreshMetadataForToken(site.url, site.headers, tokenId);
@@ -34,9 +45,9 @@ export function refreshMetadataForToken(tokenId) {
 }
 
 function callRefreshMetadataForToken(url, headers, tokenId) {
-  let hellcatsContractAddress = "0x09421f533497331e1075fdca2a16e9ce3f52312b";
+
   if(!tokenId){
-    let tokenIdTemp = url.split("/").pop();
+    let tokenIdTemp = url.split("/").pop() || tokenId;
     let options = {
       method: "GET",
       headers: headers,

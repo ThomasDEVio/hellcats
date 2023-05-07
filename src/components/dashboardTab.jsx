@@ -8,7 +8,7 @@ import { useMediaQuery } from "react-responsive";
 function RecentPurchases(props) {
   const latestPurchases = props.latestPurchases;
   return (
-    <div className="statsboxContainer">
+    <div className="statsboxContainer purchasedItems">
       {latestPurchases.map((element, index) => {
         if (element?.title) {
           let userFriendlyItemName;

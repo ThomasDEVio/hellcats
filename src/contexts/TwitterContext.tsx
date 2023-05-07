@@ -1,59 +1,98 @@
-import PostSuccessfullModal from "@/sections/home/PostSuccessfullModal"
-import { createContext, useState } from "react"
-import React from "react"
+import PostSuccessfullModal from "@/sections/welcomeBot/PostSuccessfullModal";
+import { createContext, useState } from "react";
+import React from "react";
+
+/* eslint-disable no-unused-vars  */
 
 type TwitterAccount = {
-  name: string
-  username: string
-  avatarUrl: string
-}
+  id: string;
+  name: string;
+  username: string;
+  profile_image_url: string;
+  accessToken: string;
+};
 
 type TwitterAccountContextType = {
-  account: TwitterAccount | undefined
-  connectAccount: () => void
-  disconnectAccount: () => void
+  account: TwitterAccount | undefined;
+  connectAccount: (loginInfo: any) => void;
+  disconnectAccount: () => void;
 
-  tweetToPost: string | undefined
-  setTweetToPost: (tweet: string) => void
-  postTweet: () => void
-}
+  tweetToPost: string | undefined;
+  setTweetToPost: (tweet: string) => void;
+  postTweet: (nft: any) => void;
+  postedTweet: string | undefined;
+  setPostedTweet: (tweet: string) => void;
+};
 
 const TwitterAccountContext = createContext<TwitterAccountContextType>({
   account: undefined,
-  connectAccount: () => {},
+  connectAccount: (loginInfo) => {},
   disconnectAccount: () => {},
 
   tweetToPost: undefined,
   setTweetToPost: () => {},
-  postTweet: () => {},
-})
+  postTweet: (nft) => {},
+  postedTweet: undefined,
+  setPostedTweet: () => {},
+});
 
-const TwitterAccountProvider = ({
-  children,
-}: {
-  children: React.ReactNode
-}) => {
-  const [account, setAccount] = useState<TwitterAccount | undefined>()
-  const [tweetToPost, setTweetToPost] = useState<string | undefined>()
-  const [modalOpen, setModalOpen] = useState(false)
+const TwitterAccountProvider = ({ children }: { children: React.ReactNode }) => {
+  const [account, setAccount] = useState<TwitterAccount | undefined>();
+  const [tweetToPost, setTweetToPost] = useState<string | undefined>("I've joined the Troublemakers, ready to #RaiseHell @hellcatsnft");
+  const [postedTweet, setPostedTweet] = useState<string | undefined>();
+  const [modalOpen, setModalOpen] = useState(false);
 
-  const connectAccount = () => {
+  const connectAccount = (loginInfo: any) => {
     setAccount({
-      name: "John Doe",
-      username: "johndoe",
-      avatarUrl: "https://picsum.photos/100",
-    })
-  }
+      id: loginInfo.userObject.id,
+      name: loginInfo.userObject.name,
+      username: loginInfo.userObject.username,
+      profile_image_url: loginInfo.userObject.profile_image_url,
+      accessToken: loginInfo.accessToken,
+    });
+  };
 
   const disconnectAccount = () => {
-    setAccount(undefined)
-  }
+    console.log("disconnected");
+    setAccount(undefined);
+  };
 
-  const postTweet = () => {
-    console.log("Tweet posted: ", tweetToPost)
-    setTweetToPost("") // optional
-    setModalOpen(true)
-  }
+  const postTweet = async (nft: any) => {
+    const imageToUpload = nft.image;
+    //make an api request to upload the image
+    const uploadImageResponse = await fetch(`${process.env.NEXT_PUBLIC_PREFIX}/api/twitter/twitterUploadImage`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        image: imageToUpload,
+        owner: account?.id,
+      }),
+    });
+    const uploadImageResponseJson = await uploadImageResponse.json();
+    // console.log("this is the upload image response", uploadImageResponseJson);
+    const postTweetResponse = await fetch(`${process.env.NEXT_PUBLIC_PREFIX}/api/twitter/postTweet`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        tweetText: tweetToPost,
+        mediaId: uploadImageResponseJson.media,
+        accessToken: account?.accessToken,
+        account: account,
+      }),
+    });
+    const postTweetResponseJson = await postTweetResponse.json();
+    if(process.env.NODE_ENV === "development") console.log("this is the post tweet response", postTweetResponseJson);
+    if (postTweetResponseJson.errors) {
+      alert("Error posting tweet. Disconnect account & reconnect, then try again! Contact support on discord if the issue persists.");
+      return;
+    }
+    setPostedTweet(postTweetResponseJson?.data?.id);
+    setModalOpen(true);
+  };
 
   return (
     <TwitterAccountContext.Provider
@@ -65,17 +104,14 @@ const TwitterAccountProvider = ({
         tweetToPost,
         setTweetToPost,
         postTweet,
+        postedTweet,
+        setPostedTweet,
       }}
     >
       {children}
-      {modalOpen && (
-        <PostSuccessfullModal handleClose={() => setModalOpen(false)} />
-      )}
+      {modalOpen && <PostSuccessfullModal handleClose={() => setModalOpen(false)} />}
     </TwitterAccountContext.Provider>
-  )
-}
+  );
+};
 
-export {
-  TwitterAccountContext as TwitterContext,
-  TwitterAccountProvider as TwitterProvider,
-}
+export { TwitterAccountContext as TwitterContext, TwitterAccountProvider as TwitterProvider };

@@ -1,5 +1,4 @@
 import styles from "../styles/Upgrade.module.css";
-import Image from "next/image";
 
 export function CatsList(props) {
   let { originalCatsArray,setOriginalCatsArray } = props;
@@ -12,10 +11,10 @@ export function CatsList(props) {
           <h2 className={styles.emptyWallet}>THIS WALLET DOES NOT HOLD ANY CATS FOR UPGRADE</h2>
           <div className={styles.findCats}>
             <h5 className={styles.findCatsText}>
-              You can find your HellCats on <b>OnePlanet</b>
+              You can find your HellCats on <b>Magic Eden</b>
             </h5>
             <a
-              href="https://www.oneplanetnft.io/collections/items/0x09421f533497331e1075fdca2a16e9ce3f52312b?sort=price_low_to_high"
+              href={process.env.NEXT_PUBLIC_BUY_HELLCATS_LINK}
               className={styles.button + " " + styles.buttonPrimary}
               style={{display: "inline-flex", alignItems: "center", justifyContent: "center"}}
             >

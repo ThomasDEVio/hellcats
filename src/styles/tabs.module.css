@@ -203,6 +203,11 @@
   min-width: 200px;
   display: inline-block;
 }
+.emptyWallet > div{
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
 .select {
   height: 50px;
   overflow: hidden;
