@@ -74,7 +74,7 @@
 /* START content */
 .contentMain .containerInner { max-width: 1900px; margin: 0 auto; padding: 0 50px 0 50px; }
 .contentMain .titleMain { font-size: 3em; color: #C6061E; margin: 0 0 50px 0; }
-.contentMain .titleMain.custom { font-size: 35px; }
+.contentMain .titleMain.custom { font-size: 3em; }
 
 @media( max-width: 1200px ){
 	

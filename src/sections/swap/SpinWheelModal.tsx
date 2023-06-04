@@ -8,6 +8,22 @@ import "swiper/css";
 import { Swiper, SwiperSlide, useSwiperSlide } from "swiper/react";
 import { Swiper as SwiperClass } from "swiper/types";
 
+
+
+
+// FLOW //
+// 1. User clicks on "Send NFT" button
+// 2. We start a waiting spinner
+// 3. User approves the transaction
+// 4. We wait for the transaction to be confirmed
+// 5. We start the spinning wheel
+// 6. We wait for the server to receive the transaction
+// 7. Server decides the prize and sends it back to the client
+// 8. We stop the spinning wheel
+
+//perhaps ask alex to make a function for slider to slide to the index received from API and announce the winner
+
+
 const AUTO_SPIN_DURATION = 150;
 const RANDOM_PICK_MIN = 4;
 
@@ -84,7 +100,7 @@ function SpinWheelModal({ handleClose }: { handleClose: () => void }) {
                 <Typography variant="subtitle1" sx={{ mb: 2 }}>
                   Picking your prize...
                 </Typography>
-
+ 
                 <NftImage
                   nftData={{
                     id: 0,
@@ -119,7 +135,7 @@ function SpinWheelModal({ handleClose }: { handleClose: () => void }) {
                 fullWidth
                 sx={{ mt: 2, borderRadius: 30 }}
               >
-                Approve
+                Send NFT
               </Button>
             )}
 
@@ -240,6 +256,7 @@ function NftSlide({ nftData }: { nftData: NftData }) {
 function startWheelSpin(swiper: SwiperClass, onRandomPicked: OnRandomPick) {
   let duration = AUTO_SPIN_DURATION;
   let ranTimes = 0;
+  // const runForRandomTimes = 100;
   const runForRandomTimes = Math.floor(Math.random() * swiper.slides.length) + RANDOM_PICK_MIN;
 
   function start() {

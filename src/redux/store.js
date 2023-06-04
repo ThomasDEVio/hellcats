@@ -13,7 +13,7 @@ const persistedReducer = persistReducer(persistConfig, cartReducer)
 
 export const store = configureStore({
   reducer: persistedReducer,
-  devTools: process.env.NODE_ENV !== 'production',
+  devTools: process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT !== 'production',
   middleware: [thunk]
 })
 

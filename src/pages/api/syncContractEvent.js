@@ -11,24 +11,30 @@ export default async function handle(req, res) {
 
     try {
       if (body?.nftTransfers?.length > 0) {
-        let nftTransfers = body.nftTransfers[0];
-        let collection;
+        console.log("Inside syncContractEvent, " + body.nftTransfers.length + " nftTransfers");
+        //for each nft transfer call mintOrUpdateNFTbasedOnTransferFromAddress
+        for (let i = 0; i < body.nftTransfers.length; i++) {
+          console.log(body.nftTransfers[i].tokenId + " Hellcat transfer, status: " + body.confirmed);
+          let collection;
+          let nftTransfers = body.nftTransfers[i];
 
-        if (nftTransfers.contract === "0x895a23EBB9dAE1ABd34eAAE2e11DB3eE6233071A".toLowerCase()) {
-          //hellhounds
-          collection = "hellhounds";
-        } else if (nftTransfers.contract === "0x09421f533497331e1075fdca2a16E9cE3f52312B".toLowerCase()) {
-          //helcats
-          collection = "hellcats";
-        }
 
-        if (nftTransfers.from === "0x0000000000000000000000000000000000000000") {
-          mintNFT(collection, nftTransfers.to, nftTransfers.tokenId);
-          return res.status(200).json({ success: "Success" });
-        } else {
-          updateNFT(collection, nftTransfers.from, nftTransfers.to, nftTransfers.tokenId, body.confirmed);
-          return res.status(200).json({ success: "Success" });
+          if (nftTransfers.contract === "0x895a23EBB9dAE1ABd34eAAE2e11DB3eE6233071A".toLowerCase()) {
+            //hellhounds
+            collection = "hellhounds";
+          } else if (nftTransfers.contract === "0x09421f533497331e1075fdca2a16E9cE3f52312B".toLowerCase()) {
+            //helcats
+            collection = "hellcats";
+          }
+
+          if (nftTransfers.from === "0x0000000000000000000000000000000000000000") {
+            if(!body.confirmed) return res.status(200).json({ success: "Success" });
+            await mintNFT(collection, nftTransfers.to, nftTransfers.tokenId);
+          } else {
+            await updateNFT(collection, nftTransfers.from, nftTransfers.to, nftTransfers.tokenId, body.confirmed);
+          }
         }
+        return res.status(200).json({ success: "Success" });
       } else if (body?.nftApprovals?.length > 0) {
         console.log("Error on syncContractEvent, might be nothing but please check!");
         console.log(body?.nftApprovals);
@@ -122,7 +128,6 @@ async function updateNFT(collection, from, to, token_id, confirmed) {
         },
       });
       if (update_nft) {
-        
         const points_lost = nft?.points_balance;
         const burnedPoints = await burnPointsForWallet(nft.wallet, points_lost, "NFT transfered", nft.collection, nft.token_id);
         if (burnedPoints) {

@@ -1,11 +1,12 @@
 import { Stack, styled, Typography } from "@mui/material"
 import React from "react"
+import Box from "@mui/material/Box"
 
 type StepStyledProps = {
   isActive: boolean
 }
 
-const StepStyled = styled(Typography)<StepStyledProps>(
+const StepStyled = styled(Box, {shouldForwardProp: (props) => props !== "isActive"})<StepStyledProps>(
   ({ theme, isActive }) => ({
     color: isActive ? "white" : theme.palette.primary.main,
     backgroundColor: isActive ? theme.palette.primary.main : "unset",
@@ -21,6 +22,8 @@ const StepStyled = styled(Typography)<StepStyledProps>(
     fontFamily: "Arial",
   })
 )
+
+  
 
 function HomeSectionHeader({
   step,

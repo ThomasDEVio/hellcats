@@ -121,7 +121,7 @@ function MenuDesktopItem({ item, home, isOpen, isOffset, onOpen, onClose }) {
   const isActive = (path) => pathname === path
 
   return (
-    <NextLink href={path} passHref>
+    <NextLink href={path} passHref legacyBehavior>
       <LinkStyle
         sx={{
           ...(home && { color: "common.white" }),

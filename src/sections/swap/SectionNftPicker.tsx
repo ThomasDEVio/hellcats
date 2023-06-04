@@ -1,21 +1,21 @@
-import { defaultBorderRadius } from "@/config"
-import useResponsive from "@/hooks/useResponsive"
-import useSelectedNft from "@/hooks/useSelectedNft"
-import useSwapPool from "@/hooks/useSwapPool"
-import { NftData, NftType } from "@/types/nft"
-import { Box, Button, Grid, Stack, Typography } from "@mui/material"
-import { useEffect, useState, useContext } from "react"
-import SpinWheelModal from "./SpinWheelModal"
-import NftImage from "@/components/NftImage"
+import { defaultBorderRadius } from "@/config";
+import useResponsive from "@/hooks/useResponsive";
+import useSelectedNft from "@/hooks/useSelectedNft";
+import useSwapPool from "@/hooks/useSwapPool";
+import { NftData, NftType } from "@/types/nft";
+import { Box, Button, Grid, Stack, Typography } from "@mui/material";
+import { useEffect, useState, useContext } from "react";
+import SpinWheelModal from "./SpinWheelModal";
+import NftImage from "@/components/NftImage";
 import { WalletContext } from "@/components/walletContext";
-
+import { EmptyWallet } from "@/components/walletTab";
 
 function SectionNftPicker() {
-  const { nftType } = useSwapPool()
-  const { nft, selectNft } = useSelectedNft()
+  const { nftType } = useSwapPool();
+  const { nft, selectNft } = useSelectedNft();
 
-  const [modalOpen, setModalOpen] = useState(false)
-  const isDesktop = useResponsive("up", "md")
+  const [modalOpen, setModalOpen] = useState(false);
+  const isDesktop = useResponsive("up", "md");
 
   const WalletFromContext = useContext(WalletContext);
   const wallet = WalletFromContext.account || "";
@@ -23,7 +23,7 @@ function SectionNftPicker() {
 
   useEffect(() => {
     if (wallet?.length === 42) {
-      if (process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development") console.log("get nfts for welcomebot with wallet " + wallet);
+      if (process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development") console.log("get nfts for swapshop with wallet " + wallet);
       const controller = new AbortController();
       const signal = controller.signal;
       try {
@@ -61,22 +61,26 @@ function SectionNftPicker() {
     }
   }, [wallet]);
 
-
-
   useEffect(() => {
-    selectNft(undefined)
+    selectNft(undefined);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [nftType])
+  }, [nftType]);
 
   const onNftClick = (idx: number) => {
-    selectNft(nfts.find((nft) => nft.id == idx)!)
-  }
+    selectNft(nfts.find((nft) => nft.id == idx)!);
+  };
 
   const onApproveClick = () => {
-    if (!nft) return
-    setModalOpen(true)
+    if (!nft) return;
+    setModalOpen(true);
+  };
+  if (nfts.length === 0) {
+    return (
+      <Box sx={{mt:10}}>
+        <EmptyWallet text="The system is reserved exclusively for members of HellCats & HellHounds.<br/>You can find your Cats & Hounds on the links below!" />
+      </Box>
+    );
   }
-
   return (
     <Stack alignItems="center">
       <Box
@@ -87,6 +91,9 @@ function SectionNftPicker() {
           borderRadius: theme.shape.borderRadius + "px",
         })}
       >
+        {nfts.length === 0 && (
+          <EmptyWallet text="The system is reserved exclusively for members of HellCats & HellHounds.<br/>You can find your Cats & Hounds on the links below!" />
+        )}
         <Grid
           container
           columns={{ xs: 2, md: 6 }}
@@ -97,41 +104,23 @@ function SectionNftPicker() {
           }}
         >
           {nfts.map((nftData) => (
-            <Grid
-              item
-              xs={1}
-              md={1}
-              key={nftData.id}
-              sx={{ cursor: "pointer" }}
-              onClick={() => onNftClick(nftData.id)}
-            >
+            <Grid item xs={1} md={1} key={nftData.id} sx={{ cursor: "pointer" }} onClick={() => onNftClick(nftData.id)}>
               <NftItem nftData={nftData} selected={nft?.id == nftData.id} />
             </Grid>
           ))}
         </Grid>
       </Box>
 
-      <Button
-        onClick={onApproveClick}
-        variant="contained"
-        fullWidth={!isDesktop}
-        sx={{ mt: 2, px: 14, borderRadius: 30, mb: 6 }}
-      >
+      <Button onClick={onApproveClick} variant="contained" fullWidth={!isDesktop} sx={{ mt: 2, px: 14, borderRadius: 30, mb: 6 }}>
         Approve Selection
       </Button>
 
       {modalOpen && <SpinWheelModal handleClose={() => setModalOpen(false)} />}
     </Stack>
-  )
+  );
 }
 
-const NftItem = ({
-  nftData,
-  selected,
-}: {
-  nftData: NftData
-  selected?: boolean
-}) => {
+const NftItem = ({ nftData, selected }: { nftData: NftData; selected?: boolean }) => {
   return (
     <Box sx={{ position: "relative" }}>
       <Typography
@@ -166,11 +155,7 @@ const NftItem = ({
           alignItems="center"
           justifyContent="center"
         >
-          <Typography
-            fontWeight={900}
-            fontSize={{ xs: 28, md: 29 }}
-            color="white"
-          >
+          <Typography fontWeight={900} fontSize={{ xs: 28, md: 29 }} color="white">
             Selected
           </Typography>
         </Box>
@@ -178,7 +163,7 @@ const NftItem = ({
 
       <NftImage nftData={nftData} />
     </Box>
-  )
-}
+  );
+};
 
-export default SectionNftPicker
+export default SectionNftPicker;

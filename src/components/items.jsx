@@ -145,6 +145,7 @@ export function MarketplaceItem(props) {
             )}
             {(item.type == "auction" || item.type == "merch") && (
               <>
+                <h5>25% LIMITED DISCOUNT</h5>
                 <h5>
                   Price: <b>{item.price}&nbsp;$TMT </b>
                 </h5>

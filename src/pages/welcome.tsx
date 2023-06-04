@@ -81,7 +81,7 @@ export default function Home(props: any) {
     <SelectedNftProvider>
       <Page title="Welcome">
         <MainLayout>
-          <Container sx={{ mt: 3, mb: 10 }} maxWidth="xl">
+        <Container sx={{ mt: 3, mb: 10 }} maxWidth="xl">
             <Stack direction={{ xs: "column", md: "row" }} spacing={{ xs: 6, md: 5, lg: "7%" }}>
               <Box textAlign={{ xs: "center", md: "start" }}>
                 <Typography variant="h3">Welcome bot</Typography>
@@ -123,8 +123,7 @@ async function twitterLogin(context: any) {
   const verificationCode = getCookie("verificationCode", context) || "not_set";
   const wallet = getCookie("wallet", context) || "not_set";
 
-  console.log('this is wallet ',wallet)
-
+  console.log("this is wallet ", wallet);
 
   if (typeof verificationCode != "string") {
     return { error: "verificationCode not string", accessToken: "", refreshToken: "", expiresIn: "", userObject: "" };

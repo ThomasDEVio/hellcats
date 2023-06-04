@@ -2,6 +2,7 @@ import HomeSectionHeader from "@/components/HomeSectionHeader";
 import useTwitterAccount from "@/hooks/useTwitterAccount";
 import { Avatar, Box, Button, Card, Stack, Typography } from "@mui/material";
 import { getCookie, deleteCookie } from "cookies-next";
+import { useEffect } from "react";
 
 /* eslint-disable react/no-unstable-nested-components  */
 
@@ -10,16 +11,17 @@ function LoginToTwitterSection(props: any) {
   const { url } = props;
   const loginInfoFromCookie = getCookie("loginInfo");
 
-  if (typeof loginInfoFromCookie == "string" && !account) {
-    let loginInfo = JSON.parse(loginInfoFromCookie);
-    if (process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development") console.log("this is login info ", loginInfo);
-    connectAccount(loginInfo);
-  }
+  useEffect(() => {
+    if (typeof loginInfoFromCookie == "string" && !account) {
+      let loginInfo = JSON.parse(loginInfoFromCookie);
+      if (process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development") console.log("this is login info ", loginInfo);
+      connectAccount(loginInfo);
+    }
+  }, [loginInfoFromCookie, account, connectAccount]);
 
   const handleClick = () => {
-
-    if(account) {
-      deleteCookie("loginInfo")
+    if (account) {
+      deleteCookie("loginInfo");
       disconnectAccount();
       return;
     }

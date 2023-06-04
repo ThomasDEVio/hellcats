@@ -34,7 +34,7 @@ export default async function saveTwitterData({ accessToken, refreshToken, userO
           wallet,
         },
       });
-      if (process.env.NODE_ENV === "development") console.log("twitterUser", twitterUser);
+      if (process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development") console.log("twitterUser", twitterUser);
       return twitterUser;
     }
   } catch (error) {

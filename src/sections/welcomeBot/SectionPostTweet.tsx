@@ -145,7 +145,6 @@ const TwitterPostCard = ({ handleClose }: any) => {
           rows={2}
           // placeholder="Please write the tweet here and win a reward..."
           onChange={onTweetChange}
-          value={tweetToPost}
           defaultValue={tweetToPost}
           spellCheck={false}
         />
@@ -199,7 +198,6 @@ const TwitterPostCardMobile = () => {
           rows={14}
           // placeholder="Please write the tweet here and win a reward..."
           onChange={onTweetChange}
-          value={tweetToPost}
           defaultValue={tweetToPost}
         />
       </Card>

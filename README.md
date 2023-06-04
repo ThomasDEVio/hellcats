@@ -9,8 +9,23 @@ Hellcats Website is built with NextJS, based on React.
 
 - improve upgrade to 2.0, meaning send unconfirmed order right when user sends payment and wait the transaction on the server side.
 
-# bugs #
-- upon transfer nft had a longer last_change 1680782960451, 8888 for metadata number and Unrevealed Troublemaker for title, points earned reset
+- upon receiving an NFT from a user, we should check if the user has an unconfirmed order for that NFT
+-- if they don't create one & keep checking if they paid $25
+-- if they did, (and make sure the transaction is unique, as in they haven't paid just once and swap free afterwards), if everything is ok and they paid, PICK them a semi-random NFT based on their rarity, save in db as unconfirmed, send result to front-end
+
+--periodically check the database for unconfirmed orders, and if their payment & NFT transaction are both confirmed AND have paid $25, send the chosen NFT to the user and mark the order as confirmed
+
+
+--when receiving an unconfirmed payment, check if the user has an unconfirmed order, if they do, add the unconfirmed payment hash to the order, if they don't, create a new order and add the payment to it
+--if user has more then one unconfirmed order, add the payment to the oldest one
+
+--when receiving an unconfirmed nft transfer, check if the user has an unconfirmed order, if they do, add the unconfirmed nft transfer hash to the order, if they don't, create a new order and add the nft transfer to it
+--if user has more then one unconfirmed order, add the nft transfer to the oldest one
+
+--when receveiving a confirmed payment, check if the user has an unconfirmed order, if they do, confirm payment hash on the order, check if both payment and nft transfer are confirmed, if they are, send the chosen nft to the user and mark the order as confirmed, if they are not, do nothing
+-----when sending NFT to user, create log in database
+
+
 
 # future concerns
 

@@ -16,7 +16,7 @@ async function postToDiscord(tweetURL) {
       content: tweetURL,
     }),
   });
-  if (process.env.NODE_ENV === "development") console.log("discordResponse", discordResponse.status);
+  if (process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development") console.log("discordResponse", discordResponse.status);
 }
 
 export default async function handler(req, res) {
@@ -25,9 +25,9 @@ export default async function handler(req, res) {
     const client = new TwitterApi(accessToken);
     //post a tweet
     const tweetResponse = await client.v2.tweet({ text: tweetText, media: { media_ids: [mediaId] } });
-    if (process.env.NODE_ENV === "development") console.log("tweetResponse", tweetResponse);
+    if (process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development") console.log("tweetResponse", tweetResponse);
     let tweetURL = `https://twitter.com/${account?.username}/status/${tweetResponse.data.id}`;
-    if (process.env.NODE_ENV === "development") console.log("tweetURL", tweetURL);
+    if (process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development") console.log("tweetURL", tweetURL);
     postToDiscord(tweetURL);
     res.status(200).json(tweetResponse);
   } catch (error) {

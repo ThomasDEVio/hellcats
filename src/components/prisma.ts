@@ -1,8 +1,12 @@
 import { PrismaClient } from "@prisma/client";
 
-let prisma;
+let prisma: any;
+/* eslint-disable no-unused-vars  */
+declare global {
+  var prisma : PrismaClient | undefined;
+}
 
-if (process.env.NODE_ENV === "production") {
+if (process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "production") {
   prisma = new PrismaClient();
 }
 else {

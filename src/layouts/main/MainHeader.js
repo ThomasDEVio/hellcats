@@ -60,7 +60,7 @@ export default function MainHeader(props) {
 
   return (
     <>
-      <AppBar sx={{ boxShadow: 0, bgcolor: "transparent", zIndex: "100" }}>
+      <AppBar sx={{ boxShadow: 0, bgcolor: "transparent", zIndex: "70" }}>
         <ToolbarStyle disableGutters className={home ? "headerOnHomepage" : ""}>
           <Container 
             maxWidth="xl"

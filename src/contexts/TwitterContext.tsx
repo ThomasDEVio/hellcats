@@ -85,7 +85,7 @@ const TwitterAccountProvider = ({ children }: { children: React.ReactNode }) => 
       }),
     });
     const postTweetResponseJson = await postTweetResponse.json();
-    if(process.env.NODE_ENV === "development") console.log("this is the post tweet response", postTweetResponseJson);
+    if(process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development") console.log("this is the post tweet response", postTweetResponseJson);
     if (postTweetResponseJson.errors) {
       alert("Error posting tweet. Disconnect account & reconnect, then try again! Contact support on discord if the issue persists.");
       return;

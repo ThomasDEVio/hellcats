@@ -8,7 +8,7 @@ import { NftData } from "@/types/nft";
 import { Box, Button, Card, Grid, Typography } from "@mui/material";
 import { useEffect, useState, useContext } from "react";
 import { WalletContext } from "@/components/walletContext";
-import {EmptyWallet} from "@/components/walletTab";
+import { EmptyWallet } from "@/components/walletTab";
 
 function SelectNftSection() {
   const { nft, selectNft } = useSelectedNft();
@@ -47,6 +47,8 @@ function SelectNftSection() {
               }
               setNfts(tempFileNamesArray);
               if (process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development") console.log("nfts", tempFileNamesArray);
+            }else{
+              setNfts([]);
             }
           });
       } catch (error) {
@@ -80,20 +82,8 @@ function SelectNftSection() {
         }}
       >
         {nfts.length === 0 && (
-            <Typography
-              variant="body2"
-              sx={{
-                fontFamily: "h1",
-                fontSize: { xs: 8, md: 11 },
-                textAlign: "center",
-                width: "100%",
-                maxWidth: "100%",
-                mb: 1,
-              }}
-            >
-              <EmptyWallet text="The system is reserved exclusively for members of HellCats & HellHounds.<br/>You can find your Cats & Hounds on the links below!" />
-            </Typography>
-          )}
+          <EmptyWallet text="The system is reserved exclusively for members of HellCats & HellHounds.<br/>You can find your Cats & Hounds on the links below!" />
+        )}
         <Grid container columns={{ xs: 2, md: 4 }} spacing={1.5} sx={{ maxHeight: 510, overflowY: "auto" }}>
           {nfts.map((nftData) => (
             <Grid item xs={1} md={1} key={nftData.id} sx={{ cursor: "pointer" }} onClick={() => onNftClick(nftData.id)}>
@@ -133,6 +123,7 @@ const NftItem = ({ nftData, selected }: { nftData: NftData; selected?: boolean }
           fontSize: { xs: 8, md: 11 },
           maxWidth: { xs: "80%", md: 110, lg: "calc(100% - 10px)" },
           textAlign: "start",
+          minHeight: "34px",
           mb: 1,
         })}
       >

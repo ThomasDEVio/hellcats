@@ -706,7 +706,9 @@ body,
 }
 
 .stakingHeader {
+  font-size: 2rem;
   color: #c6061e;
+  margin-top: 0px;
 }
 @media screen and (max-width: 999.9px) and (min-width: 769px) {
   .stakingHeader {
