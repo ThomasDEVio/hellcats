@@ -53,7 +53,7 @@ export default async function handle(req, res) {
         const response_for_cat_reveal = await revealCat(catToReveal.token_id);
         array_to_return.push(response_for_cat_reveal);
       } else {
-        console.log("not cat found to reveal, perhaps already revealed or wrong wallet!", catToReveal.token_id);
+        console.log("2 not cat found to reveal, perhaps already revealed or wrong wallet!", catToReveal.token_id);
         console.log(nft);
       }
     }

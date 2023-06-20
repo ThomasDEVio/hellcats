@@ -54,17 +54,16 @@ function SwapShop() {
                   )}
 
                   <Typography variant="body2">
-                    Please switch to the dedicated pool to which you would like
-                    to send your HC/HH and spin the wheel
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quis quod voluptas quibusdam, voluptatum, quae.
                   </Typography>
                 </Stack>
 
-                <Stack alignItems="center" spacing={0.5}>
+                {/* <Stack alignItems="center" spacing={0.5}>
                   <Typography variant="body2">
                     switch to the dedicated pool
                   </Typography>
                   <SwapPoolToggleButton />
-                </Stack>
+                </Stack> */}
               </Stack>
 
               <SectionNftPicker />

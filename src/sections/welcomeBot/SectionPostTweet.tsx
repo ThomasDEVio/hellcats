@@ -65,7 +65,7 @@ const TwitterPostCard = ({ handleClose }: any) => {
     setTweetToPost(e.target.value)
   }
 
-  const onClick = () => {
+  const onClick = (e:any) => {
     if (handleClose) handleClose()
     if(!nft) {
       Notify.failure("Please select an NFT first")
@@ -75,6 +75,8 @@ const TwitterPostCard = ({ handleClose }: any) => {
       Notify.failure("Please write a tweet first")
       return
     }
+    //disable button
+    e.target.disabled = true
     postTweet(nft)
   }
 

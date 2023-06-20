@@ -44,7 +44,7 @@ export default async function handle(req, res) {
           const response_for_cat_upgrade = await upgradeCatToUnrevealed(catToUpgrade.token_id, hash);
           array_to_return.push(response_for_cat_upgrade);
         } else {
-          console.log("not cat found to upgrade, perhaps already upgraded or wrong wallet!", catToUpgrade.token_id);
+          console.log("1 not cat found to upgrade, perhaps already upgraded or wrong wallet!", catToUpgrade.token_id);
           console.log(nft);
         }
       }

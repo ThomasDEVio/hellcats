@@ -71,7 +71,7 @@ const TwitterAccountProvider = ({ children }: { children: React.ReactNode }) => 
       }),
     });
     const uploadImageResponseJson = await uploadImageResponse.json();
-    // console.log("this is the upload image response", uploadImageResponseJson);
+    console.log("this is the upload image response", uploadImageResponseJson);
     const postTweetResponse = await fetch(`${process.env.NEXT_PUBLIC_PREFIX}/api/twitter/postTweet`, {
       method: "POST",
       headers: {
@@ -86,7 +86,8 @@ const TwitterAccountProvider = ({ children }: { children: React.ReactNode }) => 
     });
     const postTweetResponseJson = await postTweetResponse.json();
     if(process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development") console.log("this is the post tweet response", postTweetResponseJson);
-    if (postTweetResponseJson.errors) {
+    if (postTweetResponseJson.error) {
+      console.log("error posting tweet", postTweetResponseJson.error)
       alert("Error posting tweet. Disconnect account & reconnect, then try again! Contact support on discord if the issue persists.");
       return;
     }

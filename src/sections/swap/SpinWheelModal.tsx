@@ -88,7 +88,7 @@ function SpinWheelModal({ handleClose }: { handleClose: () => void }) {
             {spinWheelState == SpinWheelState.Idle && (
               <>
                 <Typography variant="subtitle1" sx={{ mb: 2 }}>
-                  You are about to send {nft?.name} pool
+                  You are about to send {nft?.name}
                 </Typography>
 
                 <NftImage nftData={nft!} />

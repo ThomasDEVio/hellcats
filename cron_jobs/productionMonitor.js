@@ -8,10 +8,6 @@ async function checkWebsites() {
   //if the website is down, send an email & shellCommand to reload
   let websites = [
     {
-      url: "https://www.google.com",
-      name: "google",
-    },
-    {
       url: "https://hellcatsnft.com",
       name: "Hellcats_PROD",
     },
@@ -23,14 +19,20 @@ async function checkWebsites() {
       url: "https://therapets.xyz/",
       name: "therapets",
     },
+    {
+      url: "https://brixlabs.xyz/",
+      name: "brix_PRODUCTION",
+    },
   ];
   for (let i = 0; i < websites.length; i++) {
     let website = websites[i];
     let result = await checkWebsite(website.url);
     if (!result) {
-      console.log("website down " + website.name, result);
+      const currentTime = new Date().toLocaleString();
+      console.log("website down " + website.name, result, currentTime);
       //reload the server
       shellCommand("pm2 restart " + website.name);
+      console.log("reloaded " + website.name)
     }
   }
 }
@@ -63,7 +65,9 @@ async function shellCommand(command) {
 }
 
 cron.schedule("* * * * *", function () {
-  checkWebsites();
+  //wait 30 seconds before checking
+  setTimeout(() => {
+    checkWebsites();
+  }
+  , 30 * 1000);
 });
-
-checkWebsites();

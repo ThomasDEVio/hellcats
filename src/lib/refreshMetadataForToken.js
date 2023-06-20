@@ -10,12 +10,6 @@ export function refreshMetadataForToken(tokenId) {
         "PLANET-API-KEY": "zLKZdA6MQUWXfDwE",
       },
     },
-    // {
-    //   url: "https://us-east1-nfts-376023.cloudfunctions.net/upgrade-hellcat-temp",
-    //   headers: {
-    //     "Content-Type": "application/json",
-    //   },
-    // },
   ];
 
   let sitesToGET = [

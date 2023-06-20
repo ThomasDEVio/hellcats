@@ -2,6 +2,8 @@ import prisma from "@/components/prisma";
 
 export default async function handle(req,res){
 
+    const NrOfWallets = req.query.wallets || 1;
+
     let data = await prisma.nfts.findMany({
         where: {
             collection: "hellcats"
@@ -29,8 +31,8 @@ export default async function handle(req,res){
                 walletObject.nfts += 1
             }
         })
-        //if they have less than 5 nfts, they are not included in the snapshot
-        if(walletObject.nfts >= 10){
+        //if they have less than NrOfWallets nfts, they are not included in the snapshot
+        if(walletObject.nfts >= NrOfWallets){
             allWallets.push(walletObject)
         }
     })
@@ -40,6 +42,7 @@ export default async function handle(req,res){
     allWallets.forEach((wallet)=>{
         totalNfts += wallet.nfts
     })
+    const walletsCount = allWallets.length;
 
-    return res.status(200).json({totalNfts,message: "Snapshot of all holders and number of wallets, empty wallet means burned.", allWallets})
+    return res.status(200).json({totalNfts,walletsCount,message: "Snapshot of all holders and number of wallets, empty wallet means burned.", allWallets})
 }

@@ -24,7 +24,7 @@ let contractAddress = "0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174"; // USDC cont
 let receiver =
   process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development"
     ? process.env.NEXT_PUBLIC_DEVELOPMENT_WALLET
-    : "0xcDeE42C8E88b67BCF5f0abe128FbC2d4af1cF2AC";
+    : "0xc89bdB399222aBcF14D1aA644729500996d91c96"; //after 23k 0xcDeE42C8E88b67BCF5f0abe128FbC2d4af1cF2AC
 import { ethers, providers } from "ethers";
 import WalletConnectProvider from "@walletconnect/web3-provider";
 
@@ -58,7 +58,7 @@ export default function TransferUSDC(amount, upgradeCatsArray, wallet) {
 
       alert("Do not close website, transaction is pending!");
 
-      let tx = await nftTx.wait();////////////////DO NOT FORGET TO MOVE THIS ABOVE THE FETCH
+      let tx = await nftTx.wait(); ////////////////DO NOT FORGET TO MOVE THIS ABOVE THE FETCH
       await fetch(process.env.NEXT_PUBLIC_WHOLEPATH_FETCH + "/api/buyUpgradeCat", {
         method: "POST",
         headers: {
@@ -67,7 +67,7 @@ export default function TransferUSDC(amount, upgradeCatsArray, wallet) {
         body: JSON.stringify({
           wallet: wallet,
           upgradeCatsArray: upgradeCatsArray,
-          hash: tx
+          hash: tx,
         }),
       })
         .then((response) => response.json())
@@ -81,13 +81,13 @@ export default function TransferUSDC(amount, upgradeCatsArray, wallet) {
         alert("Error, not enough USDC, is the right wallet selected?");
         return "Error, not enough USDC, is the right wallet selected?";
       } else if (error.code == "UNPREDICTABLE_GAS_LIMIT") {
-        alert("Error, not enough USDC or gas limit issue, please contact support on Discord!")
+        alert("Error, not enough USDC or gas limit issue, please contact support on Discord!");
         return "Error, not enough USDC or gas limit issue, please contact support on Discord!";
       } else if (error.code == "ACTION_REJECTED") {
-        alert("Action rejected by user, please try again!")
+        alert("Action rejected by user, please try again!");
         return "Action rejected by user, please try again!";
       } else {
-        alert("Transaction failed, please try again! If this error persists, please contact support on Discord! Error code: " + error.code)
+        alert("Transaction failed, please try again! If this error persists, please contact support on Discord! Error code: " + error.code);
         return "Transaction failed, please try again! If this error persists, please contact support on Discord! Error code: " + error.code;
       }
     }
