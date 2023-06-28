@@ -114,6 +114,10 @@ async function sendNFT(swap: any) {
     },
   });
   console.log("sending nft to user", swap);
+
+
+  //make a server side function to send an NFT using a private key
+
 }
 
 async function chooseNFT(swap: any) {

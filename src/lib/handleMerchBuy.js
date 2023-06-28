@@ -69,7 +69,7 @@ export default async function handleMerchBuy(userFormData, cart, wallet) {
     });
   let result = await TransferUSDC(usdcAmount);
 
-  if (result?.status === "pending") {
+  if (result?.status === "mined") {
     // send unconfirmed order to API
     const sentPendingTransaction = await fetch(process.env.NEXT_PUBLIC_WHOLEPATH_FETCH + "/api/buyMerchItems", {
       method: "POST",

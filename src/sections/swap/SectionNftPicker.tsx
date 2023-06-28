@@ -2,7 +2,7 @@ import { defaultBorderRadius } from "@/config";
 import useResponsive from "@/hooks/useResponsive";
 import useSelectedNft from "@/hooks/useSelectedNft";
 import useSwapPool from "@/hooks/useSwapPool";
-import { NftData, NftType } from "@/types/nft";
+import { NftData } from "@/types/nft";
 import { Box, Button, Grid, Stack, Typography } from "@mui/material";
 import { useEffect, useState, useContext } from "react";
 import SpinWheelModal from "./SpinWheelModal";
@@ -22,6 +22,7 @@ function SectionNftPicker() {
   const [nfts, setNfts] = useState<Array<any>>([]);
 
   useEffect(() => {
+    setModalOpen(false);
     if (wallet?.length === 42) {
       if (process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development") console.log("get nfts for swapshop with wallet " + wallet);
       const controller = new AbortController();
@@ -46,7 +47,10 @@ function SectionNftPicker() {
                 if (status === "not_revealed") {
                   image = `${process.env.NEXT_PUBLIC_PREFIX}/nft-assets/${element.collection}/images/unrevealed_troublemaker.webp`;
                 }
-                tempFileNamesArray.push({ id, image, name, staked, status, token_id });
+                //if collection is hellcat
+                if (element.collection === "hellcats") {
+                  tempFileNamesArray.push({ id, image, name, staked, status, token_id });
+                }
               }
               setNfts(tempFileNamesArray);
             }
@@ -74,49 +78,64 @@ function SectionNftPicker() {
     if (!nft) return;
     setModalOpen(true);
   };
-  if (nfts.length === 0) {
-    return (
-      <Box sx={{mt:10}}>
-        <EmptyWallet text="The system is reserved exclusively for members of HellCats & HellHounds.<br/>You can find your Cats & Hounds on the links below!" />
-      </Box>
-    );
-  }
+
   return (
-    <Stack alignItems="center">
-      <Box
+    <>
+      <Stack
+        alignItems="center"
         sx={(theme) => ({
-          mt: 3,
-          p: { xs: 0, md: 2 },
           border: isDesktop ? `1px solid ${theme.palette.divider}` : "none",
-          borderRadius: theme.shape.borderRadius + "px",
         })}
       >
-        {nfts.length === 0 && (
-          <EmptyWallet text="The system is reserved exclusively for members of HellCats & HellHounds.<br/>You can find your Cats & Hounds on the links below!" />
-        )}
-        <Grid
-          container
-          columns={{ xs: 2, md: 6 }}
-          spacing={{ xs: 1.5, md: 2 }}
-          sx={{
-            maxHeight: { xs: "520px", md: "67vh" },
-            overflowY: "scroll",
-          }}
+        <Box
+          sx={(theme) => ({
+            mt: 4,
+            py: { xs: 0, md: 0 },
+            borderRadius: theme.shape.borderRadius + "px",
+            marginRight: "15px",
+            width: "99%",
+          })}
         >
-          {nfts.map((nftData) => (
-            <Grid item xs={1} md={1} key={nftData.id} sx={{ cursor: "pointer" }} onClick={() => onNftClick(nftData.id)}>
-              <NftItem nftData={nftData} selected={nft?.id == nftData.id} />
-            </Grid>
-          ))}
-        </Grid>
-      </Box>
+          {nfts.length === 0 && (
+            <Box marginBottom={6}>
+              <EmptyWallet text="The system is reserved exclusively for members of HellCats.<br/>You can find your Cats on the links below!" />
+            </Box>
+          )}
+          <Grid
+            container
+            columns={{ xs: 2, md: 6 }}
+            spacing={{ xs: 1.5, md: 2 }}
+            sx={{
+              maxHeight: { xs: "520px", md: "67vh" },
+              overflowY: "scroll",
+              padding: "15px",
+              paddingTop: "0px",
+            }}
+          >
+            {nfts.map((nftData) => (
+              <Grid
+                item
+                xs={1}
+                md={1}
+                key={nftData.id}
+                sx={{ cursor: "pointer", marginTop: "-15px", marginBottom: "15px" }}
+                onClick={() => onNftClick(nftData.id)}
+              >
+                <NftItem nftData={nftData} selected={nft?.id == nftData.id} />
+              </Grid>
+            ))}
+          </Grid>
+        </Box>
 
-      <Button onClick={onApproveClick} variant="contained" fullWidth={!isDesktop} sx={{ mt: 2, px: 14, borderRadius: 30, mb: 6 }}>
-        Approve Selection
-      </Button>
+        {nfts.length > 0 && (
+          <Button onClick={onApproveClick} variant="contained" fullWidth={!isDesktop} sx={{ mt: 2, px: 14, borderRadius: 30, mb: 6 }}>
+            Swap
+          </Button>
+        )}
 
-      {modalOpen && <SpinWheelModal handleClose={() => setModalOpen(false)} />}
-    </Stack>
+        {modalOpen && <SpinWheelModal handleClose={() => setModalOpen(false)} />}
+      </Stack>
+    </>
   );
 }
 

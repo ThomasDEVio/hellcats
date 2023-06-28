@@ -3,7 +3,7 @@ import Page from "../components/Page"
 import MainLayout from "../layouts/main"
 import { Stack, Typography, styled } from "@mui/material"
 import Iconify from "@/components/Iconify"
-import SwapPoolToggleButton from "@/components/SwapPoolToggleButton"
+// import SwapPoolToggleButton from "@/components/SwapPoolToggleButton"
 import useResponsive from "@/hooks/useResponsive"
 import { SwapPoolProvider } from "@/contexts/SwapPoolContext"
 import SectionNftPicker from "@/sections/swap/SectionNftPicker"
@@ -31,13 +31,13 @@ function SwapShop() {
                 spacing={{ xs: 6, md: 0 }}
                 textAlign={{ xs: "center", md: "start" }}
               >
-                <Stack>
+                <Stack marginBottom={2}>
                   {isDesktop && (
                     <Stack
                       direction="row"
                       spacing={1.5}
                       alignItems="end"
-                      sx={{ mb: 0.5 }}
+                      sx={{ mb: 0.5, }}
                     >
                       <SwapIconContainer
                         icon="cil:loop-circular"

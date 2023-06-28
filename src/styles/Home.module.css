@@ -23,6 +23,18 @@
   left: 0;
   right: 0;
 }
+
+.homepage_desktop_image:before{
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #790715;
+  opacity: 0.52;
+}
+
 .homepage_desktop_image h1 {
   text-transform: uppercase;
   color: #ffffff;

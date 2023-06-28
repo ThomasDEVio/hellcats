@@ -4,7 +4,7 @@ import { setCookie, getCookie, deleteCookie } from "cookies-next";
 let WalletFromCookie = getCookie("wallet");
 
 export const WalletContext = React.createContext({
-  account: undefined,
+  account: "",
   setAccount: () => {},
 });
 
@@ -14,7 +14,7 @@ export const WalletContextProvider = (props) => {
   };
 
   const initState = {
-    account: undefined,
+    account: "",
     setAccount: setAccount,
   };
 

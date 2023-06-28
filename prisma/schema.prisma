@@ -81,3 +81,16 @@ model twitterInfo {
   wallet          String?  @db.VarChar(50)
   latest_update   DateTime @default(now()) @db.DateTime(0)
 }
+
+model swaps {
+  id                Int      @id @default(autoincrement())
+  wallet            String   @db.VarChar(50)
+  paymentHash       String?  @unique(map: "paymentHash") @db.VarChar(70)
+  nftTransferHash   String?  @unique(map: "nftTransferHash") @db.VarChar(70)
+  nftReceived       Int?     @db.SmallInt
+  chosenNFT         Int?     @db.SmallInt
+  paymentStatus     Boolean?
+  nftReceivedStatus Boolean?
+  swapFinished      Boolean  @default(false)
+  created           DateTime @default(now()) @db.DateTime(0)
+}

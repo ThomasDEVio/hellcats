@@ -8,23 +8,24 @@ import { Provider } from "react-redux";
 import { store } from "../redux/store";
 import { WalletContextProvider } from "../components/walletContext";
 import ThemeProvider from "../theme";
-// import { EthereumClient, modalConnectors, walletConnectProvider } from "@web3modal/ethereum";
-// import { configureChains, createClient, WagmiConfig } from "wagmi";
-// import { polygon } from "wagmi/chains";
 import { useRouter } from "next/router";
+import { EthereumClient, w3mConnectors, w3mProvider } from "@web3modal/ethereum";
+import { Web3Modal } from "@web3modal/react";
+import { configureChains, createConfig, WagmiConfig } from "wagmi";
+import { arbitrum, mainnet, polygon } from "wagmi/chains";
+
 const Menu = dynamic(() => import("@/layouts/main/MainHeader"), { ssr: false });
 
-// export const projectId = process.env.NEXT_PUBLIC_PROJECT_ID;
-// // 2. Configure wagmi client
-// const chains = [polygon];
-// const { provider } = configureChains(chains, [walletConnectProvider({ projectId })]);
-// export const wagmiClient = createClient({
-//   autoConnect: true,
-//   connectors: modalConnectors({ appName: "web3Modal", chains }),
-//   provider,
-// });
-// // 3. Configure modal ethereum client
-// export const ethereumClient = new EthereumClient(wagmiClient, chains);
+export const projectId = process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID;
+const chains = [arbitrum, mainnet, polygon];
+
+const { publicClient } = configureChains(chains, [w3mProvider({ projectId })]);
+const wagmiConfig = createConfig({
+  autoConnect: true,
+  connectors: w3mConnectors({ projectId, chains }),
+  publicClient,
+});
+const ethereumClient = new EthereumClient(wagmiConfig, chains);
 
 function MyApp({ Component, pageProps }) {
   const router = useRouter();
@@ -47,17 +48,17 @@ function MyApp({ Component, pageProps }) {
       <Script strategy="lazyOnload" src="https://plausible.thomasdev.io/js/plausible.js" />
 
       <Provider store={store}>
-        {/* <WagmiConfig client={wagmiClient}> */}
-        <WalletContextProvider>
-          <ThemeProvider>
-            <ClientOnly>{router.pathname === "/" ? <Menu home={true} /> : <Menu />}</ClientOnly>
-            <div>
-              <Component {...pageProps} />
-            </div>
-          </ThemeProvider>
-        </WalletContextProvider>
-
-        {/* </WagmiConfig> */}
+        <WagmiConfig config={wagmiConfig}>
+          <WalletContextProvider>
+            <ThemeProvider>
+              <ClientOnly>{router.pathname === "/" ? <Menu home={true} /> : <Menu />}</ClientOnly>
+              <div>
+                <Component {...pageProps} />
+              </div>
+            </ThemeProvider>
+          </WalletContextProvider>
+        </WagmiConfig>
+        <Web3Modal projectId={projectId} ethereumClient={ethereumClient} />
       </Provider>
     </>
   );

@@ -26,7 +26,7 @@ let receiver =
     ? process.env.NEXT_PUBLIC_DEVELOPMENT_WALLET
     : "0xc89bdB399222aBcF14D1aA644729500996d91c96"; //after 23k 0xcDeE42C8E88b67BCF5f0abe128FbC2d4af1cF2AC
 import { ethers, providers } from "ethers";
-import WalletConnectProvider from "@walletconnect/web3-provider";
+import WalletConnectProvider from "@walletconnect/ethereum-provider";
 
 export default function TransferUSDC(amount, upgradeCatsArray, wallet) {
   async function universalTransfer(amountReadOnly) {

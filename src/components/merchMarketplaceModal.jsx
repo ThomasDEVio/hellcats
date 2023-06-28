@@ -1,5 +1,5 @@
 import Image from "next/legacy/image";
-import { useEffect, useState } from "react";
+// import { useEffect, useState } from "react";
 import styles from "../styles/items.module.css";
 import closeImg from "../../public/images/close.svg";
 import { ProductSlider } from "./productSlider";
@@ -15,7 +15,7 @@ import { useRouter } from "next/router";
 import { Notify } from 'notiflix/build/notiflix-notify-aio';
 
 export default function MerchMarketplaceModal(props) {
-  const [totalSupplyPhysicalItem, settotalSupplyPhysicalItem] = useState(0);
+  // const [totalSupplyPhysicalItem, settotalSupplyPhysicalItem] = useState(0);
   const { setShowMarketplaceModal, merchItemSize, setMerchItemSize, images_array } = props;
   const { item } = props.props;
   const Desktop = useMediaQuery({ query: "(min-width: 769px)" });
@@ -55,14 +55,14 @@ export default function MerchMarketplaceModal(props) {
     }
   }
 
-  useEffect(() => {
-    let parsed_Details = JSON.parse(item.tickets_bought);
-    let count = 0;
-    Object.keys(parsed_Details).forEach((key) => {
-      count += parsed_Details[key]?.amount;
-    });
-    settotalSupplyPhysicalItem(count);
-  }, [item]);
+  // useEffect(() => {
+  //   let parsed_Details = JSON.parse(item.tickets_bought);
+  //   let count = 0;
+  //   Object.keys(parsed_Details).forEach((key) => {
+  //     count += parsed_Details[key]?.amount;
+  //   });
+  //   settotalSupplyPhysicalItem(count);
+  // }, [item]);
 
   return (
     <div className={styles.MarketplaceModal + " " + styles.MarketplaceFiftyFifty}>

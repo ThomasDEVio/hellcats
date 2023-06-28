@@ -1,15 +1,15 @@
 import NftImage from "@/components/NftImage";
 import useResponsive from "@/hooks/useResponsive";
 import useSelectedNft from "@/hooks/useSelectedNft";
-import { NftData, NftType } from "@/types/nft";
+import { NftData } from "@/types/nft";
 import { Box, Button, DialogContent, Modal, Paper, Typography } from "@mui/material";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useContext } from "react";
 import "swiper/css";
 import { Swiper, SwiperSlide, useSwiperSlide } from "swiper/react";
 import { Swiper as SwiperClass } from "swiper/types";
-
-
-
+import TransferUSDC from "@/lib/transferUSDC";
+import TransferNFT from "@/lib/transferNFT";
+import { WalletContext } from "@/components/walletContext";
 
 // FLOW //
 // 1. User clicks on "Send NFT" button
@@ -23,10 +23,10 @@ import { Swiper as SwiperClass } from "swiper/types";
 
 //perhaps ask alex to make a function for slider to slide to the index received from API and announce the winner
 
-
 const AUTO_SPIN_DURATION = 150;
 const RANDOM_PICK_MIN = 4;
 
+/* eslint-disable no-unused-vars  */
 enum SpinWheelState {
   Idle,
   Picking,
@@ -34,31 +34,51 @@ enum SpinWheelState {
 }
 
 type OnRandomPick = (pickedIndex: number) => void;
-
-const NFTS_random: Array<NftData> = Array.from({ length: 15 }, (_, idx) => ({
-  id: idx + 1000,
-  type: NftType.HellCat,
-  name: `HellCat ${idx + 1}`,
-  token_id: "234",
-  image: `${process.env.NEXT_PUBLIC_PREFIX}/images/nft-${idx % 2 == 0 ? 0 : 1}.png`,
-}));
+/*eslint-enable no-unused-vars */
 
 function SpinWheelModal({ handleClose }: { handleClose: () => void }) {
   const { nft } = useSelectedNft();
   const [spinWheelState, setSpinWheelState] = useState(SpinWheelState.Idle);
   const [nftWon, setNftWon] = useState<NftData | null>(null);
+  const [availableNfts, setAvailableNfts] = useState<NftData[]>([]);
+  const wallet = useContext(WalletContext).account;
+
+  useEffect(() => {
+    fetch(`${process.env.NEXT_PUBLIC_WHOLEPATH_FETCH}/api/swapShop/getSwapableNfts`)
+      .then((response) => response.json())
+      .then((data) => {
+        setAvailableNfts(data);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  }, []);
 
   const isDesktop = useResponsive("up", "md");
 
-  const onApproveClick = () => {
-    setSpinWheelState(SpinWheelState.Picking);
+  const onApproveClick = async () => {
+    if (!nft) return;
+    const usdcTransfer = (await TransferUSDC(30, process.env.NEXT_PUBLIC_SWAP_WALLET_PUBLIC_KEY)) as any;
+    if (usdcTransfer.status == "mined") {
+      console.log("usdcTransfer", usdcTransfer);
+      const nftTransfer = await TransferNFT({
+        tokenId: parseInt(nft.token_id),
+        from: wallet,
+        to: process.env.NEXT_PUBLIC_SWAP_WALLET_PUBLIC_KEY || "0x0d03D54F99518d22620c298f5688Db7bc48d45B0",
+      });
+      console.log("nftTransfer", nftTransfer);
+      if (nftTransfer.status == "mined") {
+        //ask the backend constatly which is the chosen NFT
+        setSpinWheelState(SpinWheelState.Picking);
+      } else console.log("nftTransfer", nftTransfer);
+    }
   };
 
   const onRandomPicked: OnRandomPick = (pickedIndex: number) => {
     console.log("pickedIndex", pickedIndex);
     setTimeout(() => {
       setSpinWheelState(SpinWheelState.Picked);
-      setNftWon(NFTS_random[pickedIndex]);
+      setNftWon(availableNfts[pickedIndex]);
     }, 1200);
   };
 
@@ -100,11 +120,10 @@ function SpinWheelModal({ handleClose }: { handleClose: () => void }) {
                 <Typography variant="subtitle1" sx={{ mb: 2 }}>
                   Picking your prize...
                 </Typography>
- 
+
                 <NftImage
                   nftData={{
                     id: 0,
-                    type: nft!.type,
                     name: "Mystery",
                     token_id: "0",
                     image: `${process.env.NEXT_PUBLIC_PREFIX}/images/mystery.png`,
@@ -116,7 +135,7 @@ function SpinWheelModal({ handleClose }: { handleClose: () => void }) {
             {spinWheelState == SpinWheelState.Picked && (
               <>
                 <Typography variant="subtitle1" sx={{ mb: 2 }}>
-                  You won {nftWon!.type == NftType.HellCat ? "HC" : "HH"} #{nftWon!.id}
+                  You won {nftWon!.name}
                 </Typography>
 
                 <NftImage nftData={nftWon!} />
@@ -124,7 +143,7 @@ function SpinWheelModal({ handleClose }: { handleClose: () => void }) {
             )}
 
             {!isDesktop && (spinWheelState == SpinWheelState.Picking || spinWheelState == SpinWheelState.Picked) && (
-              <PickerMobile onRandomPicked={onRandomPicked} />
+              <PickerMobile onRandomPicked={onRandomPicked} availableNfts={availableNfts} />
             )}
 
             {(spinWheelState == SpinWheelState.Idle || spinWheelState == SpinWheelState.Picking) && (
@@ -148,14 +167,14 @@ function SpinWheelModal({ handleClose }: { handleClose: () => void }) {
         </Paper>
 
         {isDesktop && (spinWheelState == SpinWheelState.Picking || spinWheelState == SpinWheelState.Picked) && (
-          <PickerDesktop onRandomPicked={onRandomPicked} />
+          <PickerDesktop onRandomPicked={onRandomPicked} availableNfts={availableNfts} />
         )}
       </Box>
     </Modal>
   );
 }
 
-function PickerDesktop({ onRandomPicked }: { onRandomPicked: OnRandomPick }) {
+function PickerDesktop({ onRandomPicked, availableNfts }: { onRandomPicked: OnRandomPick; availableNfts: NftData[] }) {
   return (
     <Paper
       sx={{
@@ -166,21 +185,21 @@ function PickerDesktop({ onRandomPicked }: { onRandomPicked: OnRandomPick }) {
       }}
     >
       <DialogContent>
-        <SwiperWidget onRandomPicked={onRandomPicked} />
+        <SwiperWidget onRandomPicked={onRandomPicked} availableNfts={availableNfts} />
       </DialogContent>
     </Paper>
   );
 }
 
-function PickerMobile({ onRandomPicked }: { onRandomPicked: OnRandomPick }) {
+function PickerMobile({ onRandomPicked, availableNfts }: { onRandomPicked: OnRandomPick; availableNfts: NftData[] }) {
   return (
     <Box sx={{ my: 2 }}>
-      <SwiperWidget onRandomPicked={onRandomPicked} />
+      <SwiperWidget onRandomPicked={onRandomPicked} availableNfts={availableNfts} />
     </Box>
   );
 }
 
-function SwiperWidget({ onRandomPicked }: { onRandomPicked: OnRandomPick }) {
+function SwiperWidget({ onRandomPicked, availableNfts }: { onRandomPicked: OnRandomPick; availableNfts: NftData[] }) {
   const [swiper, setSwiper] = useState<SwiperClass | null>(null);
 
   useEffect(() => {
@@ -218,7 +237,7 @@ function SwiperWidget({ onRandomPicked }: { onRandomPicked: OnRandomPick }) {
         },
       }}
     >
-      {NFTS_random.map((nftData) => (
+      {availableNfts.map((nftData) => (
         <SwiperSlide key={nftData.id}>
           <NftSlide nftData={nftData} />
         </SwiperSlide>

@@ -21,11 +21,10 @@ let contractABI = [
   },
 ];
 let contractAddress = "0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174"; // USDC contract
-let receiver = process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development" ? process.env.NEXT_PUBLIC_DEVELOPMENT_WALLET : process.env.NEXT_PUBLIC_PRODUCTION_WALLET;
 import { ethers, providers } from "ethers";
-import WalletConnectProvider from "@walletconnect/web3-provider";
+import WalletConnectProvider from "@walletconnect/ethereum-provider";
 
-export default function TransferUSDC(amount) {
+export default function TransferUSDC(amount, receiver = process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development" ? process.env.NEXT_PUBLIC_DEVELOPMENT_WALLET : process.env.NEXT_PUBLIC_PRODUCTION_WALLET) {
   async function universalTransfer(amountReadOnly) {
     let amount = amountReadOnly * 1000000;
     if(process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development") amount = 100;
@@ -45,7 +44,8 @@ export default function TransferUSDC(amount) {
       }
       let est = await contract.estimateGas.transfer(receiver, amount);
       let nftTx = await contract.transfer(receiver, amount, { gasLimit: est });
-      return { status: "pending", nftTx: nftTx };
+      nftTx.wait();
+      return { status: "mined", nftTx: nftTx };
     } catch (error) {
       if (error.message.includes("exceeds balance")){
         return "Error, not enough USDC, is the right wallet selected?";

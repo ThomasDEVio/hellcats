@@ -6,6 +6,8 @@ import Image from "next/legacy/image";
 import closeImg from "../../public/images/close.svg";
 import { Button } from "@mui/material";
 import React from "react";
+import { useWeb3Modal } from '@web3modal/react'
+
 
 /* eslint-disable  */
 async function sleep(ms) {
@@ -16,6 +18,7 @@ export default function WalletConnect() {
   const [provider, setProvider] = useState();
   const [tempWallet, setTempWallet] = useState(undefined);
   const [showMobileSignModal, setShowMobileSignModal] = useState(false);
+  const { open, close } = useWeb3Modal()
 
   useLayoutEffect(() => {
     if (!window.ethereum) {
@@ -183,7 +186,7 @@ export default function WalletConnect() {
       metamaskConnect();
       console.log("Ethereum is defined!");
     } else {
-      walletconnect();
+      open()
       console.log("Ethereum is undefined!");
     }
   }
@@ -196,41 +199,44 @@ export default function WalletConnect() {
     wallet.setAccount("disconnected");
   }
   async function walletconnect() {
+    
     //  Create WalletConnect Provider
-    const WalletConnectProvider = (await import("@walletconnect/web3-provider")).default;
-    const provider = new WalletConnectProvider({
-      rpc: {
-        137: "https://matic-mainnet.chainstacklabs.com",
-      },
-      infuraId: "d8737054b1a0401282cb8624a060fc7f",
-      qrcodeModalOptions: {
-        mobileLinks: ["metamask"],
-      },
-    });
-    setProvider(provider);
+    // const WalletConnectProvider = (await import("@walletconnect/ethereum-provider")).default;
+    // const provider = new WalletConnectProvider({
+    //   rpc: {
+    //     137: "https://matic-mainnet.chainstacklabs.com",
+    //   },
+    //   projectId: process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID,
+    //   qrcodeModalOptions: {
+    //     mobileLinks: ["metamask"],
+    //   },
+    // });
+    // setProvider(provider);
 
-    //  Enable session (triggers QR Code modal)
-    await provider.enable();
+    // //  Enable session (triggers QR Code modal)
+    // await provider.enable();
 
-    provider.on("accountsChanged", (accounts) => {
-      setTempWallet(accounts[0].toLowerCase());
-      return;
-    });
+    // provider.on("accountsChanged", (accounts) => {
+    //   setTempWallet(accounts[0].toLowerCase());
+    //   return;
+    // });
 
-    provider.on("chainChanged", (chainId) => {
-      console.log(chainId);
-      return;
-    });
+    // provider.on("chainChanged", (chainId) => {
+    //   console.log(chainId);
+    //   return;
+    // });
 
-    provider.on("disconnect", (code, reason) => {
-      disconnectWalletCookies();
-      console.log(code, reason);
-      return;
-    });
+    // provider.on("disconnect", (code, reason) => {
+    //   disconnectWalletCookies();
+    //   console.log(code, reason);
+    //   return;
+    // });
 
-    const accounts = await provider.request({ method: "eth_accounts" });
-    setTempWallet(accounts[0].toLowerCase());
+    // const accounts = await provider.request({ method: "eth_accounts" });
+    // setTempWallet(accounts[0].toLowerCase());
   }
+
+
   async function metamaskConnect() {
     const accounts = await window.ethereum.request({
       method: "eth_requestAccounts",

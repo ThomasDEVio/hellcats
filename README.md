@@ -3,6 +3,9 @@
 Hellcats Website is built with NextJS, based on React.
 
 
+## URGENT ##
+- profile page with changing NFT version
+
 ## to do 
 - admin panel add social links and external one like rebels
 - add a paragraph in admin panel with tags like <b> <br/> to assist admins in formatting the text

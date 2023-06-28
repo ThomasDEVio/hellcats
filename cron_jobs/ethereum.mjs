@@ -344,7 +344,7 @@ async function getBalance(address) {
   return balance;
 }
 
-// const balance = await getBalance("0x0d03D54F99518d22620c298f5688Db7bc48d45B0");
+// const balance = await getBalance(process.env.NEXT_PUBLIC_SWAP_WALLET_PUBLIC_KEY);
 // console.log(balance.toString())
 
 //use ownerOf to get the owner of a token

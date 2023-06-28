@@ -47,8 +47,8 @@ import vision_three from "../../public/images/v2/vision_3.png";
 import one_planet from "../../public/images/v2/one_planet.png";
 import polygon from "../../public/images/v2/polygon.png";
 // import partner_tba from "../../public/images/v2/partner_tba.svg";
-import mobile_lower_image from "../../public/images/v2/mobile_lower_image.jpg";
-import image_desktop from "../../public/images/v2/about_desktop.jpg";
+// import mobile_lower_image from "../../public/images/v2/mobile_lower_image.jpg";
+// import image_desktop from "../../public/images/v2/about_desktop.jpg";
 
 import about_1 from "../../public/images/v2/about_page_1.png";
 import about_2 from "../../public/images/v2/about_page_2.png";
@@ -110,7 +110,7 @@ export default function Home() {
   const Desktop = useMediaQuery({ query: "(min-width: 769.9px)" });
   let clubhouse_indicator_1 = "",
     clubhouse_indicator_2 = "",
-    clubhouse_indicator_3 = "",
+    // clubhouse_indicator_3 = "",
     clubhouse_indicator_4 = "";
   const [state, setState] = useState(1);
 
@@ -119,7 +119,7 @@ export default function Home() {
   } else if (state === 2) {
     clubhouse_indicator_2 = "clubhouse_indicator";
   } else if (state === 3) {
-    clubhouse_indicator_3 = "clubhouse_indicator";
+    // clubhouse_indicator_3 = "clubhouse_indicator";
   } else if (state === 4) {
     clubhouse_indicator_4 = "clubhouse_indicator";
   }
@@ -234,130 +234,130 @@ function TroubleSection(props) {
   );
 }
 
-function Team(props) {
-  const { setState } = props;
-  const Mobile = useMediaQuery({ query: "(max-width: 768.9px)" });
-  const Desktop = useMediaQuery({ query: "(min-width: 769.9px)" });
-  return (
-    <div className={styles.team_container}>
-      <VisibilitySensor
-        onChange={(isVisible) => {
-          isVisible && setState(3);
-        }}
-      >
-        <h2 id="team" className="subtitle">
-          THE TEAM
-        </h2>
-      </VisibilitySensor>
-      <p className="defaultParagraph">
-        Initially conceptualized by Taylor and Dimitri, the core team behind HellCats, HellHounds and Troublemakers is a multinational collective
-        hailing from across the continents from Australia, North America and Asia.
-      </p>
-      <ClientOnly>
-        {Mobile && <TeamCarousel />}
-        {Desktop && (
-          <div className={styles.team_grid}>
-            <section>
-              <AllTeamMembers />
-            </section>
-          </div>
-        )}
-      </ClientOnly>
-    </div>
-  );
-}
+// function Team(props) {
+//   const { setState } = props;
+//   const Mobile = useMediaQuery({ query: "(max-width: 768.9px)" });
+//   const Desktop = useMediaQuery({ query: "(min-width: 769.9px)" });
+//   return (
+//     <div className={styles.team_container}>
+//       <VisibilitySensor
+//         onChange={(isVisible) => {
+//           isVisible && setState(3);
+//         }}
+//       >
+//         <h2 id="team" className="subtitle">
+//           THE TEAM
+//         </h2>
+//       </VisibilitySensor>
+//       <p className="defaultParagraph">
+//         Initially conceptualized by Taylor and Dimitri, the core team behind HellCats, HellHounds and Troublemakers is a multinational collective
+//         hailing from across the continents from Australia, North America and Asia.
+//       </p>
+//       <ClientOnly>
+//         {Mobile && <TeamCarousel />}
+//         {Desktop && (
+//           <div className={styles.team_grid}>
+//             <section>
+//               <AllTeamMembers />
+//             </section>
+//           </div>
+//         )}
+//       </ClientOnly>
+//     </div>
+//   );
+// }
 
-function AllTeamMembers() {
-  return (
-    <>
-      <div>
-        <TeamMember hover_src={hover_taylor} src={taylor} role="Co-Founder" name="Taylor Arnold" desc="Started HellCats as a way to make friends." />
-      </div>
-      <div>
-        <TeamMember hover_src={hover_dimitri} src={dimitri} role="Co-Founder" name="Dimitri Panotis" desc="Travels to unknown territories." />
-      </div>
-      <div>
-        <TeamMember
-          hover_src={hover_ki77y}
-          src={ki77y}
-          role="Technical Developer"
-          name="Ki77y"
-          desc="A wizard who will insult you with Discord Bots."
-        />
-      </div>
-      {/* <div><TeamMember hover_src={hover_crotty} src={crotty} role="Product Lead" name="Simon Crotty" desc="Transforms ideas into experiences." /></div> */}
-      <div>
-        <TeamMember
-          hover_src={hover_lucas}
-          src={lucas}
-          role="Project Manager"
-          name="Lucas Salazar"
-          desc="Likes eating his tuna on a strict schedule."
-        />
-      </div>
-      <div>
-        <TeamMember
-          hover_src={hover_simon}
-          src={simon}
-          role="Head Of Partnerships"
-          name="Simon Reeves"
-          desc="The Cat in the Hat, also likes cotton balls."
-        />
-      </div>
-      <div>
-        <TeamMember hover_src={hover_jake} src={jake} role="Art Director" name="Jake Mackessy" desc="Used up eight of his nine lives..." />
-      </div>
-      <div>
-        <TeamMember
-          hover_src={hover_gabriel}
-          src={gabriel}
-          role="Marketing Manager"
-          name="Gabriel Foo"
-          desc="Knower of things, destroyer of stuff."
-        />
-      </div>
-      <div>
-        <TeamMember
-          hover_src={hover_thomas}
-          src={thomas}
-          role="Full Stack Developer"
-          name="ThomasDEV"
-          desc="Software wizard &amp; engineer, loves cats, cars and life!"
-        />
-      </div>
-      <div>
-        <TeamMember
-          hover_src={hover_chem}
-          src={chem}
-          role="Community Manager"
-          name="Giannis Martakos"
-          desc="Can make a meme out of anything, while talking non stop."
-        />
-      </div>
-      <div>
-        <TeamMember hover_src={hover_viv} src={viv} role="Creative Writer" name="Viv Medeiros" desc="Expert at Zoning Out." />
-      </div>
-      <div>
-        <TeamMember
-          hover_src={hover_pinkas}
-          src={pinkas}
-          role="UX/UI Designer"
-          name="CryptoPinkas"
-          desc="Likes milk, catnip, and delivering exceptional user experiences."
-        />
-      </div>
-      <div>
-        <TeamMember
-          hover_src={hover_alice}
-          src={alice}
-          role="Merchandise &amp; Design"
-          name="Alice Crotty"
-          desc="Bridges the brand into wearables and accessories."
-        />
-      </div>
-    </>
-  );
-}
+// function AllTeamMembers() {
+//   return (
+//     <>
+//       <div>
+//         <TeamMember hover_src={hover_taylor} src={taylor} role="Co-Founder" name="Taylor Arnold" desc="Started HellCats as a way to make friends." />
+//       </div>
+//       <div>
+//         <TeamMember hover_src={hover_dimitri} src={dimitri} role="Co-Founder" name="Dimitri Panotis" desc="Travels to unknown territories." />
+//       </div>
+//       <div>
+//         <TeamMember
+//           hover_src={hover_ki77y}
+//           src={ki77y}
+//           role="Technical Developer"
+//           name="Ki77y"
+//           desc="A wizard who will insult you with Discord Bots."
+//         />
+//       </div>
+//       {/* <div><TeamMember hover_src={hover_crotty} src={crotty} role="Product Lead" name="Simon Crotty" desc="Transforms ideas into experiences." /></div> */}
+//       <div>
+//         <TeamMember
+//           hover_src={hover_lucas}
+//           src={lucas}
+//           role="Project Manager"
+//           name="Lucas Salazar"
+//           desc="Likes eating his tuna on a strict schedule."
+//         />
+//       </div>
+//       <div>
+//         <TeamMember
+//           hover_src={hover_simon}
+//           src={simon}
+//           role="Head Of Partnerships"
+//           name="Simon Reeves"
+//           desc="The Cat in the Hat, also likes cotton balls."
+//         />
+//       </div>
+//       <div>
+//         <TeamMember hover_src={hover_jake} src={jake} role="Art Director" name="Jake Mackessy" desc="Used up eight of his nine lives..." />
+//       </div>
+//       <div>
+//         <TeamMember
+//           hover_src={hover_gabriel}
+//           src={gabriel}
+//           role="Marketing Manager"
+//           name="Gabriel Foo"
+//           desc="Knower of things, destroyer of stuff."
+//         />
+//       </div>
+//       <div>
+//         <TeamMember
+//           hover_src={hover_thomas}
+//           src={thomas}
+//           role="Full Stack Developer"
+//           name="ThomasDEV"
+//           desc="Software wizard &amp; engineer, loves cats, cars and life!"
+//         />
+//       </div>
+//       <div>
+//         <TeamMember
+//           hover_src={hover_chem}
+//           src={chem}
+//           role="Community Manager"
+//           name="Giannis Martakos"
+//           desc="Can make a meme out of anything, while talking non stop."
+//         />
+//       </div>
+//       <div>
+//         <TeamMember hover_src={hover_viv} src={viv} role="Creative Writer" name="Viv Medeiros" desc="Expert at Zoning Out." />
+//       </div>
+//       <div>
+//         <TeamMember
+//           hover_src={hover_pinkas}
+//           src={pinkas}
+//           role="UX/UI Designer"
+//           name="CryptoPinkas"
+//           desc="Likes milk, catnip, and delivering exceptional user experiences."
+//         />
+//       </div>
+//       <div>
+//         <TeamMember
+//           hover_src={hover_alice}
+//           src={alice}
+//           role="Merchandise &amp; Design"
+//           name="Alice Crotty"
+//           desc="Bridges the brand into wearables and accessories."
+//         />
+//       </div>
+//     </>
+//   );
+// }
 
 function Partners() {
   return (
