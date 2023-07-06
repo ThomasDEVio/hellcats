@@ -41,6 +41,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const chosenNft = chance.weighted(availableNftsWeightsIds, availableNftsWeightsWeights);
 
 
-  res.status(200).json({chosenNft,availableNfts,availableNftsWeights});
+  res.status(200).json(chosenNft);
 }
 
