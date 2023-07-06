@@ -4,6 +4,7 @@ Hellcats Website is built with NextJS, based on React.
 
 
 ## URGENT ##
+- fix the issue where db entires are made into the swap table when sending NFTs
 - profile page with changing NFT version
 
 ## to do 

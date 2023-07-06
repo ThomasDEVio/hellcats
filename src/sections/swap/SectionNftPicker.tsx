@@ -112,7 +112,7 @@ function SectionNftPicker() {
               columns={{ xs: 2, md: 6 }}
               spacing={{ xs: 1.5, md: 2 }}
               sx={{
-                maxHeight: { xs: "520px", md: "67vh" },
+                maxHeight: {  md: "67vh" },
                 overflowY: "scroll",
                 marginTop: "15px!important",
                 padding: "15px",

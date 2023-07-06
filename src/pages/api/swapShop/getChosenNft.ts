@@ -16,8 +16,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         chosenNFT: true,
       },
     });
+    if(chosenNft.length == 0) return res.status(400).json({ error: "no chosenNFT found yet" });
     const chosen = chosenNft[0].chosenNFT;
-    console.log("chosenNft", usdcTransferHash);
     res.status(200).json({ chosen });
   } catch (error) {
     console.log("error on getChosenNFT", error);

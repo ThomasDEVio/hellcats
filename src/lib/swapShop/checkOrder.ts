@@ -1,5 +1,4 @@
 import prisma from "@/components/prisma";
-import getAvailableTokens from "@/lib/swapShop/getAvailableTokens";
 import sendNft from "@/lib/transferNFTserver";
 
 async function sendNFT(swap: any) {
@@ -34,7 +33,7 @@ async function chooseNFT(swap: any) {
   //get all NFTs that the wallet from process.env owns using moralis
   //choose one at random, make sure it is not 'promised' to another user as in chosen but transfer not finished
 
-  const chosenNFT = await fetch(`${process.env.NEXT_PUBLIC_WHOLEPATH_FETCH}/api/swapShop/chooseNFT`).then((res) => res.json());
+  const chosenNFT = await fetch(`${process.env.NEXT_PUBLIC_WHOLEPATH_FETCH}/api/swapShop/choose`).then((res) => res.json());
   if (process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT == "development") console.log("chosenNFT", chosenNFT);
 
   await prisma.swaps.update({
@@ -42,7 +41,7 @@ async function chooseNFT(swap: any) {
       id: swap.id,
     },
     data: {
-      chosenNFT: chosenNFT,
+      chosenNFT: parseInt(chosenNFT),
     },
   });
 }

@@ -52,7 +52,7 @@ const ToolbarShadowStyle = styled("div")(({ theme }) => ({
 
 export default function MainHeader(props) {
   const isOffset = useOffSetTop(HEADER.MAIN_DESKTOP_HEIGHT);
-  const isDesktop = useResponsive("up", "md");
+  const isDesktop = useResponsive("up", 1050);
 
   const [cartVisible, setCartVisible] = useState(false);
 
