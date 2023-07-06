@@ -5,10 +5,10 @@ const menuConfig = [
     title: "Welcome",
     path: `/welcome`,
   },
-  // {
-  //   title: "Swap",
-  //   path: "/swap",
-  // },
+  {
+    title: "Swap",
+    path: "/swap",
+  },
   {
     title: "Upgrade",
     path: "/upgrade",

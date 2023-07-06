@@ -54,6 +54,7 @@ import about_1 from "../../public/images/v2/about_page_1.png";
 import about_2 from "../../public/images/v2/about_page_2.png";
 import about_3 from "../../public/images/v2/about_page_3.png";
 import about_4 from "../../public/images/v2/about_page_4.png";
+import MainLayout from "../layouts/main";
 
 let slider_interval = 5000;
 if (process.env.NEXT_PUBLIC_PREFIX == "/hellcats") {
@@ -125,7 +126,7 @@ export default function Home() {
   }
 
   return (
-    <>
+    <MainLayout>
       <div className={styles.about_page}>
         <div id="club" className={styles.about_page_top}>
           <div>
@@ -135,7 +136,7 @@ export default function Home() {
               }}
             >
               <div className={styles.page_heading + " page_heading"}>
-                <h1>THE CLUB</h1>
+                <h1 style={{marginTop:0}}>THE CLUB</h1>
               </div>
             </VisibilitySensor>
             <p className="defaultParagraph">
@@ -207,7 +208,7 @@ export default function Home() {
           </div>
         )}
       </ClientOnly>
-    </>
+    </MainLayout>
   );
 }
 function TroubleSection(props) {

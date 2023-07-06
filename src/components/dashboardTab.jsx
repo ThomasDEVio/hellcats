@@ -2,7 +2,7 @@ import { useState, useContext, useEffect } from "react";
 import styles from "../styles/tabs.module.css";
 import { Statsbox } from "./statsbox";
 import { LatestItem } from "./LatestItem";
-import { WalletContext } from "./walletContext";
+import { WalletContext } from "@/components/walletContext";
 import { useMediaQuery } from "react-responsive";
 
 function RecentPurchases(props) {

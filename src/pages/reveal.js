@@ -6,7 +6,6 @@
 // let user know everthing is okay
 import { useEffect, useState, useContext } from "react";
 import styles from "../styles/Upgrade.module.css";
-import { WalletContext } from "../components/walletContext";
 import LogoSmall from "../../public/images/upgrade/logo-small.png";
 import Image from "next/image";
 import { CatsListLoop } from "../components/CatsList";
@@ -14,6 +13,8 @@ import SelectAllButton from "../components/SelectAllButton";
 import RevealPopup from "../components/revealPopup";
 import sleep from "../lib/sleep";
 import { Notify } from "notiflix/build/notiflix-notify-aio";
+import { WalletContext } from "@/components/walletContext";
+import MainLayout from "../layouts/main";
 
 export default function RevealPage() {
   const WalletFromContext = useContext(WalletContext);
@@ -36,11 +37,11 @@ export default function RevealPage() {
         catsToRevealArray.push(element);
       }
     }
-    if(catsToRevealArray.length > 0){
-    sendRevealCatsArrayToBackend(catsToRevealArray);
-  }else{
-    Notify.warning("Please select at least one cat to reveal!");
-  }
+    if (catsToRevealArray.length > 0) {
+      sendRevealCatsArrayToBackend(catsToRevealArray);
+    } else {
+      Notify.warning("Please select at least one cat to reveal!");
+    }
   }
 
   async function sendRevealCatsArrayToBackend(catsToRevealArray) {
@@ -74,7 +75,7 @@ export default function RevealPage() {
       }
     }
     setFileNamesArray(tempFileNamesArray);
-    await sleep(2000)
+    await sleep(2000);
     setShowRevealPopup(true);
   }
 
@@ -151,9 +152,9 @@ export default function RevealPage() {
   }, [revealCatsArray]);
 
   return (
-    <>
+    <MainLayout>
       {showRevealPopup && <RevealPopup revealData={revealData} setShowRevealPopup={setShowRevealPopup} />}
-      <div className={styles.mainBlock}>
+      <div>
         <div className={styles.contentMain}>
           <div className={styles.containerInner}>
             <h1 className={`${styles.titleMain} ${styles.custom}`}>Reveal?</h1>
@@ -214,6 +215,6 @@ export default function RevealPage() {
         </div>
         {/*.contantMain */}
       </div>
-    </>
+    </MainLayout>
   );
 }

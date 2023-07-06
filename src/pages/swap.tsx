@@ -1,23 +1,23 @@
-import { Container } from "@mui/system"
-import Page from "../components/Page"
-import MainLayout from "../layouts/main"
-import { Stack, Typography, styled } from "@mui/material"
-import Iconify from "@/components/Iconify"
+import { Container } from "@mui/system";
+import Page from "../components/Page";
+import MainLayout from "../layouts/main";
+import { Stack, Typography, styled } from "@mui/material";
+import Iconify from "@/components/Iconify";
 // import SwapPoolToggleButton from "@/components/SwapPoolToggleButton"
-import useResponsive from "@/hooks/useResponsive"
-import { SwapPoolProvider } from "@/contexts/SwapPoolContext"
-import SectionNftPicker from "@/sections/swap/SectionNftPicker"
-import { SelectedNftProvider } from "@/contexts/SelectedNftContext"
+import useResponsive from "@/hooks/useResponsive";
+import { SwapPoolProvider } from "@/contexts/SwapPoolContext";
+import SectionNftPicker from "@/sections/swap/SectionNftPicker";
+import { SelectedNftProvider } from "@/contexts/SelectedNftContext";
 
 const SwapIconContainer = styled(Iconify)(({ theme }) => ({
   border: "1px solid",
   borderColor: theme.palette.text.primary,
   borderRadius: 5,
   padding: theme.spacing(0.8),
-}))
+}));
 
 function SwapShop() {
-  const isDesktop = useResponsive("up", "md")
+  const isDesktop = useResponsive("up", "md");
 
   return (
     <SwapPoolProvider>
@@ -33,29 +33,15 @@ function SwapShop() {
               >
                 <Stack marginBottom={2}>
                   {isDesktop && (
-                    <Stack
-                      direction="row"
-                      spacing={1.5}
-                      alignItems="end"
-                      sx={{ mb: 0.5, }}
-                    >
-                      <SwapIconContainer
-                        icon="cil:loop-circular"
-                        width={40}
-                        height={40}
-                        sx={{ mb: 0.7 }}
-                      />
+                    <Stack direction="row" spacing={1.5} alignItems="end" sx={{ mb: 0.5 }}>
+                      <SwapIconContainer icon="cil:loop-circular" width={40} height={40} sx={{ mb: 0.7 }} />
                       <Typography variant="h4">Swap Shop</Typography>
                     </Stack>
                   )}
 
-                  {!isDesktop && (
-                    <Typography variant="h4">Swap Shop</Typography>
-                  )}
+                  {!isDesktop && <Typography variant="h4">Swap Shop</Typography>}
 
-                  <Typography variant="body2">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quis quod voluptas quibusdam, voluptatum, quae.
-                  </Typography>
+                  <Typography variant="body2">Roll the dice, exchanging Troublemakers for a shot at the extraordinary! </Typography>
                 </Stack>
 
                 {/* <Stack alignItems="center" spacing={0.5}>
@@ -72,7 +58,7 @@ function SwapShop() {
         </Page>
       </SelectedNftProvider>
     </SwapPoolProvider>
-  )
+  );
 }
 
-export default SwapShop
+export default SwapShop;

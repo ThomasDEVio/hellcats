@@ -2,7 +2,7 @@ import { useEffect, useState, useContext } from "react";
 import { CSSTransitionGroup } from "react-transition-group"; // ES6
 import CountdownTo from "./countdown.jsx";
 import styles from "../styles/items.module.css";
-import { WalletContext } from "./walletContext";
+import { WalletContext } from "@/components/walletContext";
 import useDimensions from "react-cool-dimensions";
 import MarketplaceModals from "./marketplaceModals.jsx";
 import { Notify } from "notiflix/build/notiflix-notify-aio";

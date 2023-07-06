@@ -1,4 +1,4 @@
-import prisma from "@/components/prisma";
+// import prisma from "@/components/prisma";
 import Moralis from "moralis";
 if (!Moralis.Core.isStarted) {
   Moralis.start({ apiKey: process.env.MORALIS_API_KEY });
@@ -19,26 +19,33 @@ async function getSwapableNfts() {
     });
 
     //get all the 'promised' nfts from the db, those where swapFinished is false and chosenNFT is a number
-    const dbNfts = await prisma.swaps.findMany({
-      where: {
-        swapFinished: false,
-        chosenNFT: {
-          not: null,
-        },
-      },
-      select: {
-        chosenNFT: true,
-      },
-    });
-    const dbNftsArray = dbNfts.map((nft) => {
-      return parseInt(nft.chosenNFT);
-    });
+    // const dbNfts = await prisma.swaps.findMany({
+    //   where: {
+    //     swapFinished: false,
+    //     chosenNFT: {
+    //       not: null,
+    //     },
+    //   },
+    //   select: {
+    //     chosenNFT: true,
+    //   },
+    // });
+    // const dbNftsArray = dbNfts.map((nft) => {
+    //   return parseInt(nft.chosenNFT);
+    // });
 
     //create a const that contains the that are in the wallet but not in the db
     // the arrays are different, one contains numbers and the other strings
-    const swapableNfts = swapWalletNftsArray.filter((nft) => {
-      return !dbNftsArray.includes(parseInt(nft.id));
+    const swapableNfts = swapWalletNftsArray.filter(() => {
+      // return !dbNftsArray.includes(parseInt(nft.id));
+      return true;
     });
+    //replace the id with its index in the array, make sure it is a number
+    swapableNfts.forEach((nft) => {
+      nft.id = swapWalletNftsArray.indexOf(nft)+1;
+    });
+
+
     return swapableNfts;
   } catch (e) {
     console.error("error on getSwapableNfts", e);

@@ -1,5 +1,5 @@
 import { useState, useContext, useEffect } from "react";
-import { WalletContext } from "./walletContext";
+import { WalletContext } from "@/components/walletContext";
 import { WalletItem } from "./WalletItem";
 import styles from "../styles/tabs.module.css";
 import { useMediaQuery } from "react-responsive";

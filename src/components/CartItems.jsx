@@ -7,7 +7,7 @@ const MerchModal = dynamic(() => import("./merchModal"), { ssr: false });
 import { useState, useEffect, useContext } from "react";
 import stylesModal from "../styles/items.module.css";
 import lock from "../../public/images/lock.png";
-import { WalletContext } from "./walletContext";
+import { WalletContext } from "@/components/walletContext";
 import { Notify } from "notiflix/build/notiflix-notify-aio";
 
 export default function CartItems(props) {

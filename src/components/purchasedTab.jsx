@@ -1,6 +1,6 @@
 import { LatestItem } from "./LatestItem.jsx";
 import SearchFormStaking from "./SearchFormStaking.jsx";
-import { WalletContext } from "./walletContext";
+import { WalletContext } from "@/components/walletContext";
 import styles from "../styles/marketplace.module.css";
 import { useSearchDebounce } from "./useSearchDebounce.js";
 import { useState, useEffect, useContext } from "react";

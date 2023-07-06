@@ -4,6 +4,7 @@ import Tabs from "../components/tabs.jsx";
 // const Tabs = dynamic(() => import("../components/tabs.jsx"), { ssr: false });
 import prisma from "../components/prisma";
 import { ClientOnly } from "./_app";
+import MainLayout from "../layouts/main";
 
 function percentage(partialValue, totalValue) {
   return parseInt((100 * parseInt(partialValue)) / parseInt(totalValue));
@@ -25,8 +26,8 @@ export async function getServerSideProps() {
 
   const all_hellcats = await prisma.nfts.count({ where: { collection: "hellcats" } });
   const all_hellhounds = await prisma.nfts.count({ where: { collection: "hellhounds" } });
-  const staked_hellcats = await prisma.nfts.count({ where: { collection: "hellcats",staked: true } });
-  const staked_hellhounds = await prisma.nfts.count({ where: { collection: "hellhounds",staked: true } });
+  const staked_hellcats = await prisma.nfts.count({ where: { collection: "hellcats", staked: true } });
+  const staked_hellhounds = await prisma.nfts.count({ where: { collection: "hellhounds", staked: true } });
   const total_nfts_staked = staked_hellcats + staked_hellhounds;
   const points_result = await prisma.$queryRaw`SELECT (SELECT sum(points_balance) from nfts) as result;`;
   const total_nfts_count = await prisma.nfts.count();
@@ -52,10 +53,12 @@ export async function getServerSideProps() {
 export function Staking(props) {
   return (
     <ClientOnly>
-      <div className={styles.Staking_container + " container staking_container"}>
-        <h1 className="stakingHeader">staking &amp; rewards</h1>
-        <Tabs props={props} />
-      </div>
+      <MainLayout>
+        <div className={styles.Staking_container + " container staking_container"}>
+          <h1 className="stakingHeader">staking &amp; rewards</h1>
+          <Tabs props={props} />
+        </div>
+      </MainLayout>
     </ClientOnly>
   );
 }

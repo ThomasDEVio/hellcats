@@ -4,7 +4,6 @@ import Head from "next/head";
 // @mui
 import { Box } from "@mui/material";
 import React from "react";
-import { Web3Provider } from "@/contexts/Web3Context";
 import { TwitterProvider } from "@/contexts/TwitterContext";
 
 // ---------------
@@ -29,9 +28,7 @@ const Page = forwardRef(
         </Head>
 
         <Box ref={ref} {...other} className="versionTwo">
-          <Web3Provider>
-            <TwitterProvider>{children}</TwitterProvider>
-          </Web3Provider>
+          <TwitterProvider>{children}</TwitterProvider>
         </Box>
       </>
     );

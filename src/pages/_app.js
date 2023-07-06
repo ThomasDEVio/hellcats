@@ -9,15 +9,15 @@ import { store } from "../redux/store";
 import { WalletContextProvider } from "../components/walletContext";
 import ThemeProvider from "../theme";
 import { useRouter } from "next/router";
+const Menu = dynamic(() => import("@/layouts/main/MainHeader"), { ssr: false });
 import { EthereumClient, w3mConnectors, w3mProvider } from "@web3modal/ethereum";
 import { Web3Modal } from "@web3modal/react";
 import { configureChains, createConfig, WagmiConfig } from "wagmi";
-import { arbitrum, mainnet, polygon } from "wagmi/chains";
+import { polygon } from "wagmi/chains";
+import SignModal from "@/components/walletComponents/SignModal";
 
-const Menu = dynamic(() => import("@/layouts/main/MainHeader"), { ssr: false });
-
-export const projectId = process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID;
-const chains = [arbitrum, mainnet, polygon];
+const chains = [polygon];
+const projectId = process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID;
 
 const { publicClient } = configureChains(chains, [w3mProvider({ projectId })]);
 const wagmiConfig = createConfig({
@@ -27,8 +27,9 @@ const wagmiConfig = createConfig({
 });
 const ethereumClient = new EthereumClient(wagmiConfig, chains);
 
-function MyApp({ Component, pageProps }) {
+export default function HellCatsApp({ Component, pageProps }) {
   const router = useRouter();
+
   return (
     <>
       <Head>
@@ -47,19 +48,27 @@ function MyApp({ Component, pageProps }) {
 
       <Script strategy="lazyOnload" src="https://plausible.thomasdev.io/js/plausible.js" />
 
-      <Provider store={store}>
-        <WagmiConfig config={wagmiConfig}>
+      <Web3Modal
+        projectId={projectId}
+        ethereumClient={ethereumClient}
+        themeVariables={{
+          "--w3m-z-index": 99999,
+        }}
+      />
+
+      <WagmiConfig config={wagmiConfig}>
+        <Provider store={store}>
           <WalletContextProvider>
             <ThemeProvider>
-              <ClientOnly>{router.pathname === "/" ? <Menu home={true} /> : <Menu />}</ClientOnly>
+              <SignModal />
+              {router.pathname === "/" ? <Menu home={true} /> : <Menu />}
               <div>
                 <Component {...pageProps} />
               </div>
             </ThemeProvider>
           </WalletContextProvider>
-        </WagmiConfig>
-        <Web3Modal projectId={projectId} ethereumClient={ethereumClient} />
-      </Provider>
+        </Provider>
+      </WagmiConfig>
     </>
   );
 }
@@ -74,5 +83,3 @@ export function ClientOnly({ children }) {
   }
   return <>{children}</>;
 }
-
-export default MyApp;

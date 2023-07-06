@@ -6,12 +6,12 @@ import MainLayout from "../layouts/main";
 import { SelectedNftProvider } from "@/contexts/SelectedNftContext";
 import { TwitterApi } from "twitter-api-v2";
 import { useEffect, useState, useContext } from "react";
-import { WalletContext } from "../components/walletContext";
 import LoginToTwitterSection from "@/sections/welcomeBot/SectionLoginToTwitter";
 import PostTweetSection from "@/sections/welcomeBot/SectionPostTweet";
 import SelectNftSection from "@/sections/welcomeBot/SectionSelectNft";
 import { setCookie } from "cookies-next";
 import { twitterLogin } from "@/lib/twitterLogin";
+import { WalletContext } from "@/components/walletContext";
 
 const CLIENT_ID = process.env.TWITTER_CLIENT_ID || "";
 const CLIENT_SECRET = process.env.TWITTER_CLIENT_SECRET || "";
@@ -55,6 +55,7 @@ export default function Home(props: any) {
   const [walletAddr, setWalletAddr] = useState(false);
   const WalletFromContext = useContext(WalletContext);
   const wallet = WalletFromContext.account;
+
   const { url, error } = props;
 
   useEffect(() => {
@@ -70,9 +71,7 @@ export default function Home(props: any) {
   useEffect(() => {
     if (wallet) {
       setWalletAddr(true);
-    }
-    1;
-    if (wallet == "disconnected") {
+    } else {
       setWalletAddr(false);
     }
   }, [wallet]);
@@ -81,8 +80,13 @@ export default function Home(props: any) {
     <SelectedNftProvider>
       <Page title="Welcome">
         <MainLayout>
-        <Container sx={{ mt: 3, mb: 10 }} maxWidth="xl">
-            <Stack direction={{ xs: "column", md: "row" }} spacing={{ xs: 6, md: 5, lg: "7%" }}>
+          <Container sx={{ mt: 0, mb: 10 }} maxWidth="xl">
+            <Stack
+              direction={{ xs: "column", md: "row" }}
+              spacing={{ xs: 6, md: 5, lg: "7%" }}
+              sx={{ maxWidth: 1900, padding: "0 20px" }}
+              justifyContent={"space-between"}
+            >
               <Box textAlign={{ xs: "center", md: "start" }}>
                 <Typography variant="h3">Welcome bot</Typography>
                 <Box sx={{ ml: { xs: 0, md: 1 } }}>

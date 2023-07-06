@@ -30,7 +30,8 @@ function PostTweetSection() {
     <Box
       id="post-tweet-section"
       sx={{
-        minWidth: "35%",
+        minWidth: "40%",
+        maxWidth: { xs: "100%", md: "40%" },
         pt: { xs: 0, md: 2.5 },
       }}
     >

@@ -9,12 +9,13 @@
 
 import { useEffect, useState, useContext } from "react";
 import styles from "../styles/Upgrade.module.css";
-import { WalletContext } from "../components/walletContext";
 import { CatsList, CatsListLoop } from "../components/CatsList";
 import SelectAllButton from "../components/SelectAllButton";
 import Link from "next/link";
 import { useMediaQuery } from "react-responsive";
 import UpgradePopUp from "../components/upgradePopup";
+import { WalletContext } from "@/components/walletContext";
+import MainLayout from "../layouts/main";
 
 export default function Upgrade() {
   const WalletFromContext = useContext(WalletContext);
@@ -166,122 +167,126 @@ export default function Upgrade() {
   }
 
   return (
-    <div className={styles.mainBlock}>
-      {upgradePopUp ? <UpgradePopUp wallet={wallet} upgradeCatsArray={upgradeCatsArray} setUpgradePopUp={setUpgradePopUp} /> : null}
-      <div className={styles.contentMain}>
-        <div className={styles.containerInner}>
-          <h1 className={styles.titleMain}>Upgrade</h1>
-        </div>
-        {/* /.containerInner */}
-
-        <div className={styles.upgradeBlock}>
-          <div className={styles.upgradeBlockHeader}>
-            <div className={styles.containerInner}>
-              <div className={styles.leftPart} onClick={() => setActiveTab(1)}>
-                <div className={`${styles.UpgradeAreaTitle} ${activeTab == 1 ? `${styles.active}` : ``}`}>
-                  <span className={styles.titleNumber}>1</span>
-                  <div className={styles.titleText}>
-                    <h2 className={styles.titleHeading}>My wallet</h2>
-                    <h5 className={styles.titleSubHeading}>Select your HellCats and transfer them to upgrade section</h5>
-                  </div>
-                  {/* /.titleText */}
-                  <span className={styles.clickableAreaMobile}></span>
-                </div>
-                {/* /.UpgradeAreaTitle */}
-              </div>
-              {/* /.leftPart */}
-
-              <div className={styles.middlePart}>
-                <div className={styles.upgradeUnrevealedSwitcher}>
-                  <h3 className={styles.tab1 + " " + styles.tab + " " + styles.active}>Upgrade System</h3>
-                  <Link href="/reveal">
-                    <h3 className={styles.tab2 + " " + styles.tab}>My Unrevealed NFTS</h3>
-                  </Link>
-                </div>
-                {/* /.upgradeUnrevealedSwitcher */}
-              </div>
-              {/* /.middlePart */}
-
-              <div className={styles.rightPart} onClick={() => setActiveTab(2)}>
-                <div className={`${styles.UpgradeAreaTitle}  ${activeTab == 2 ? `${styles.active}` : `${upgradeAreaDisabled}`}`}>
-                  <div className={styles.titleText}>
-                    <div className={styles.titleHeading}>Cats To Upgrade</div>
-                    <div className={styles.titleSubHeading}>Select the HellCats you want to upgrade</div>
-                  </div>
-                  {/* /.titleText */}
-                  <span className={styles.titleNumber}>2</span>
-                  <span className={styles.clickableAreaMobile}></span>
-                </div>
-                {/* /.UpgradeAreaTitle */}
-              </div>
-              {/* /.rightPart */}
-            </div>
-            {/* /.containerInner */}
+    <MainLayout>
+      <div>
+        {upgradePopUp ? <UpgradePopUp wallet={wallet} upgradeCatsArray={upgradeCatsArray} setUpgradePopUp={setUpgradePopUp} /> : null}
+        <div className={styles.contentMain}>
+          <div className={styles.containerInner}>
+            <h1 className={styles.titleMain}>Upgrade</h1>
           </div>
-          {/* /.upgradeBlockHeader */}
+          {/* /.containerInner */}
 
-          <div className={styles.UpgradeBlockContent}>
-            <div className={styles.containerInner}>
-              <div className={styles.upgradeAreaWrapper}>
-                <div className={`${styles.walletContentPart} ${styles.ContentPart} ${activeTab == 1 ? `${styles.active}` : ``}`}>
-                  <div className={styles.contentPartHeader}>
-                    <button onClick={transferCatsToTransfer} className={styles.buttonPrimary + " " + styles.button + " " + transferButtonDisabled}>
-                      Transfer to upgrade ({selectedCatsToTransferCount})
-                    </button>
-                    <SelectAllButton count={selectedCatsToTransferCount} setCatsArray={setOriginalCatsArray} catsArray={originalCatsArray} />
+          <div className={styles.upgradeBlock}>
+            <div className={styles.upgradeBlockHeader}>
+              <div className={styles.containerInner}>
+                <div className={styles.leftPart} onClick={() => setActiveTab(1)}>
+                  <div className={`${styles.UpgradeAreaTitle} ${activeTab == 1 ? `${styles.active}` : ``}`}>
+                    <span className={styles.titleNumber}>1</span>
+                    <div className={styles.titleText}>
+                      <h2 className={styles.titleHeading}>My wallet</h2>
+                      <h5 className={styles.titleSubHeading}>Select your HellCats and transfer them to upgrade section</h5>
+                    </div>
+                    {/* /.titleText */}
+                    <span className={styles.clickableAreaMobile}></span>
                   </div>
-                  {/* /.contentPartHeader */}
-
-                  <div className={styles.contentPartBody}>
-                    {wallet?.length > 0 ? (
-                      <CatsList setOriginalCatsArray={setOriginalCatsArray} originalCatsArray={originalCatsArray} />
-                    ) : (
-                      <div className={styles.noContent}>
-                        <h2 className={styles.emptyWallet}>Wallet not connected</h2>
-                      </div>
-                    )}
-                    {/* /.catsList */}
-                  </div>
-                  {/* /.contentPartBody */}
+                  {/* /.UpgradeAreaTitle */}
                 </div>
-                {/* /.walletContentPart */}
+                {/* /.leftPart */}
 
-                <div
-                  className={`${styles.upgradeContentPart} ${styles.ContentPart} ${upgradeAreaDisabled} ${activeTab == 2 ? `${styles.active}` : ""}`}
-                >
-                  <div className={styles.contentPartHeader}>
-                    <button
-                      onClick={sendBackToWallet}
-                      className={styles.buttonSecondary + " " + styles.button1 + " " + styles.button + " " + upgradeButtonDisabled}
-                    >
-                      Send back to wallet&nbsp;({selectedCatsToUpgradeCount})
-                    </button>
-                    <button
-                      onClick={()=>setUpgradePopUp(true)}
-                      className={styles.buttonPrimary + " " + styles.button2 + " " + styles.button + " " + upgradeButtonDisabled}
-                    >
-                      Upgrade now ({selectedCatsToUpgradeCount})
-                    </button>
-                    <SelectAllButton count={selectedCatsToUpgradeCount} setCatsArray={setUpgradeCatsArray} catsArray={upgradeCatsArray} />
+                <div className={styles.middlePart}>
+                  <div className={styles.upgradeUnrevealedSwitcher}>
+                    <h3 className={styles.tab1 + " " + styles.tab + " " + styles.active}>Upgrade System</h3>
+                    <Link href="/reveal">
+                      <h3 className={styles.tab2 + " " + styles.tab}>My Unrevealed NFTS</h3>
+                    </Link>
                   </div>
-                  {/* /.contentPartHeader */}
-
-                  <div className={styles.contentPartBody}>
-                    {upgradeCatsArray.length > 0 && <CatsListLoop setCatsArray={setUpgradeCatsArray} catsArray={upgradeCatsArray} />}
-                  </div>
-                  {/* /.contentPartBody */}
+                  {/* /.upgradeUnrevealedSwitcher */}
                 </div>
-                {/* /.upgradeContentPart */}
+                {/* /.middlePart */}
+
+                <div className={styles.rightPart} onClick={() => setActiveTab(2)}>
+                  <div className={`${styles.UpgradeAreaTitle}  ${activeTab == 2 ? `${styles.active}` : `${upgradeAreaDisabled}`}`}>
+                    <div className={styles.titleText}>
+                      <div className={styles.titleHeading}>Cats To Upgrade</div>
+                      <div className={styles.titleSubHeading}>Select the HellCats you want to upgrade</div>
+                    </div>
+                    {/* /.titleText */}
+                    <span className={styles.titleNumber}>2</span>
+                    <span className={styles.clickableAreaMobile}></span>
+                  </div>
+                  {/* /.UpgradeAreaTitle */}
+                </div>
+                {/* /.rightPart */}
               </div>
-              {/* /.upgradeAreaWrapper */}
+              {/* /.containerInner */}
             </div>
-            {/* /.containerInner */}
+            {/* /.upgradeBlockHeader */}
+
+            <div className={styles.UpgradeBlockContent}>
+              <div className={styles.containerInner}>
+                <div className={styles.upgradeAreaWrapper}>
+                  <div className={`${styles.walletContentPart} ${styles.ContentPart} ${activeTab == 1 ? `${styles.active}` : ``}`}>
+                    <div className={styles.contentPartHeader}>
+                      <button onClick={transferCatsToTransfer} className={styles.buttonPrimary + " " + styles.button + " " + transferButtonDisabled}>
+                        Transfer to upgrade ({selectedCatsToTransferCount})
+                      </button>
+                      <SelectAllButton count={selectedCatsToTransferCount} setCatsArray={setOriginalCatsArray} catsArray={originalCatsArray} />
+                    </div>
+                    {/* /.contentPartHeader */}
+
+                    <div className={styles.contentPartBody}>
+                      {wallet?.length > 0 ? (
+                        <CatsList setOriginalCatsArray={setOriginalCatsArray} originalCatsArray={originalCatsArray} />
+                      ) : (
+                        <div className={styles.noContent}>
+                          <h2 className={styles.emptyWallet}>Wallet not connected</h2>
+                        </div>
+                      )}
+                      {/* /.catsList */}
+                    </div>
+                    {/* /.contentPartBody */}
+                  </div>
+                  {/* /.walletContentPart */}
+
+                  <div
+                    className={`${styles.upgradeContentPart} ${styles.ContentPart} ${upgradeAreaDisabled} ${
+                      activeTab == 2 ? `${styles.active}` : ""
+                    }`}
+                  >
+                    <div className={styles.contentPartHeader}>
+                      <button
+                        onClick={sendBackToWallet}
+                        className={styles.buttonSecondary + " " + styles.button1 + " " + styles.button + " " + upgradeButtonDisabled}
+                      >
+                        Send back to wallet&nbsp;({selectedCatsToUpgradeCount})
+                      </button>
+                      <button
+                        onClick={() => setUpgradePopUp(true)}
+                        className={styles.buttonPrimary + " " + styles.button2 + " " + styles.button + " " + upgradeButtonDisabled}
+                      >
+                        Upgrade now ({selectedCatsToUpgradeCount})
+                      </button>
+                      <SelectAllButton count={selectedCatsToUpgradeCount} setCatsArray={setUpgradeCatsArray} catsArray={upgradeCatsArray} />
+                    </div>
+                    {/* /.contentPartHeader */}
+
+                    <div className={styles.contentPartBody}>
+                      {upgradeCatsArray.length > 0 && <CatsListLoop setCatsArray={setUpgradeCatsArray} catsArray={upgradeCatsArray} />}
+                    </div>
+                    {/* /.contentPartBody */}
+                  </div>
+                  {/* /.upgradeContentPart */}
+                </div>
+                {/* /.upgradeAreaWrapper */}
+              </div>
+              {/* /.containerInner */}
+            </div>
+            {/* /.UpgradeBlockContent */}
           </div>
-          {/* /.UpgradeBlockContent */}
+          {/* /.upgradeBlock */}
         </div>
-        {/* /.upgradeBlock */}
+        {/* /.contantMain */}
       </div>
-      {/* /.contantMain */}
-    </div>
+    </MainLayout>
   );
 }

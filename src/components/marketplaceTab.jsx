@@ -3,7 +3,7 @@ import { MarketplaceItem } from "./items.jsx";
 import styles from "../styles/marketplace.module.css";
 import { useSearchDebounce } from "./useSearchDebounce.js";
 import { useState, useEffect, useContext } from "react";
-import { WalletContext } from "./walletContext";
+import { WalletContext } from "@/components/walletContext";
 
 export default function MarketplaceTab() {
   const [lowOrHighFirst, setLowOrHighFirst] = useState("newest");

@@ -7,16 +7,16 @@ import useTwitterAccount from "@/hooks/useTwitterAccount";
 import { NftData } from "@/types/nft";
 import { Box, Button, Card, Grid, Typography } from "@mui/material";
 import { useEffect, useState, useContext } from "react";
-import { WalletContext } from "@/components/walletContext";
 import { EmptyWallet } from "@/components/walletTab";
+import { WalletContext } from "@/components/walletContext";
 
 function SelectNftSection() {
   const { nft, selectNft } = useSelectedNft();
   const { account } = useTwitterAccount();
   const isDesktop = useResponsive("up", "md");
+  const [nfts, setNfts] = useState<Array<any>>([]);
   const WalletFromContext = useContext(WalletContext);
   const wallet = WalletFromContext.account || "";
-  const [nfts, setNfts] = useState<Array<any>>([]);
 
   useEffect(() => {
     if (wallet?.length === 42) {
@@ -47,7 +47,7 @@ function SelectNftSection() {
               }
               setNfts(tempFileNamesArray);
               if (process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development") console.log("nfts", tempFileNamesArray);
-            }else{
+            } else {
               setNfts([]);
             }
           });
@@ -84,7 +84,8 @@ function SelectNftSection() {
         {nfts.length === 0 && (
           <EmptyWallet text="The system is reserved exclusively for members of HellCats & HellHounds.<br/>You can find your Cats & Hounds on the links below!" />
         )}
-        <Grid container columns={{ xs: 2, md: 4 }} spacing={1.5} sx={{ maxHeight: 510, overflowY: "auto" }}>
+
+        <Grid container columns={{ xs: 2, md: 4 }} spacing={1.5} sx={{ maxHeight: 510, overflowY: "auto", paddingRight: "12px" }}>
           {nfts.map((nftData) => (
             <Grid item xs={1} md={1} key={nftData.id} sx={{ cursor: "pointer" }} onClick={() => onNftClick(nftData.id)}>
               <NftItem nftData={nftData} selected={nft?.id == nftData.id} />

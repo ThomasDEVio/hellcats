@@ -16,14 +16,14 @@ import { ethers, providers } from "ethers";
 import WalletConnectProvider from "@walletconnect/ethereum-provider";
 
 declare global {
-    // eslint-disable-next-line no-unused-vars
+  // eslint-disable-next-line no-unused-vars
   interface Window {
     ethereum: any;
   }
 }
 
 export default function TransferNFT({ tokenId, from, to }: { tokenId: number; from: string; to: string }) {
-    console.log(`${tokenId} ${from} ${to}`)
+  console.log(`${tokenId} ${from} ${to}`);
   async function universalTransfer({ tokenId, from, to }: { tokenId: number; from: string; to: string }) {
     try {
       let contract;
@@ -39,9 +39,9 @@ export default function TransferNFT({ tokenId, from, to }: { tokenId: number; fr
         return walletConnectResponse;
       }
       let est = await contract.estimateGas.transferFrom(from, to, tokenId);
-      let nftTx = await contract.transferFrom(from, to, tokenId, { gasLimit: est });
-      nftTx.wait();
-      return { status: "mined", nftTx: nftTx };
+      let tx = await contract.transferFrom(from, to, tokenId, { gasLimit: est });
+      tx.wait();
+      return { status: "mined", ...tx };
     } catch (error: any) {
       if (error.message.includes("exceeds balance")) {
         return "Error, not enough USDC, is the right wallet selected?";
@@ -57,12 +57,7 @@ export default function TransferNFT({ tokenId, from, to }: { tokenId: number; fr
 
   async function TransferWalletConnect({ tokenId, from, to }: { tokenId: number; from: string; to: string }) {
     try {
-      const windowethereum = new WalletConnectProvider({
-        infuraId: "d8737054b1a0401282cb8624a060fc7f",
-        rpc: {
-          137: "https://matic-mainnet.chainstacklabs.com",
-        },
-      });
+      const windowethereum = new WalletConnectProvider();
       await windowethereum.enable();
 
       let provider = new providers.Web3Provider(windowethereum);
@@ -70,8 +65,8 @@ export default function TransferNFT({ tokenId, from, to }: { tokenId: number; fr
 
       const contract = new ethers.Contract(contractAddress, contractABI, signer);
       let est = await contract.estimateGas.transferFrom(from, to, tokenId);
-      let nftTx = await contract.transferFrom(from, to, tokenId, { gasLimit: est });
-      return { status: "pending", nftTx: nftTx };
+      let tx = await contract.transferFrom(from, to, tokenId, { gasLimit: est });
+      return { status: "pending", ...tx };
     } catch (error: any) {
       if (error.toString().search("amount exceeds balance") != -1) {
         return "Error, not enough USDC, is the right wallet selected?";

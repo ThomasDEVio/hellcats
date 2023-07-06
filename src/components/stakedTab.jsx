@@ -1,6 +1,6 @@
 import { StakedItem } from "./StakedItem.jsx";
 import { useState, useContext, useEffect } from "react";
-import { WalletContext } from "./walletContext";
+import { WalletContext } from "@/components/walletContext";
 import styles from "../styles/tabs.module.css";
 import { useMediaQuery } from "react-responsive";
 import { UnstakeAll } from "./UnstakeModal";

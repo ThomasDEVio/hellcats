@@ -1,14 +1,14 @@
 import closeImg from "../../public/images/close.svg";
 import Image from "next/legacy/image";
 import styles from "../styles/items.module.css";
-import { WalletContext } from "./walletContext";
+import { WalletContext } from "@/components/walletContext";
 import { useContext } from "react";
 import router from "next/router";
 import { Notify } from "notiflix";
 
 export function UnstakeAll(props){
-    let WalletFromContext = useContext(WalletContext);
-    let wallet = WalletFromContext.account;
+    const WalletFromContext = useContext(WalletContext);
+    const wallet = WalletFromContext.account;
     const setShowUnstakedModal = props.setShowUnstakedModal;
 
     async function unstakeAll(){    
@@ -54,8 +54,8 @@ export function UnstakeAll(props){
 }
 
 export default function UnstakeModal(props){
-    let WalletFromContext = useContext(WalletContext);
-    let wallet = WalletFromContext.account;
+    const WalletFromContext = useContext(WalletContext);
+    const wallet = WalletFromContext.account;
     let title = props.title;
     const setShowUnstakedModal = props.setShowUnstakedModal;
     const getStakedData = props.getStakedData;

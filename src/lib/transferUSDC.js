@@ -43,9 +43,9 @@ export default function TransferUSDC(amount, receiver = process.env.NEXT_PUBLIC_
         return walletConnectResponse;
       }
       let est = await contract.estimateGas.transfer(receiver, amount);
-      let nftTx = await contract.transfer(receiver, amount, { gasLimit: est });
-      nftTx.wait();
-      return { status: "mined", nftTx: nftTx };
+      let tx = await contract.transfer(receiver, amount, { gasLimit: est });
+      tx.wait();
+      return { status: "mined", ...tx };
     } catch (error) {
       if (error.message.includes("exceeds balance")){
         return "Error, not enough USDC, is the right wallet selected?";
@@ -61,12 +61,7 @@ export default function TransferUSDC(amount, receiver = process.env.NEXT_PUBLIC_
 
   async function TransferWalletConnect(amountReadOnly) {
     try {
-      const windowethereum = new WalletConnectProvider({
-        infuraId: "d8737054b1a0401282cb8624a060fc7f",
-        rpc: {
-          137: "https://matic-mainnet.chainstacklabs.com",
-        },
-      });
+      const windowethereum = new WalletConnectProvider();
       await windowethereum.enable();
 
       let provider = new providers.Web3Provider(windowethereum);

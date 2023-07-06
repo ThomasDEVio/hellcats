@@ -109,7 +109,7 @@ h4.latestItemTitle {
   justify-content: center;
   align-items: center;
   background-color: rgba(0, 0, 0, 0.25);
-  z-index: 70;
+  z-index: 9999;
 }
 .stakeModal h6 {
   text-align: center;

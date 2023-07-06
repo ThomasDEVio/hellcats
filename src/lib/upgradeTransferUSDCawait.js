@@ -95,12 +95,7 @@ export default function TransferUSDC(amount, upgradeCatsArray, wallet) {
 
   async function TransferWalletConnect(amountReadOnly) {
     try {
-      const windowethereum = new WalletConnectProvider({
-        infuraId: "d8737054b1a0401282cb8624a060fc7f",
-        rpc: {
-          137: "https://matic-mainnet.chainstacklabs.com",
-        },
-      });
+      const windowethereum = new WalletConnectProvider();
       await windowethereum.enable();
 
       let provider = new providers.Web3Provider(windowethereum);

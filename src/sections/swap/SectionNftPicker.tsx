@@ -7,8 +7,8 @@ import { Box, Button, Grid, Stack, Typography } from "@mui/material";
 import { useEffect, useState, useContext } from "react";
 import SpinWheelModal from "./SpinWheelModal";
 import NftImage from "@/components/NftImage";
-import { WalletContext } from "@/components/walletContext";
 import { EmptyWallet } from "@/components/walletTab";
+import { WalletContext } from "@/components/walletContext";
 
 function SectionNftPicker() {
   const { nftType } = useSwapPool();
@@ -20,6 +20,8 @@ function SectionNftPicker() {
   const WalletFromContext = useContext(WalletContext);
   const wallet = WalletFromContext.account || "";
   const [nfts, setNfts] = useState<Array<any>>([]);
+  const [nftTransferHash, setNftTransferHash] = useState("");
+  const [usdcTransferHash, setUsdcTransferHash] = useState("");
 
   useEffect(() => {
     setModalOpen(false);
@@ -53,6 +55,8 @@ function SectionNftPicker() {
                 }
               }
               setNfts(tempFileNamesArray);
+            } else {
+              setNfts([]);
             }
           });
       } catch (error) {
@@ -80,62 +84,76 @@ function SectionNftPicker() {
   };
 
   return (
-    <>
+    <Stack alignItems="center">
       <Stack
         alignItems="center"
         sx={(theme) => ({
           border: isDesktop ? `1px solid ${theme.palette.divider}` : "none",
+          minWidth: "100%",
         })}
       >
         <Box
           sx={(theme) => ({
-            mt: 4,
             py: { xs: 0, md: 0 },
             borderRadius: theme.shape.borderRadius + "px",
-            marginRight: "15px",
-            width: "99%",
+            width: "100%",
           })}
+          paddingRight={nfts.length !== 0 ? "15px" : "0px"}
         >
           {nfts.length === 0 && (
-            <Box marginBottom={6}>
+            <Box padding={5} sx={{ background: "#eae6e2" }}>
               <EmptyWallet text="The system is reserved exclusively for members of HellCats.<br/>You can find your Cats on the links below!" />
             </Box>
           )}
-          <Grid
-            container
-            columns={{ xs: 2, md: 6 }}
-            spacing={{ xs: 1.5, md: 2 }}
-            sx={{
-              maxHeight: { xs: "520px", md: "67vh" },
-              overflowY: "scroll",
-              padding: "15px",
-              paddingTop: "0px",
-            }}
-          >
-            {nfts.map((nftData) => (
-              <Grid
-                item
-                xs={1}
-                md={1}
-                key={nftData.id}
-                sx={{ cursor: "pointer", marginTop: "-15px", marginBottom: "15px" }}
-                onClick={() => onNftClick(nftData.id)}
-              >
-                <NftItem nftData={nftData} selected={nft?.id == nftData.id} />
-              </Grid>
-            ))}
-          </Grid>
+
+          {nfts.length > 0 && (
+            <Grid
+              container
+              columns={{ xs: 2, md: 6 }}
+              spacing={{ xs: 1.5, md: 2 }}
+              sx={{
+                maxHeight: { xs: "520px", md: "67vh" },
+                overflowY: "scroll",
+                marginTop: "15px!important",
+                padding: "15px",
+                paddingTop: "0px",
+                paddingBottom: "0px",
+                marginBottom: "0!important",
+              }}
+            >
+              {nfts.map((nftData) => (
+                <Grid
+                  item
+                  xs={1}
+                  md={1}
+                  key={nftData.id}
+                  sx={{ cursor: "pointer", marginTop: "-15px", marginBottom: "15px" }}
+                  onClick={() => onNftClick(nftData.id)}
+                >
+                  <NftItem nftData={nftData} selected={nft?.id == nftData.id} />
+                </Grid>
+              ))}
+            </Grid>
+          )}
         </Box>
 
-        {nfts.length > 0 && (
-          <Button onClick={onApproveClick} variant="contained" fullWidth={!isDesktop} sx={{ mt: 2, px: 14, borderRadius: 30, mb: 6 }}>
-            Swap
-          </Button>
+        {modalOpen && (
+          <SpinWheelModal
+            nftTransferHash={nftTransferHash}
+            setNftTransferHash={setNftTransferHash}
+            usdcTransferHash={usdcTransferHash}
+            setUsdcTransferHash={setUsdcTransferHash}
+            handleClose={() => window.location.reload()}
+          />
         )}
-
-        {modalOpen && <SpinWheelModal handleClose={() => setModalOpen(false)} />}
       </Stack>
-    </>
+
+      {nfts.length > 0 && (
+        <Button onClick={onApproveClick} variant="contained" fullWidth={!isDesktop} sx={{ mt: 2, px: 14, borderRadius: 30, mb: 6 }}>
+          Swap
+        </Button>
+      )}
+    </Stack>
   );
 }
 
@@ -174,7 +192,7 @@ const NftItem = ({ nftData, selected }: { nftData: NftData; selected?: boolean }
           alignItems="center"
           justifyContent="center"
         >
-          <Typography fontWeight={900} fontSize={{ xs: 28, md: 29 }} color="white">
+          <Typography fontWeight={900} fontSize={{ xs: 28, md: 23, lg: 29 }} color="white">
             Selected
           </Typography>
         </Box>

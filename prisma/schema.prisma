@@ -93,4 +93,5 @@ model swaps {
   nftReceivedStatus Boolean?
   swapFinished      Boolean  @default(false)
   created           DateTime @default(now()) @db.DateTime(0)
+  swapHash          String   @db.VarChar(70)
 }

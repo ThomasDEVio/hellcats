@@ -1,41 +1,16 @@
-//
-//- upon receiving an NFT from a user, we should check if the user has an unconfirmed order for that NFT
-//-- if they don't create one & keep checking if they paid $25
-//-- if they did, (and make sure the transaction is unique, as in they haven't paid just once and swap free afterwards), if everything is ok and they paid, PICK them a semi-random NFT based on their rarity, save in db as unconfirmed, send result to front-end
-//
-//--periodically check the database for unconfirmed orders, and if their payment & NFT transaction are both confirmed AND have paid $25, send the chosen NFT to the user and mark the order as confirmed
-//
-//
-
-//
-//
-//check if both payment and nft transfer are confirmed, if they are, send the chosen nft to the user and mark the order as confirmed, if they are not, do nothing
-//-----when sending NFT to user, create log in database
-
 import { NextApiRequest, NextApiResponse } from "next";
 import prisma from "@/components/prisma";
-let USDCprice = 25 * 10 ** 6;
-let HellCatsAddress = "0x09421f533497331e1075fdca2a16e9ce3f52312b";
+import { checkOrder } from "@/lib/swapShop/checkOrder";
+
+const USDCprice = 25 * 10 ** 6;
+const HellCatsAddress = "0x09421f533497331e1075fdca2a16e9ce3f52312b";
 
 export default async function handle(req: NextApiRequest, res: NextApiResponse) {
   if (req.method === "GET") {
     res.status(500).json({ message: "GET request not allowed" });
   } else if (req.method === "POST") {
     let body = req.body;
-
     try {
-      //   let typeOfTransaction = checkTypeOfTransaction(body);
-      //   if (typeOfTransaction == "USDC") {
-      //     //its a usdc transaction
-      //     await usdcTransactionReceived(body);
-      //   } else if (typeOfTransaction == "NFT") {
-      //     //its an nft transaction
-      //     await nftTransactionReceived(body);
-      //   } else {
-      //     console.log("unknown transaction type", typeOfTransaction);
-      //   }
-      //   //check if we have both unconfirmed payment & NFT transfer
-
       if (body?.nftTransfers[0]?.contract == HellCatsAddress) {
         await handleNFTtransfer(body);
       }
@@ -55,86 +30,9 @@ export default async function handle(req: NextApiRequest, res: NextApiResponse) 
   }
 }
 
-async function checkOrder(body: any) {
-  let wallet = body?.erc20Transfers[0]?.from || body.nftTransfers[0]?.from;
-  let paymentHash = body?.erc20Transfers[0]?.transactionHash;
-  let nftTransferHash = body?.nftTransfers[0]?.transactionHash;
-  //if process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT == "development"  console .log this is checkOrder, make sure code is working
-  if (process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT == "development") console.log("This is checkOrder");
-
-  //find all transactions made by this wallet that have both a payment or and transfer hash
-  let swaps = await prisma.swaps.findMany({
-    where: {
-      wallet: wallet,
-      swapFinished: false,
-      paymentHash: paymentHash,
-      nftTransferHash: nftTransferHash,
-    },
-    orderBy: {
-      id: "asc",
-    },
-  });
-  console.log("swaps", swaps);
-  //check if they have both a payment and nft transfer hash
-  let swapsWithBoth = swaps.filter((swap: any) => swap.paymentHash && swap.nftTransferHash);
-  if (swapsWithBoth.length > 0) {
-    if (process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT == "development") console.log("swapsWithBoth length > 0");
-
-    //check if both are confirmed
-    let swap = swapsWithBoth[0];
-    if (swap.paymentStatus && swap.nftReceivedStatus) {
-      //send the chosen nft to the user and mark the order as confirmed
-      await sendNFT(swap);
-    }
-
-    //check if either are unconfirmed
-    if (!swap.paymentStatus || !swap.nftReceivedStatus) {
-      //check if NFT isn't chosen
-      if (swap.chosenNFT == null) {
-        //choose an NFT for the user
-        await chooseNFT(swap);
-      }else{
-        console.log("NFT already chosen")
-      }
-    }
-  }
-}
-
-async function sendNFT(swap: any) {
-  if (process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT == "development") console.log("sending NFT");
-  //send the chosen nft to the user and mark the order as confirmed
-  //send the chosen nft to the user
-  //mark the order as confirmed
-  await prisma.swaps.update({
-    where: {
-      id: swap.id,
-    },
-    data: {
-      swapFinished: true,
-    },
-  });
-  console.log("sending nft to user", swap);
 
 
-  //make a server side function to send an NFT using a private key
 
-}
-
-async function chooseNFT(swap: any) {
-  if (process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT == "development") console.log("choosing NFT");
-  //choose an NFT for the user
-  //save in db as unconfirmed
-  //send result to front-end
-  let chosenNFT = 60;
-  await prisma.swaps.update({
-    where: {
-      id: swap.id,
-    },
-    data: {
-      chosenNFT: chosenNFT,
-    },
-  });
-}
 
 async function handleUSDCtransfer(body: any) {
   if (process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT == "development") console.log("erc20 transfer received", body.confirmed);
@@ -170,36 +68,7 @@ async function handleNFTtransfer(body: any) {
   }
 }
 
-async function confirmedNFTtransfer(wallet: string, nftTransferHash: string, nftReceived: number) {
-  //find all orders from wallet
-  let swaps = await prisma.swaps.findMany({
-    where: {
-      wallet: wallet,
-      swapFinished: false,
-      nftTransferHash: nftTransferHash,
-      nftReceived: nftReceived,
-    },
-    orderBy: {
-      id: "asc",
-    },
-  });
 
-  if (swaps.length == 0) {
-    console.log("no swaps found for this nft transfer", wallet, nftTransferHash, nftReceived);
-    return;
-  }
-
-  //confirm the oldest order
-  let swap = swaps[0];
-  await prisma.swaps.update({
-    where: {
-      id: swap.id,
-    },
-    data: {
-      nftReceivedStatus: true,
-    },
-  });
-}
 
 async function unconfirmedNFTtransfer(wallet: string, nftTransferHash: string, nftReceived: number) {
   //check if wallet already has an order, if they do, add this payment to it
@@ -238,14 +107,14 @@ async function unconfirmedNFTtransfer(wallet: string, nftTransferHash: string, n
     });
   }
 }
-
-async function confirmedPayment(wallet: string, paymentHash: string) {
+async function confirmedNFTtransfer(wallet: string, nftTransferHash: string, nftReceived: number) {
   //find all orders from wallet
   let swaps = await prisma.swaps.findMany({
     where: {
       wallet: wallet,
       swapFinished: false,
-      paymentHash: paymentHash,
+      nftTransferHash: nftTransferHash,
+      nftReceived: nftReceived,
     },
     orderBy: {
       id: "asc",
@@ -253,7 +122,7 @@ async function confirmedPayment(wallet: string, paymentHash: string) {
   });
 
   if (swaps.length == 0) {
-    console.log("no swaps found for this payment", wallet, paymentHash);
+    console.log("no swaps found for this nft transfer", wallet, nftTransferHash, nftReceived);
     return;
   }
 
@@ -264,7 +133,7 @@ async function confirmedPayment(wallet: string, paymentHash: string) {
       id: swap.id,
     },
     data: {
-      paymentStatus: true,
+      nftReceivedStatus: true,
     },
   });
 }
@@ -303,6 +172,36 @@ async function unconfirmedPayment(wallet: string, paymentHash: string) {
     });
   }
 }
+async function confirmedPayment(wallet: string, paymentHash: string) {
+  //find all orders from wallet
+  let swaps = await prisma.swaps.findMany({
+    where: {
+      wallet: wallet,
+      swapFinished: false,
+      paymentHash: paymentHash,
+    },
+    orderBy: {
+      id: "asc",
+    },
+  });
+
+  if (swaps.length == 0) {
+    console.log("no swaps found for this payment", wallet, paymentHash);
+    return;
+  }
+
+  //confirm the oldest order
+  let swap = swaps[0];
+  await prisma.swaps.update({
+    where: {
+      id: swap.id,
+    },
+    data: {
+      paymentStatus: true,
+    },
+  });
+}
+
 
 ///all possible cases
 ///we get an unconfirmed usdc payment
