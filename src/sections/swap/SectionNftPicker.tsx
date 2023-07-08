@@ -143,7 +143,7 @@ function SectionNftPicker() {
             setNftTransferHash={setNftTransferHash}
             usdcTransferHash={usdcTransferHash}
             setUsdcTransferHash={setUsdcTransferHash}
-            handleClose={() => window.location.reload()}
+          handleClose={() => {nftTransferHash && usdcTransferHash ? window.location.reload() : setModalOpen(false)}}
           />
         )}
       </Stack>

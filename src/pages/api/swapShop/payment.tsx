@@ -11,6 +11,10 @@ export default async function handle(req: NextApiRequest, res: NextApiResponse) 
   } else if (req.method === "POST") {
     let body = req.body;
     try {
+      const wallet = body?.erc20Transfers[0]?.from || body.nftTransfers[0]?.from;
+      console.log('this is wallet from swap payment handler', wallet)
+      if (wallet.toLowerCase() == process.env.NEXT_PUBLIC_SWAP_WALLET_PUBLIC_KEY?.toLowerCase()) return;
+
       if (body?.nftTransfers[0]?.contract == HellCatsAddress) {
         await handleNFTtransfer(body);
       }

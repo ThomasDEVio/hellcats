@@ -129,6 +129,7 @@ async function updateNFT(collection, from, to, token_id, confirmed) {
       });
       if (update_nft) {
         const points_lost = nft?.points_balance;
+        if(process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT !== "production") console.log(nft);
         const burnedPoints = await burnPointsForWallet(nft.wallet, points_lost, "NFT transfered", nft.collection, nft.token_id);
         if (burnedPoints) {
           console.log(`Updated NFT ${collection} ${token_id} from ${from} to ${to}, points reset`);

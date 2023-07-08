@@ -63,7 +63,9 @@ export default function HellCatsApp({ Component, pageProps }) {
               <SignModal />
               {router.pathname === "/" ? <Menu home={true} /> : <Menu />}
               <div>
-                <Component {...pageProps} />
+                <ClientOnly>
+                  <Component {...pageProps} />
+                </ClientOnly>{" "}
               </div>
             </ThemeProvider>
           </WalletContextProvider>

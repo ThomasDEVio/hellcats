@@ -8,7 +8,7 @@ import { WalletContext } from "@/components/walletContext";
 import { useAccount } from "wagmi";
 
 async function signedMessageHandler(signedMessage, setShowSignModal, tempAddress, signMessage, wallet) {
-  console.log("sign message handler", signedMessage);
+  if(process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development") console.log("sign message handler", signedMessage);
   //decode the message and make sure it is the same address
 
   //if same address set wallet
@@ -65,7 +65,7 @@ export default function SignModal() {
 
       const messageSignedFromCookie = getCookie(address.toLowerCase());
       if (messageSignedFromCookie) {
-        console.log("Message signed from cookie", messageSignedFromCookie);
+        if(process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development") console.log("Message signed from cookie", messageSignedFromCookie);
         signedMessageHandler(messageSignedFromCookie, setShowSignModal, address?.toLowerCase(), signMessage, wallet);
       } else {
         console.log("Message not signed from cookie");
@@ -78,11 +78,11 @@ export default function SignModal() {
 
   useEffect(() => {
     if (isConnected) {
-      console.log("is connected", address?.toLowerCase());
+      if(process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development") console.log("is connected", address?.toLowerCase());
       if (address?.toLowerCase() === wallet.account) {
         return;
       } else {
-        console.log("updating wallet, the address is different", address?.toLowerCase(), wallet.account);
+        if(process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development") console.log("updating wallet, the address is different", address?.toLowerCase(), wallet.account);
         walletUpdatesHandler(address?.toLowerCase());
       }
     } else {

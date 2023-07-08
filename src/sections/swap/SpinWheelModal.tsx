@@ -7,12 +7,11 @@ import { useEffect, useState, useContext } from "react";
 import "swiper/css";
 import { Swiper, SwiperSlide, useSwiperSlide } from "swiper/react";
 import { Swiper as SwiperClass } from "swiper/types";
-import TransferUSDC from "@/lib/transferUSDC";
-import TransferNFT from "@/lib/transferNFT";
 import { WalletContext } from "@/components/walletContext";
 import { setIntervalAsync, clearIntervalAsync } from "set-interval-async/fixed";
-import { Notify } from "notiflix/build/notiflix-notify-aio";
 import React from "react";
+import SwapButton from "@/components/swapComponents/swapButton";
+
 
 // FLOW //
 // 1. User clicks on "Send NFT" button
@@ -67,32 +66,7 @@ function SpinWheelModal({
       });
   }, []);
 
-  const onApproveClick = async () => {
-    if (!nft) return;
-    if (!usdcTransferHash) {
-      const usdcTransfer = (await TransferUSDC(25, process.env.NEXT_PUBLIC_SWAP_WALLET_PUBLIC_KEY)) as any;
-      if (usdcTransfer.status == "mined") {
-        console.log("usdcTransfer", usdcTransfer);
-        setUsdcTransferHash(usdcTransfer.hash);
-      }
-    }
-    if (!nftTransferHash) {
-      const nftTransfer = await TransferNFT({
-        tokenId: parseInt(nft.token_id),
-        from: wallet,
-        to: process.env.NEXT_PUBLIC_SWAP_WALLET_PUBLIC_KEY || "0x0d03D54F99518d22620c298f5688Db7bc48d45B0",
-      });
-      console.log("nftTransfer", nftTransfer);
-      setNftTransferHash(nftTransfer.hash);
-      if (nftTransfer.status == "mined") {
-        //ask the backend constatly which is the chosen NFT
-        setSpinWheelState(SpinWheelState.Picking);
-      } else {
-        console.log("nftTransfer error", nftTransfer);
-        Notify.failure("NFT transfer failed, please try again or contact support on Discord.");
-      }
-    }
-  };
+
 
   const onRandomPicked: OnRandomPick = (pickedIndex: number) => {
     console.log("pickedIndex", pickedIndex);
@@ -174,15 +148,14 @@ function SpinWheelModal({
                 )}
 
                 {(spinWheelState == SpinWheelState.Idle || spinWheelState == SpinWheelState.Picking) && (
-                  <Button
-                    onClick={onApproveClick}
-                    variant="contained"
-                    disabled={spinWheelState == SpinWheelState.Picking}
-                    fullWidth
-                    sx={{ mt: 2, borderRadius: 30 }}
-                  >
-                    Approve
-                  </Button>
+                  <SwapButton nft={nft}
+                  spinWheelState={spinWheelState}
+                  setSpinWheelState={setSpinWheelState}
+                  usdcTransferHash={usdcTransferHash}
+                  setUsdcTransferHash={setUsdcTransferHash}
+                  nftTransferHash={nftTransferHash}
+                  setNftTransferHash={setNftTransferHash}
+                   />
                 )}
 
                 {spinWheelState == SpinWheelState.Picked && (
@@ -372,7 +345,12 @@ function startWheelSpin(
           onRandomPicked(chosenNftIndex);
         })
         .catch((error) => {
-          console.log(error);
+          //if the response code is 418, it means the swap is not yet initiated
+          //so we just ignore the error
+          if (error.response?.status == 418) {
+            return;
+          }
+          console.log("Error while fetching chosen NFT", error);
         });
 
       //console log the contents of the slide
