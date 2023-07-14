@@ -1,6 +1,6 @@
-import TransferUSDC from "./transferUSDC";
+// import TransferUSDC from "./transferUSDC";
 import { Notify } from "notiflix/build/notiflix-notify-aio";
-
+ 
 export default async function handleMerchBuy(userFormData, cart, wallet) {
   const merchItemQuantity = cart.reduce((accumulator, item) => accumulator + item.product.itemQuantity, 0);
   let usdcAmount = 55;
@@ -67,7 +67,8 @@ export default async function handleMerchBuy(userFormData, cart, wallet) {
         throw new Error("Not enough items in stock!");
       }
     });
-  let result = await TransferUSDC(usdcAmount);
+  // let result = await TransferUSDC(usdcAmount);
+  const result = ""
 
   if (result?.status === "mined") {
     // send unconfirmed order to API

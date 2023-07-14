@@ -12,8 +12,8 @@ export default async function handle(req: NextApiRequest, res: NextApiResponse) 
     let body = req.body;
     try {
       const wallet = body?.erc20Transfers[0]?.from || body.nftTransfers[0]?.from;
-      console.log('this is wallet from swap payment handler', wallet)
-      if (wallet.toLowerCase() == process.env.NEXT_PUBLIC_SWAP_WALLET_PUBLIC_KEY?.toLowerCase()) return;
+      console.log("this is wallet from swap payment handler", wallet);
+      if (wallet?.toLowerCase() == process.env.NEXT_PUBLIC_SWAP_WALLET_PUBLIC_KEY?.toLowerCase()) return res.status(200).json({ success: "Success" });
 
       if (body?.nftTransfers[0]?.contract == HellCatsAddress) {
         await handleNFTtransfer(body);
@@ -33,10 +33,6 @@ export default async function handle(req: NextApiRequest, res: NextApiResponse) 
     }
   }
 }
-
-
-
-
 
 async function handleUSDCtransfer(body: any) {
   if (process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT == "development") console.log("erc20 transfer received", body.confirmed);
@@ -71,8 +67,6 @@ async function handleNFTtransfer(body: any) {
     await unconfirmedNFTtransfer(wallet, nftTransferHash, nftReceived);
   }
 }
-
-
 
 async function unconfirmedNFTtransfer(wallet: string, nftTransferHash: string, nftReceived: number) {
   //check if wallet already has an order, if they do, add this payment to it
@@ -205,7 +199,6 @@ async function confirmedPayment(wallet: string, paymentHash: string) {
     },
   });
 }
-
 
 ///all possible cases
 ///we get an unconfirmed usdc payment

@@ -42,6 +42,7 @@ function SwapShop() {
                   {!isDesktop && <Typography variant="h4">Swap Shop</Typography>}
 
                   <Typography variant="body2">Roll the dice, exchanging Troublemakers for a shot at the extraordinary! </Typography>
+                  <Typography variant="body2">Please allow up to 15 minutes to receive your new NFT!</Typography>
                 </Stack>
 
                 {/* <Stack alignItems="center" spacing={0.5}>
