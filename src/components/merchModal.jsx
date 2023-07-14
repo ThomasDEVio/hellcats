@@ -6,7 +6,7 @@ import handleMerchBuy from "../lib/handleMerchBuy";
 import { useDispatch } from "react-redux";
 import { deleteCart } from "../redux/slices/cartSlice";
 import { Notify } from "notiflix/build/notiflix-notify-aio";
-
+ 
 export default function MerchModal(props) {
   const dispatch = useDispatch();
   const { setShowCheckoutModal, userTotalTMT, cart, wallet } = props;
