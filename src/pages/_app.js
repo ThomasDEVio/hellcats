@@ -15,6 +15,7 @@ import { Web3Modal } from "@web3modal/react";
 import { configureChains, createConfig, WagmiConfig } from "wagmi";
 import { polygon } from "wagmi/chains";
 import SignModal from "@/components/walletComponents/SignModal";
+// import 'tailwindcss/tailwind.css'
 
 const chains = [polygon];
 const projectId = process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID;
@@ -30,6 +31,7 @@ const ethereumClient = new EthereumClient(wagmiConfig, chains);
 export default function HellCatsApp({ Component, pageProps }) {
   const router = useRouter();
 
+  console.log('i am rendering')
   return (
     <>
       <Head>
@@ -60,6 +62,7 @@ export default function HellCatsApp({ Component, pageProps }) {
         <Provider store={store}>
           <WalletContextProvider>
             <ThemeProvider>
+      <Test />
               <SignModal />
               {router.pathname === "/" ? <Menu home={true} /> : <Menu />}
               <div>
@@ -84,4 +87,10 @@ export function ClientOnly({ children }) {
     return null;
   }
   return <>{children}</>;
+}
+
+
+function Test() {
+  console.log('i am rendering test comp')
+  return <div></div>
 }

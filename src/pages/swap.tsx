@@ -24,7 +24,7 @@ function SwapShop() {
       <SelectedNftProvider>
         <Page title="Swap">
           <MainLayout>
-            <Container sx={{ mt: { xs: 1, md: 3 } }} maxWidth="xl">
+            <Container maxWidth={false} sx={{ mt: { xs: 1, md: 3 } }}>
               <Stack
                 direction={{ xs: "column", md: "row" }}
                 justifyContent="space-between"

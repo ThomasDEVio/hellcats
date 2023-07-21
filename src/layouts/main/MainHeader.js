@@ -62,8 +62,8 @@ export default function MainHeader(props) {
     <>
       <AppBar sx={{ boxShadow: 0, bgcolor: "transparent", zIndex: "70" }}>
         <ToolbarStyle disableGutters className={home ? "headerOnHomepage" : ""}>
-          <Container 
-            maxWidth="xl"
+          <Container
+            maxWidth={false}
             sx={{
               display: "flex",
               alignItems: "center",
@@ -72,7 +72,7 @@ export default function MainHeader(props) {
                 xs: "row-reverse",
                 sm: "row-reverse",
                 md: "row",
-              }
+              },
             }}
           >
             <Box
@@ -97,7 +97,7 @@ export default function MainHeader(props) {
 
             {isDesktop && <ConnectButton />}
 
-            {!isDesktop && <MenuMobile home={home} navConfig={navConfig} setCartVisible={setCartVisible}/>}
+            {!isDesktop && <MenuMobile home={home} navConfig={navConfig} setCartVisible={setCartVisible} />}
           </Container>
         </ToolbarStyle>
 

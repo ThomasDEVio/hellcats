@@ -1,4 +1,4 @@
-import { NextApiRequest, NextApiResponse } from "next";
+import { NextApiRequest, NextApiResponse } from "next/types";
 //import a json file to use its data
 import weights from "@/lib/swapShop/weights.json";
 import getAvailableTokens from "@/lib/swapShop/getAvailableTokens";

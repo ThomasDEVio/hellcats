@@ -6,18 +6,22 @@ import handleMerchBuy from "../lib/handleMerchBuy";
 import { useDispatch } from "react-redux";
 import { deleteCart } from "../redux/slices/cartSlice";
 import { Notify } from "notiflix/build/notiflix-notify-aio";
- 
+import USDCbutton from "@/components/sharedComponents/USDCbutton";
+
 export default function MerchModal(props) {
   const dispatch = useDispatch();
   const { setShowCheckoutModal, userTotalTMT, cart, wallet } = props;
   const [shippingTaxesCost, setShippingTaxesCost] = useState();
   const totalItemsPrice = cart.reduce((accumulator, item) => accumulator + item.product.itemQuantity * item.product.item.price, 0);
+  const [transactionHash, setTransactionHash] = useState();
 
   const SubmitButton = useRef(null);
   const checkoutButton = useRef(null);
 
   function handleClick() {
-    SubmitButton.current.click();
+    if (checkoutButton.current.disabled) return;
+    if (!transactionHash) return;
+
     checkoutButton.current.disabled = true;
     setTimeout(() => {
       checkoutButton.current.disabled = false;
@@ -58,7 +62,7 @@ export default function MerchModal(props) {
     if (handleMerchBuyResponse) {
       Notify.success("Your order has been placed! Thank you for your support!");
       dispatch(deleteCart());
-      await new Promise((resolve) => setTimeout(resolve, 3000)); 
+      await new Promise((resolve) => setTimeout(resolve, 3000));
       window.location.href = process.env.NEXT_PUBLIC_PREFIX;
     } else {
       Notify.failure("Order failed! If you have paid, please contact us on Discord! Thank you for your support!");
@@ -184,7 +188,7 @@ export default function MerchModal(props) {
 
             <div>
               <h4>Shipping & Taxes Cost</h4>
-              <h4>{shippingTaxesCost ? shippingTaxesCost+" USDC" : "TBD"}</h4>
+              <h4>{shippingTaxesCost ? shippingTaxesCost + " USDC" : "TBD"}</h4>
             </div>
 
             <div className={styles.redSubDiv}>
@@ -197,11 +201,11 @@ export default function MerchModal(props) {
             </div>
             {userTotalTMT >= totalItemsPrice ? (
               <>
-              <div className={styles.redSubDiv}>
-                <h4>$TMT left after purchase:</h4>
-                <h4>{userTotalTMT - totalItemsPrice} $TMT</h4>
-              </div>
-                <button
+                <div className={styles.redSubDiv}>
+                  <h4>$TMT left after purchase:</h4>
+                  <h4>{userTotalTMT - totalItemsPrice} $TMT</h4>
+                </div>
+                {/* <button
                 ref={checkoutButton}
                   className={styles.stakeButtons + " red_button"}
                   onClick={() => {
@@ -209,7 +213,18 @@ export default function MerchModal(props) {
                   }}
                 >
                   PAY WITH $TMT + SHIPPING IN USDC
-                </button>
+                </button> */}
+                {/* <USDCbutton amountReadOnly={shippingTaxesCost} toAddress={process.env.NEXT_PUBLIC_BUILD_DEVELOPMENT != "development" ? process.env.NEXT_PUBLIC_PRODUCTION_WALLET : process.env.NEXT_PUBLIC_DEVELOPMENT_WALLET }>
+                  <button
+                    ref={checkoutButton}
+                    className={styles.stakeButtons + " red_button"}
+                    onClick={() => {
+                      handleClick();
+                    }}
+                  >
+                    PAY WITH $TMT + SHIPPING IN USDC
+                  </button>
+                </USDCbutton> */}
               </>
             ) : (
               <>

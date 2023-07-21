@@ -80,7 +80,7 @@ export default function Home(props: any) {
     <SelectedNftProvider>
       <Page title="Welcome">
         <MainLayout>
-          <Container sx={{ mt: 0, mb: 10 }} maxWidth="xl">
+          <Container sx={{ mt: 0, mb: 10 }} maxWidth={false}>
             <Stack
               direction={{ xs: "column", md: "row" }}
               spacing={{ xs: 6, md: 5, lg: "7%" }}

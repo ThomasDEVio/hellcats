@@ -119,7 +119,7 @@
 .upgradeBlockHeader .upgradeUnrevealedSwitcher .tab.active:hover { opacity: 1; }
 
 .upgradeBlock.custom .upgradeBlockHeader .UpgradeAreaTitle { align-items: center; } 
-.upgradeBlock.custom .upgradeBlockHeader .titleText .titleHeading { font-size: 14px; }
+/* .upgradeBlock.custom .upgradeBlockHeader .titleText .titleHeading { font-size: 14px; } */
 
 .UpgradeBlockContent.custom .upgradeAreaWrapper > * { width: 100%; }
 .UpgradeBlockContent.custom .walletContentPart { margin-right: 0; }

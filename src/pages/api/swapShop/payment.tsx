@@ -1,4 +1,4 @@
-import { NextApiRequest, NextApiResponse } from "next";
+import { NextApiRequest, NextApiResponse } from "next/types";
 import prisma from "@/components/prisma";
 import { checkOrder } from "@/lib/swapShop/checkOrder";
 

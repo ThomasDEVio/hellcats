@@ -1,4 +1,4 @@
-import { NextApiRequest, NextApiResponse } from "next";
+import { NextApiRequest, NextApiResponse } from "next/types";
 import prisma from "@/components/prisma";
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {

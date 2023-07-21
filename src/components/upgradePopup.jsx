@@ -1,5 +1,5 @@
 import styles from "../styles/Upgrade.module.css";
-import TransferUSDC from "../lib/upgradeTransferUSDCawait";
+// import TransferUSDC from "../lib/upgradeTransferUSDCawait";
 
 export default function UpgradePopUp(props) {
   const selectedCatsToUpgrade = [];
@@ -32,7 +32,8 @@ export default function UpgradePopUp(props) {
   // const amountLeftAfterPurchase = amountWalletContains - upgradeCostAllNFT;
 
   async function startUpgrade() {
-    let result = await TransferUSDC(upgradeCostAllNFT,selectedCatsToUpgrade,wallet);
+    // let result = await TransferUSDC(upgradeCostAllNFT,selectedCatsToUpgrade,wallet);
+    const result = ""
     console.log(result);
     if(result?.status == "Mined"){
         //reload page

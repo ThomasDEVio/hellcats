@@ -24,7 +24,7 @@ async function signedMessageHandler(signedMessage, setShowSignModal, tempAddress
         wallet.setAccount(tempAddress);
         setCookie(tempAddress, signedMessage, { sameSite: "strict", secure: true });
       } else {
-        // console.log("Accounts do not match , deleting cookie & trying again " + tempAddress + " " + result.verified);
+        console.log("Accounts do not match , deleting cookie & trying again " + tempAddress + " " + result.verified);
         // deleteCookie(tempAddress);
         // signMessage();
         setShowSignModal(true);
@@ -41,6 +41,11 @@ export default function SignModal() {
   const { data, isSuccess, signMessage } = useSignMessage({
     message: process.env.NEXT_PUBLIC_SIGN_MESSAGE,
   });
+
+useEffect(() => {
+  console.log("use effect sign modalmodalmodalmodalmodalmodalmodalmodalmodalmodalmodalmodal", isConnected, address, wallet.account);
+}, [isConnected, address, wallet]);
+
 
   useEffect(() => {
     if (isSuccess) {

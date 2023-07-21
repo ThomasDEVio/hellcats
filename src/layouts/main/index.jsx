@@ -1,21 +1,20 @@
 // @mui
-import { Box, Stack } from "@mui/material"
+import { Box, Stack } from "@mui/material";
 // next
-import PropTypes from "prop-types"
+import PropTypes from "prop-types";
 // components
-import { HEADER } from "../../config"
+import { HEADER } from "../../config";
 //
 
 // ----------------------------------------------------------------------
 
 MainLayout.propTypes = {
   children: PropTypes.node.isRequired,
-}
+};
 
 export default function MainLayout({ children }) {
   return (
     <Stack sx={{ minHeight: 1 }}>
-
       <Box
         sx={{
           mt: {
@@ -31,5 +30,6 @@ export default function MainLayout({ children }) {
 
       {/* <MainFooter /> */}
     </Stack>
-  )
+  );
 }
+
