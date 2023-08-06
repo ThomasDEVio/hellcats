@@ -1,13 +1,12 @@
 import styles from "@/styles/items.module.css";
 import Image from "next/legacy/image";
 import closeImg from "/public/images/close.svg";
-import { useContext, useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { useSignMessage } from "wagmi";
 import { setCookie, getCookie } from "cookies-next";
-import { WalletContext } from "@/components/walletContext";
 import { useAccount } from "wagmi";
 
-async function signedMessageHandler(signedMessage, setShowSignModal, tempAddress, signMessage, wallet) {
+async function signedMessageHandler(signedMessage, setShowSignModal, tempAddress, signMessage) {
   if(process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development") console.log("sign message handler", signedMessage);
   //decode the message and make sure it is the same address
 
@@ -21,12 +20,12 @@ async function signedMessageHandler(signedMessage, setShowSignModal, tempAddress
     .then(async (result) => {
       setShowSignModal(false);
       if (result.verified === tempAddress) {
-        wallet.setAccount(tempAddress);
+        // wallet.setAccount(tempAddress);
         setCookie(tempAddress, signedMessage, { sameSite: "strict", secure: true });
       } else {
         console.log("Accounts do not match , deleting cookie & trying again " + tempAddress + " " + result.verified);
         // deleteCookie(tempAddress);
-        // signMessage();
+        signMessage();
         setShowSignModal(true);
       }
       return;
@@ -36,16 +35,11 @@ async function signedMessageHandler(signedMessage, setShowSignModal, tempAddress
 export default function SignModal() {
   const [showSignModal, setShowSignModal] = useState(false);
 
-  const wallet = useContext(WalletContext);
   const { isConnected, address } = useAccount();
   const { data, isSuccess, signMessage } = useSignMessage({
     message: process.env.NEXT_PUBLIC_SIGN_MESSAGE,
   });
-
-useEffect(() => {
-  console.log("use effect sign modalmodalmodalmodalmodalmodalmodalmodalmodalmodalmodalmodal", isConnected, address, wallet.account);
-}, [isConnected, address, wallet]);
-
+  const wallet = address
 
   useEffect(() => {
     if (isSuccess) {
@@ -53,7 +47,7 @@ useEffect(() => {
       //make sure we only call it once
       if (data && data?.length > 0) {
         if (showSignModal) {
-          signedMessageHandler(data, setShowSignModal, address?.toLowerCase(), signMessage, wallet);
+          signedMessageHandler(data, setShowSignModal, address?.toLowerCase(), signMessage);
         }
       }
     }
@@ -92,9 +86,9 @@ useEffect(() => {
       }
     } else {
       console.log("not connected");
-      if (wallet.account !== "disconnected") {
-        wallet.setAccount("disconnected");
-      }
+      // if (wallet.account !== "disconnected") {
+      //   wallet.setAccount("disconnected");
+      // }
     }
   }, [isConnected, address, wallet, walletUpdatesHandler]);
   return (

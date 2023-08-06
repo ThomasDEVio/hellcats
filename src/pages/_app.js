@@ -6,7 +6,6 @@ import React, { useState, useEffect } from "react";
 import Script from "next/script";
 import { Provider } from "react-redux";
 import { store } from "../redux/store";
-import { WalletContextProvider } from "../components/walletContext";
 import ThemeProvider from "../theme";
 import { useRouter } from "next/router";
 const Menu = dynamic(() => import("@/layouts/main/MainHeader"), { ssr: false });
@@ -31,7 +30,6 @@ const ethereumClient = new EthereumClient(wagmiConfig, chains);
 export default function HellCatsApp({ Component, pageProps }) {
   const router = useRouter();
 
-  console.log('i am rendering')
   return (
     <>
       <Head>
@@ -60,18 +58,15 @@ export default function HellCatsApp({ Component, pageProps }) {
 
       <WagmiConfig config={wagmiConfig}>
         <Provider store={store}>
-          <WalletContextProvider>
             <ThemeProvider>
-      <Test />
               <SignModal />
               {router.pathname === "/" ? <Menu home={true} /> : <Menu />}
               <div>
                 <ClientOnly>
                   <Component {...pageProps} />
-                </ClientOnly>{" "}
+                </ClientOnly>
               </div>
             </ThemeProvider>
-          </WalletContextProvider>
         </Provider>
       </WagmiConfig>
     </>
@@ -87,10 +82,4 @@ export function ClientOnly({ children }) {
     return null;
   }
   return <>{children}</>;
-}
-
-
-function Test() {
-  console.log('i am rendering test comp')
-  return <div></div>
 }

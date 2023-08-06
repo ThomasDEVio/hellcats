@@ -10,8 +10,7 @@ import parse from "html-react-parser";
 import { useState } from "react";
 import "tailwindcss/tailwind.css";
 import React from "react";
-import { WalletContext } from "@/components/walletContext";
-import { useContext } from "react";
+import { useAccount } from "wagmi";
 
 export function CenterContainerWithTitle(props: { title: string; subtitle: string; children?: ReactNode }) {
   return (
@@ -27,7 +26,7 @@ export default function WhitelistPage() {
   const [mainText, setMainText] = useState("Verify your wallet address to see if you are whitelisted");
   const [polygonAddress, setPolygonAddress] = useState<string>("");
   const [btcAddress, setBtcAddress] = useState<string>("");
-  const wallet = useContext<any>(WalletContext);
+  const { address: wallet } = useAccount();
 
   async function handleForm(e: React.SyntheticEvent) {
     e.preventDefault();
@@ -40,8 +39,8 @@ export default function WhitelistPage() {
     const btcAddress = target?.btcAddress?.value;
 
     if (btcAddress) {
-      if (btcAddress.length !== 34) {
-        setMainText("Invalid BTC address, please try again!");
+      if (btcAddress.length !== 62) {
+        setMainText("Invalid BTC ordinals address, please try again!");
         return;
       } else {
         setBtcAddress(btcAddress);
@@ -57,7 +56,7 @@ export default function WhitelistPage() {
         return;
       } else {
         //check if they are connected with this address
-        if (wallet?.account?.toLowerCase() !== polygonAddress.toLowerCase()) {
+        if (wallet?.toLowerCase() !== polygonAddress.toLowerCase()) {
           setMainText("Please connect with the wallet address you entered!");
           return;
         }
@@ -78,11 +77,11 @@ export default function WhitelistPage() {
           const multipleSpots = whitelistSpots > 1 ? "spots" : "spot";
           const multipleFreeSpots = freeMintSpots > 1 ? "spots" : "spot";
           setMainText(
-            `Congratulations! <br/> You are whitelisted for BTC HellCats with ${whitelistSpots} ${multipleSpots} and ${freeMintSpots} free mint ${multipleFreeSpots}! <br/>  Please enter your BTC address below to claim your spots!`
+            `Congratulations! <br/> You are whitelisted for BTC HellCats with ${whitelistSpots} ${multipleSpots} and ${freeMintSpots} free mint ${multipleFreeSpots}! <br/>  Please enter your BTC ordinals address below to claim your spots!`
           );
         } else if (whitelistSpots > 0 || freeMintSpots == 0) {
           setMainText(
-            `Congratulations! <br/> You are whitelisted for BTC HellCats with ${data.whitelistInfo.whitelist_spots} spots! <br/>  Please enter your BTC address below to claim your spots!`
+            `Congratulations! <br/> You are whitelisted for BTC HellCats with ${data.whitelistInfo.whitelist_spots} spots! <br/>  Please enter your BTC ordinals address below to claim your spots!`
           );
         } else {
           setMainText(`Sorry, you are not whitelisted for BTC HellCats!`);
@@ -107,7 +106,7 @@ export default function WhitelistPage() {
           setMainText(`Sorry, something went wrong!`);
           return;
         }
-        setMainText(`Congratulations! <br/> Your BTC address has been saved! <br/>  See you on the moon!`);
+        setMainText(`Congratulations! <br/> Your BTC ordinals address has been saved! <br/>  See you on the moon!`);
       } else {
         setMainText(`Sorry, something went wrong!`);
       }
@@ -136,7 +135,7 @@ export default function WhitelistPage() {
                         className="my-3 mt-0 mb-8 text-center border border-black p-2 px-4"
                         type="text"
                         name="btcAddress"
-                        placeholder="Enter your BTC address"
+                        placeholder="Enter your BTC ordinals address"
                         required
                       />
                     )}

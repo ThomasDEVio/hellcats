@@ -25,7 +25,7 @@ export default async function handle(req, res) {
         .verifyMessage(process.env.NEXT_PUBLIC_SIGN_MESSAGE, signedMessage)
         .toLocaleLowerCase();
 
-      if (wallet !== verified) {
+      if (wallet.toLowerCase() !== verified.toLowerCase()) {
         console.log("Wallets don't match on buymerchitems.js");
         console.log(wallet);
         console.log(verified);

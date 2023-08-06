@@ -4,11 +4,11 @@ import { useSelector, useDispatch } from "react-redux";
 import { removeFromCart } from "../redux/slices/cartSlice";
 import dynamic from "next/dynamic";
 const MerchModal = dynamic(() => import("./merchModal"), { ssr: false });
-import { useState, useEffect, useContext } from "react";
+import { useState, useEffect } from "react";
 import stylesModal from "../styles/items.module.css";
 import lock from "../../public/images/lock.png";
-import { WalletContext } from "@/components/walletContext";
 import { Notify } from "notiflix/build/notiflix-notify-aio";
+import { useAccount } from "wagmi";
 
 export default function CartItems(props) {
   const cart = useSelector((state) => state.cart);
@@ -168,17 +168,12 @@ function CartItemForOverlay(props) {
 export function CheckoutCartButton() {
   const [ShowCheckoutModal, setShowCheckoutModal] = useState(false);
   const [userTotalTMT, setUserTotalTMT] = useState(false);
-  const [wallet, setWallet] = useState();
-  const walletTemp = useContext(WalletContext).account;
   const cart = useSelector((state) => state.cart);
   let howManyItemsCanUserBuy = process.env.NEXT_PUBLIC_HOW_MANY_ITEMS_USER_CAN_BUY;
   const merchItemQuantity = cart.reduce((accumulator, item) => accumulator + item.product.itemQuantity, 0);
+  const wallet = useAccount().address;
 
-  useEffect(() => {
-    if (walletTemp) {
-      setWallet(walletTemp);
-    }
-  }, [walletTemp]);
+
   useEffect(() => {
     const controller = new AbortController();
     const signal = controller.signal;

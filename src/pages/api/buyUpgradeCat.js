@@ -21,7 +21,7 @@ export default async function handle(req, res) {
       const verified = ethers.utils.verifyMessage(process.env.NEXT_PUBLIC_SIGN_MESSAGE, signedMessage).toLocaleLowerCase();
       //check hash and check how much was sent
       //check owner of the NFT & sender of the transaction
-      if (wallet !== verified) {
+      if (wallet.toLowerCase() !== verified.toLowerCase()) {
         console.log("Wallets don't match on unstakeNFTs.js");
         console.log(wallet);
         console.log(verified);

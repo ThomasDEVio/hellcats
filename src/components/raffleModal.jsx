@@ -1,14 +1,14 @@
 import Image from "next/legacy/image";
-import { useEffect, useContext } from "react";
+import { useEffect } from "react";
 import styles from "../styles/items.module.css";
 import closeImg from "../../public/images/close.svg";
-import { WalletContext } from "@/components/walletContext";
+import { useAccount } from "wagmi";
 import handleRaffleBuy from "../lib/handleRaffleBuy";
 import { Notify } from "notiflix/build/notiflix-notify-aio";
 import { useRef } from "react";
 
 export default function RaffleModal(props) {
-  const wallet = useContext(WalletContext).account;
+  const { address: wallet } = useAccount();
   const buyButton = useRef(null);
 
   function triggerRaffleBuy() {

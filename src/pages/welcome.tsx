@@ -5,13 +5,13 @@ import Page from "../components/Page";
 import MainLayout from "../layouts/main";
 import { SelectedNftProvider } from "@/contexts/SelectedNftContext";
 import { TwitterApi } from "twitter-api-v2";
-import { useEffect, useState, useContext } from "react";
+import { useEffect, useState } from "react";
 import LoginToTwitterSection from "@/sections/welcomeBot/SectionLoginToTwitter";
 import PostTweetSection from "@/sections/welcomeBot/SectionPostTweet";
 import SelectNftSection from "@/sections/welcomeBot/SectionSelectNft";
 import { setCookie } from "cookies-next";
 import { twitterLogin } from "@/lib/twitterLogin";
-import { WalletContext } from "@/components/walletContext";
+import { useAccount } from "wagmi";
 
 const CLIENT_ID = process.env.TWITTER_CLIENT_ID || "";
 const CLIENT_SECRET = process.env.TWITTER_CLIENT_SECRET || "";
@@ -53,8 +53,7 @@ export async function getServerSideProps(context: any) {
 
 export default function Home(props: any) {
   const [walletAddr, setWalletAddr] = useState(false);
-  const WalletFromContext = useContext(WalletContext);
-  const wallet = WalletFromContext.account;
+  const { address: wallet } = useAccount();
 
   const { url, error } = props;
 

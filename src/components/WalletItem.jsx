@@ -1,8 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 import { CSSTransitionGroup } from "react-transition-group";
 import styles from "../styles/items.module.css";
-import { useState, useContext } from "react";
-import { WalletContext } from "../components/walletContext";
+import { useState } from "react";
+import { useAccount } from "wagmi";
 import { useMediaQuery } from "react-responsive";
 import UnstakeModal from "./UnstakeModal";
 import StakeModal from "./StakeModal";
@@ -10,8 +10,7 @@ import { useRouter } from "next/router";
 import { Notify } from "notiflix/build/notiflix-notify-aio";
 
 export function WalletItem(props) {
-  const WalletFromContext = useContext(WalletContext);
-  const wallet = WalletFromContext.account;
+  const { address: wallet } = useAccount();
   const [showUnstakedModal, setShowUnstakedModal] = useState(false);
   const Desktop = useMediaQuery({ query: "(min-width: 1000px)" });
   const Mobile = useMediaQuery({ query: "(max-width: 999.9px)" });
@@ -39,7 +38,6 @@ export function WalletItem(props) {
             return;
           }
           if (data.search("Error") != -1) {
-            WalletFromContext.setAccount("disconnected");
             router.reload(window.location.pathname);
             return;
           }

@@ -1,9 +1,9 @@
 import { LatestItem } from "./LatestItem.jsx";
 import SearchFormStaking from "./SearchFormStaking.jsx";
-import { WalletContext } from "@/components/walletContext";
+import { useAccount } from "wagmi";
 import styles from "../styles/marketplace.module.css";
 import { useSearchDebounce } from "./useSearchDebounce.js";
-import { useState, useEffect, useContext } from "react";
+import { useState, useEffect } from "react";
 
 export default function MarketplaceTab() {
   const [lowOrHighFirst, setLowOrHighFirst] = useState("newest");
@@ -11,7 +11,7 @@ export default function MarketplaceTab() {
   const [filterCheckboxes, setFilterCheckboxes] = useState({});
   const [marketplaceItems, setMarketplaceItems] = useState({});
   const [marketplaceItemsCounter, setMarketplaceCounter] = useState([]);
-  const wallet = useContext(WalletContext).account;
+  const { address: wallet } = useAccount();
 
   useEffect(() => {
     if (wallet == undefined) return;

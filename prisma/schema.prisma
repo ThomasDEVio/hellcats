@@ -93,12 +93,12 @@ model swaps {
   nftReceivedStatus Boolean?
   swapFinished      Boolean  @default(false)
   created           DateTime @default(now()) @db.DateTime(0)
-  swapHash          String   @db.VarChar(70)
+  swapHash          String?  @db.VarChar(70)
 }
 
 model whitelist {
   id              Int     @id @default(autoincrement())
-  poly_address    String  @unique(map: "poly_address") @db.VarChar(100)
+  poly_address    String? @unique(map: "poly_address") @db.VarChar(100)
   btc_address     String? @db.VarChar(100)
   whitelist_spots Int
   free_mint_spots Int

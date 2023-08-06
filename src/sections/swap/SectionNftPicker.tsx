@@ -4,11 +4,11 @@ import useSelectedNft from "@/hooks/useSelectedNft";
 import useSwapPool from "@/hooks/useSwapPool";
 import { NftData } from "@/types/nft";
 import { Box, Button, Grid, Stack, Typography } from "@mui/material";
-import { useEffect, useState, useContext } from "react";
+import { useEffect, useState } from "react";
 import SpinWheelModal from "./SpinWheelModal";
 import NftImage from "@/components/NftImage";
 import { EmptyWallet } from "@/components/walletTab";
-import { WalletContext } from "@/components/walletContext";
+import { useAccount } from "wagmi";
 
 function SectionNftPicker() {
   const { nftType } = useSwapPool();
@@ -17,8 +17,7 @@ function SectionNftPicker() {
   const [modalOpen, setModalOpen] = useState(false);
   const isDesktop = useResponsive("up", "md");
 
-  const WalletFromContext = useContext(WalletContext);
-  const wallet = WalletFromContext.account || "";
+  const { address: wallet } = useAccount();
   const [nfts, setNfts] = useState<Array<any>>([]);
   const [nftTransferHash, setNftTransferHash] = useState("");
   const [usdcTransferHash, setUsdcTransferHash] = useState("");

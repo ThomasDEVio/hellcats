@@ -1,8 +1,8 @@
-import { useEffect, useState, useContext } from "react";
+import { useEffect, useState } from "react";
 import { CSSTransitionGroup } from "react-transition-group"; // ES6
 import CountdownTo from "./countdown.jsx";
 import styles from "../styles/items.module.css";
-import { WalletContext } from "@/components/walletContext";
+import { useAccount } from "wagmi";
 import useDimensions from "react-cool-dimensions";
 import MarketplaceModals from "./marketplaceModals.jsx";
 import { Notify } from "notiflix/build/notiflix-notify-aio";
@@ -15,21 +15,24 @@ export function MarketplaceItem(props) {
   const [merchItemSize, setMerchItemSize] = useState(undefined);
   const [merchItemQuantity, setMerchItemQuantity] = useState(1);
   const [userTotalTMT, setUserTotalTMT] = useState(0);
-  const [wallet, setWallet] = useState();
-  const walletTemp = useContext(WalletContext).account;
+  const { address } = useAccount();
+  const [wallet, setWallet] = useState(address);
   const { observe, width } = useDimensions();
+
 
   let item = props.item;
   let userTotalTMTFromProps = props.userTotalTMT;
+
   useEffect(() => {
-    if (walletTemp) {
-      setWallet(walletTemp);
+    if (wallet) {
+      setWallet(wallet);
     }
 
     if (userTotalTMTFromProps) {
       setUserTotalTMT(userTotalTMTFromProps);
     }
-  }, [walletTemp, userTotalTMTFromProps, wallet]);
+  }, [wallet, userTotalTMTFromProps]);
+
   let totalPlayers,
     totalPlayersCount,
     totalTicketsPurchased = 0;

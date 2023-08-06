@@ -3,11 +3,11 @@ import useResponsive from "@/hooks/useResponsive";
 import useSelectedNft from "@/hooks/useSelectedNft";
 import { NftData } from "@/types/nft";
 import { Box, Button, DialogContent, Modal, Paper, Typography } from "@mui/material";
-import { useEffect, useState, useContext } from "react";
+import { useEffect, useState } from "react";
 import "swiper/css";
 import { Swiper, SwiperSlide, useSwiperSlide } from "swiper/react";
 import { Swiper as SwiperClass } from "swiper/types";
-import { WalletContext } from "@/components/walletContext";
+import { useAccount } from "wagmi";
 import { setIntervalAsync, clearIntervalAsync } from "set-interval-async/fixed";
 import React from "react";
 import SwapButton from "@/components/swapComponents/swapButton";
@@ -52,7 +52,7 @@ function SpinWheelModal({
   const [spinWheelState, setSpinWheelState] = useState(SpinWheelState.Idle);
   const [nftWon, setNftWon] = useState<NftData | null>(null);
   const [availableNfts, setAvailableNfts] = useState<NftData[]>([]);
-  const wallet = useContext(WalletContext).account || "";
+  const { address: wallet } = useAccount();
   const isDesktop = useResponsive("up", "md");
 
   useEffect(() => {

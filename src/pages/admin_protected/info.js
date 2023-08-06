@@ -1,15 +1,12 @@
 import prisma from "../../components/prisma";
 import parse from "html-react-parser";
-import { useAtom } from "jotai";
-import { atomWithStorage } from "jotai/utils";
-import { Notify } from "notiflix/build/notiflix-notify-aio";
+// import { Notify } from "notiflix/build/notiflix-notify-aio";
 import { ClientOnly } from "../_app.js";
 import getPersonalDataForWallet from "../../lib/getPersonalDataForWallet";
 import Link from "next/link";
 
 //add more stats in the future, like how many wallets we have, how many have points, how many dont, etc
 //add special points feature
-const adminConnected = atomWithStorage("adminConnected", false);
 
 export async function getServerSideProps() {
   // get all users based on nfts unique wallet
@@ -49,8 +46,10 @@ function ConnectedAdmin(props) {
       <h1 style={{ textAlign: "center", marginTop: "100px" }}>Admin page</h1>
       <p className="text-center">Please do not modify points around 00:00 UTC!</p>
       <br />
-      <Link style={{border:"1px solid #000", padding:"5px"}} href="/admin_protected/">Back to admin main</Link>
-      <br/>
+      <Link style={{ border: "1px solid #000", padding: "5px" }} href="/admin_protected/">
+        Back to admin main
+      </Link>
+      <br />
       <div style={{ display: "inline-block", margin: "15px" }}>
         <tr>Average TMT balance: {averageTMT}</tr>
         {/* <tr>Median TMT balance: {medianTMT}</tr> */}
@@ -68,25 +67,7 @@ function ConnectedAdmin(props) {
     </div>
   );
 }
-function NotConnectedAdmin(props) {
-  const ca871f9dbca8719db2112 = props.ca871f9dbca8719db2112;
-  function connectAdmin(event) {
-    if (event.target.ca8719dbca8719db2122.value == "3c4ca8719db4d423t") {
-      ca871f9dbca8719db2112(true);
-    } else {
-      Notify.warning("wrong password!");
-    }
-  }
-  return (
-    <div style={{ textAlign: "center" }}>
-      <h2 className="pragmatica admin_heading">Enter password</h2>
-      <form onSubmit={connectAdmin} style={{ textAlign: "center" }} method="post">
-        <input type="password" name="ca8719dbca8719db2122" />
-        <button className="" type="submit">log in</button>
-      </form>
-    </div>
-  );
-}
+
 function Users(props) {
   let arrayFromTable;
   try {
@@ -140,16 +121,11 @@ function NFTs(props) {
   return parse(stringTableHTML);
 }
 export default function Admin(props) {
-  const [ca8719dbca8719db2122, ca871f9dbca8719db2112] = useAtom(adminConnected);
 
   return (
     <div className="admin_page_container">
       <ClientOnly>
-        {ca8719dbca8719db2122 ? (
-          <ConnectedAdmin props={props} ca871f9dbca8719db2112={ca871f9dbca8719db2112} />
-        ) : (
-          <NotConnectedAdmin ca871f9dbca8719db2112={ca871f9dbca8719db2112} />
-        )}
+        <ConnectedAdmin props={props}/>
       </ClientOnly>
     </div>
   );

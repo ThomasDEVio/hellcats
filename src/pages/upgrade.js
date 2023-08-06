@@ -7,19 +7,19 @@
 // copy the unrevealed metadata inside the public folder and name it as the NFT tokenID
 // set nft status as unrevealed && trigger oneplanet API to update metadata
 
-import { useEffect, useState, useContext } from "react";
+import { useEffect, useState } from "react";
 import styles from "../styles/Upgrade.module.css";
 import { CatsList, CatsListLoop } from "../components/CatsList";
 import SelectAllButton from "../components/SelectAllButton";
 import Link from "next/link";
 import { useMediaQuery } from "react-responsive";
 import UpgradePopUp from "../components/upgradePopup";
-import { WalletContext } from "@/components/walletContext";
+import { useAccount } from "wagmi";
 import MainLayout from "../layouts/main";
 
 export default function Upgrade() {
-  const WalletFromContext = useContext(WalletContext);
-  const wallet = WalletFromContext.account;
+  const { address: wallet } = useAccount();
+
   const [fileNamesArray, setFileNamesArray] = useState([]);
 
   const [originalCatsArray, setOriginalCatsArray] = useState([]);

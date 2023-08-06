@@ -2,8 +2,8 @@ import SearchFormStaking from "./SearchFormStaking.jsx";
 import { MarketplaceItem } from "./items.jsx";
 import styles from "../styles/marketplace.module.css";
 import { useSearchDebounce } from "./useSearchDebounce.js";
-import { useState, useEffect, useContext } from "react";
-import { WalletContext } from "@/components/walletContext";
+import { useState, useEffect } from "react";
+import { useAccount } from "wagmi";
 
 export default function MarketplaceTab() {
   const [lowOrHighFirst, setLowOrHighFirst] = useState("newest");
@@ -12,7 +12,7 @@ export default function MarketplaceTab() {
   const [marketplaceItems, setMarketplaceItems] = useState({});
   const [userTotalTMT, setUserTotalTMT] = useState(undefined);
 
-  const wallet = useContext(WalletContext).account;
+  const { address: wallet } = useAccount();
 
   useEffect(() => {
     let options = {

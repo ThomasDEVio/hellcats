@@ -54,7 +54,7 @@ export default function SocialsButton({ initialColor = false, hoverColor = false
   }
 
   return (
-    <Stack direction="row" flexWrap="wrap" alignItems="center" sx={rowSx} spacing={0.5} style={{minWidth:"156px"}}>
+    <Stack direction="row" flexWrap="wrap" alignItems="center" sx={rowSx} spacing={0.5} style={{ minWidth: "156px" }}>
       {SOCIALS.map((social) => {
         const { name, icon, path, socialColor } = social;
         if (!path) return;
@@ -80,21 +80,17 @@ export default function SocialsButton({ initialColor = false, hoverColor = false
                   ...sx,
                 }}
                 {...other}
-                onClick={() => setDrawerOpen(false)}
+                onClick={() => (setDrawerOpen && setDrawerOpen(false))}
               >
-                <Iconify icon={icon} sx={{ width: 20, height: 20 }} style={{color:"#2C363F"}}/>
+                <Iconify icon={icon} sx={{ width: 20, height: 20 }} style={{ color: "#2C363F" }} />
               </IconButton>
             </Tooltip>
           </Link>
         );
       })}
       <Tooltip title={name} placement="top">
-        <IconButton
-        onClick={handleCartClick}
-          color="text.primary"
-          {...other}
-        >
-          <Iconify icon={"material-symbols:shopping-cart"} sx={{ width: 20, height: 20 }}  style={{color:"#2C363F"}}/>
+        <IconButton onClick={handleCartClick} color="text.primary" {...other}>
+          <Iconify icon={"material-symbols:shopping-cart"} sx={{ width: 20, height: 20 }} style={{ color: "#2C363F" }} />
         </IconButton>
       </Tooltip>
     </Stack>

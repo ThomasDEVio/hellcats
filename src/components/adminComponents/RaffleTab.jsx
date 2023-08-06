@@ -33,6 +33,7 @@ function RaffleForm() {
       return;
     }
     const body = new FormData();
+    console.log(body)
     body.append("file", image);
     body.append("raffleData", JSON.stringify(raffleData));
     const response = await fetch(process.env.NEXT_PUBLIC_PREFIX + "/api/createRaffle", {

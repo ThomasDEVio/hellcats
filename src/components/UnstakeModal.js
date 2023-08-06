@@ -1,14 +1,13 @@
 import closeImg from "../../public/images/close.svg";
 import Image from "next/legacy/image";
 import styles from "../styles/items.module.css";
-import { WalletContext } from "@/components/walletContext";
-import { useContext } from "react";
+import { useAccount } from "wagmi";
 import router from "next/router";
 import { Notify } from "notiflix";
 
 export function UnstakeAll(props){
-    const WalletFromContext = useContext(WalletContext);
-    const wallet = WalletFromContext.account;
+    const { address: wallet } = useAccount();
+
     const setShowUnstakedModal = props.setShowUnstakedModal;
 
     async function unstakeAll(){    
@@ -25,7 +24,6 @@ export function UnstakeAll(props){
         .then(data => {
             console.log('Response:', data);
             if(data.search("Error") != -1){ 
-                WalletFromContext.setAccount("disconnected");
                 router.reload(window.location.pathname);
                 return;
             }
@@ -54,8 +52,8 @@ export function UnstakeAll(props){
 }
 
 export default function UnstakeModal(props){
-    const WalletFromContext = useContext(WalletContext);
-    const wallet = WalletFromContext.account;
+    const { address: wallet } = useAccount();
+
     let title = props.title;
     const setShowUnstakedModal = props.setShowUnstakedModal;
     const getStakedData = props.getStakedData;
@@ -78,7 +76,6 @@ export default function UnstakeModal(props){
             .then(data => {
                 console.log('Response:', data);
                 if(data.search("Error") != -1){
-                    WalletFromContext.setAccount("disconnected");
                     router.reload(window.location.pathname);
                     return;
                 }

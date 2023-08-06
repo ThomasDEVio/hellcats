@@ -38,16 +38,10 @@ type TransferUSDCButtonProps = {
 };
 
 export default function USDCbutton(props: TransferUSDCButtonProps) {
-  const { amountReadOnly, children } = props;
-  if (!amountReadOnly) return <></>;
-  return <USDCbuttonWithAmount props={props}>{children}</USDCbuttonWithAmount>;
-}
-
-function USDCbuttonWithAmount(props: { props: TransferUSDCButtonProps; children: React.ReactNode }) {
-  const { setUsdcTransferHash, toAddress = process.env.NEXT_PUBLIC_SWAP_WALLET_PUBLIC_KEY, disabled, amountReadOnly, children } = props.props;
+  const { setUsdcTransferHash, toAddress = process.env.NEXT_PUBLIC_SWAP_WALLET_PUBLIC_KEY, amountReadOnly, children, disabled } = props;
   let amount = amountReadOnly * 1000000;
   if (process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development") amount = 1;
-  console.log("Sending " + amountReadOnly + "USDC" + " to swap shop wallet");
+  console.log("Sending " + amount + "USDC" + " to swap shop wallet")
 
   const {
     config,
@@ -64,6 +58,7 @@ function USDCbuttonWithAmount(props: { props: TransferUSDCButtonProps; children:
   const { isLoading, isSuccess } = useWaitForTransaction({
     hash: data?.hash,
   });
+  
   if (isSuccess) {
     Notify.success("USDC transfered successfully!");
     if (data?.hash) {

@@ -6,17 +6,16 @@ import useSelectedNft from "@/hooks/useSelectedNft";
 import useTwitterAccount from "@/hooks/useTwitterAccount";
 import { NftData } from "@/types/nft";
 import { Box, Button, Card, Grid, Typography } from "@mui/material";
-import { useEffect, useState, useContext } from "react";
+import { useEffect, useState } from "react";
 import { EmptyWallet } from "@/components/walletTab";
-import { WalletContext } from "@/components/walletContext";
+import { useAccount } from "wagmi";
 
 function SelectNftSection() {
   const { nft, selectNft } = useSelectedNft();
   const { account } = useTwitterAccount();
   const isDesktop = useResponsive("up", "md");
   const [nfts, setNfts] = useState<Array<any>>([]);
-  const WalletFromContext = useContext(WalletContext);
-  const wallet = WalletFromContext.account || "";
+  const { address: wallet } = useAccount();
 
   useEffect(() => {
     if (wallet?.length === 42) {

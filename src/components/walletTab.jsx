@@ -1,5 +1,5 @@
-import { useState, useContext, useEffect } from "react";
-import { WalletContext } from "@/components/walletContext";
+import { useState, useEffect } from "react";
+import { useAccount } from "wagmi";
 import { WalletItem } from "./WalletItem";
 import styles from "../styles/tabs.module.css";
 import { useMediaQuery } from "react-responsive";
@@ -15,9 +15,7 @@ export default function WalletTab() {
   const [isWalletEmpty, setIsWalletEmpty] = useState();
   const [showStakedModal, setShowStakedModal] = useState(false);
   const router = useRouter();
-
-  const WalletFromContext = useContext(WalletContext);
-  const wallet = WalletFromContext.account;
+  const { address: wallet } = useAccount();
 
   const Desktop = useMediaQuery({ query: "(min-width: 1000px)" });
   const Mobile = useMediaQuery({ query: "(max-width: 999.9px)" });
@@ -91,7 +89,6 @@ export default function WalletTab() {
         .then((data) => {
           console.log("Response:", data);
           if (data.search("Error") != -1) {
-            WalletFromContext.setAccount("disconnected");
             router.reload(window.location.pathname);
             return;
           }

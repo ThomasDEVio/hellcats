@@ -214,7 +214,16 @@ export default function MerchModal(props) {
                 >
                   PAY WITH $TMT + SHIPPING IN USDC
                 </button> */}
-                {/* <USDCbutton amountReadOnly={shippingTaxesCost} toAddress={process.env.NEXT_PUBLIC_BUILD_DEVELOPMENT != "development" ? process.env.NEXT_PUBLIC_PRODUCTION_WALLET : process.env.NEXT_PUBLIC_DEVELOPMENT_WALLET }>
+                {shippingTaxesCost && (
+                  <USDCbutton
+                  amountReadOnly={shippingTaxesCost}
+                  toAddress={
+                    process.env.NEXT_PUBLIC_BUILD_DEVELOPMENT != "development"
+                      ? process.env.NEXT_PUBLIC_PRODUCTION_WALLET
+                      : process.env.NEXT_PUBLIC_DEVELOPMENT_WALLET
+                  }
+                  setUsdcTransferHash={setTransactionHash}
+                >
                   <button
                     ref={checkoutButton}
                     className={styles.stakeButtons + " red_button"}
@@ -224,7 +233,8 @@ export default function MerchModal(props) {
                   >
                     PAY WITH $TMT + SHIPPING IN USDC
                   </button>
-                </USDCbutton> */}
+                </USDCbutton>
+                ) }
               </>
             ) : (
               <>

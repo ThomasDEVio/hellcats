@@ -1,6 +1,6 @@
 import { StakedItem } from "./StakedItem.jsx";
-import { useState, useContext, useEffect } from "react";
-import { WalletContext } from "@/components/walletContext";
+import { useState, useEffect } from "react";
+import { useAccount } from "wagmi";
 import styles from "../styles/tabs.module.css";
 import { useMediaQuery } from "react-responsive";
 import { UnstakeAll } from "./UnstakeModal";
@@ -12,7 +12,7 @@ export default function StakedTab() {
   const [isWalletEmpty, setIsWalletEmpty] = useState();
   const [showUnstakedModal, setShowUnstakedModal] = useState(false);
 
-  const wallet = useContext(WalletContext).account;
+  const { address: wallet } = useAccount();
   const Desktop = useMediaQuery({ query: "(min-width: 1000px)" });
   const Mobile = useMediaQuery({ query: "(max-width: 999.9px)" });
 

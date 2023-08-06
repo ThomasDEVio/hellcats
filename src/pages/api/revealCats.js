@@ -26,7 +26,7 @@ export default async function handle(req, res) {
     try {
       const verified = ethers.utils.verifyMessage(process.env.NEXT_PUBLIC_SIGN_MESSAGE, signedMessage).toLocaleLowerCase();
 
-      if (wallet !== verified) {
+      if (wallet.toLowerCase() !== verified.toLowerCase()) {
         console.log("Wallets don't match on revealCats.js");
         console.log(wallet);
         console.log(verified);
@@ -37,6 +37,7 @@ export default async function handle(req, res) {
       console.log("Error on revealCats.js, failed verification");
       console.log(error);
       console.log("signed message ", signedMessage);
+      return res.status(500).json("Error");
     }
     //change metadata & image for each cat, actually copy files to public folder
     for (let catToReveal of catsToRevealArray) {
