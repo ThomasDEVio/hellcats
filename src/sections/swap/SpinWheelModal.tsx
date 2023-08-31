@@ -54,11 +54,11 @@ function SpinWheelModal({
   const [availableNfts, setAvailableNfts] = useState<NftData[]>([]);
   const { address: wallet } = useAccount();
   const isDesktop = useResponsive("up", "md");
-
   useEffect(() => {
     fetch(`${process.env.NEXT_PUBLIC_WHOLEPATH_FETCH}/api/swapShop/getSwapableNfts`)
       .then((response) => response.json())
       .then((data) => {
+        console.log(data)
         setAvailableNfts(data);
       })
       .catch((error) => {

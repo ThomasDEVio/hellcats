@@ -6,6 +6,9 @@ export default async function spendPointsForWallet(wallet, pointsToSpend) {
 
   const allNFTsOwnedByWallet = await prisma.nfts.findMany({
     where: { wallet },
+    orderBy: {
+      points_balance: "desc",
+    },
   });
   if (!allNFTsOwnedByWallet) return { response: "wallet not found" };
 

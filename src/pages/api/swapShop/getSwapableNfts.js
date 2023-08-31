@@ -14,7 +14,6 @@ async function getSwapableNfts() {
     const swapWalletNfts = await getHellcatsForWallet();
     //make an array from the response
     const swapWalletNftsArray = swapWalletNfts.map((nft) => {
-      // console.log(nft)
       return { id: nft.tokenId, name: nft.metadata.name, image: nft.metadata.image, token_id: nft.tokenId };
     });
 

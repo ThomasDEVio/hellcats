@@ -4,10 +4,11 @@
   "license": "MIT",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -p 3010",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "deploy": "yarn build && yarn start"
   },
   "dependencies": {
     "@babel/core": "^7.22.9",
@@ -53,7 +54,6 @@
     "redux-persist": "^6.0.0",
     "set-interval-async": "^3.0.3",
     "sharp": "^0.31.2",
-    "siwe": "^2.1.4",
     "slick-carousel": "^1.8.1",
     "swiper": "^9.2.0",
     "twitter-api-v2": "^1.14.2",

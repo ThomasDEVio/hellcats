@@ -39,7 +39,7 @@ type TransferUSDCButtonProps = {
 export function TransferUsdcButton(props: TransferUSDCButtonProps) {
   const { setUsdcTransferHash, toAddress = process.env.NEXT_PUBLIC_SWAP_WALLET_PUBLIC_KEY, disabled, amountReadOnly } = props;
   let amount = amountReadOnly * 1000000;
-  // if(process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development") amount = 100;
+  if(process.env.NEXT_PUBLIC_BUILD_ENVIRONMENT === "development") amount = 10;
   console.log("Sending " + amountReadOnly + "USDC" + " to swap shop wallet");
 
   const {
